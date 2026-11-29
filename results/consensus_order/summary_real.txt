@@ -1,0 +1,23 @@
+real data n=2285, B_out=40, B_in=20, block=20, delta=0.1
+edges: single run 136, consensus-order run 174
+stable edges freq>=0.5:  full 29  fixed 91  consensus 75
+stable edges freq>=0.7:  full 4  fixed 44  consensus 20
+stable edges freq>=0.9:  full 1  fixed 18  consensus 3
+mean Kendall tau of order across outer resamples: Algorithm 1 vs original 0.303; consensus vs original consensus 0.522
+consensus order, first 8 (mean generation rank): Mines 0.1, Coal 0.7, Oil 1.7, Util 1.9, Autos 2.0, Books 2.2, Smoke 2.3, Games 2.3
+parent child  freq_full  freq_fixed  freq_consensus
+ BusEq Servs       0.98        0.98            0.95
+ Mines Autos       0.65        0.25            0.90
+  Coal Txtls       0.85        0.85            0.90
+  Coal Rtail       0.62        0.65            0.80
+ Mines Txtls       0.57        0.40            0.80
+ Autos Rtail       0.42        0.00            0.78
+   Oil Chems       0.50        0.78            0.75
+  Util Telcm       0.28        0.90            0.75
+ Mines Paper       0.68        0.45            0.75
+  Coal Autos       0.57        0.78            0.75
+ Mines Trans       0.72        0.50            0.75
+ Smoke  Food       0.62        0.62            0.75
+  Coal  Hlth       0.45        0.68            0.75
+  Coal Smoke       0.57        0.38            0.72
+  Coal Games       0.45        0.60            0.72

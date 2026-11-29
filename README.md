@@ -534,3 +534,6 @@ The authors' original R code is by Mario Krali (https://github.com/mariokrali) a
 - `python/coef_fixed_order.py` – same bootstrap resamples, order re-estimated (full) vs held fixed; coefficient intervals, selection frequency, "meaningful" rule. Output: `results/coef_fixed_order/`.
 - `python/sample_size_curve.py` – stability vs window length (1–9 years): stable edges (freq>=0.7, full vs fixed order), Kendall tau, nSHD. Output: `results/sample_size/`.
 - Findings: with order re-estimated 4 edges are stable and 0 are "meaningful"; with order fixed 51 and 40. Stability improves with sample size but even at 9 years only 6 (full) vs 68 (fixed) edges are stable; tau stays <= 0.42.
+
+## Consensus order (remedy test, Nov 21)
+`python/consensus_order.py` - bagged causal order (mean generation rank over block-bootstrap resamples, then Algorithm 2 with that order), evaluated with a nested bootstrap. Real data: stable edges (freq>=0.7) full 4 / fixed 44 / consensus 20; Kendall tau of the order 0.30 -> 0.52. Simulation (max-linear truth, 3 densities x 3 reps): order accuracy 0.90-0.95 -> 0.97-0.99, but edge F1 is not better and precision of stable edges is 0.9 (full), 0.55-0.70 (fixed), 0.84-0.87 (consensus).
