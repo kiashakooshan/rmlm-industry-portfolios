@@ -537,3 +537,7 @@ The authors' original R code is by Mario Krali (https://github.com/mariokrali) a
 
 ## Consensus order (remedy test, Nov 21)
 `python/consensus_order.py` - bagged causal order (mean generation rank over block-bootstrap resamples, then Algorithm 2 with that order), evaluated with a nested bootstrap. Real data: stable edges (freq>=0.7) full 4 / fixed 44 / consensus 20; Kendall tau of the order 0.30 -> 0.52. Simulation (max-linear truth, 3 densities x 3 reps): order accuracy 0.90-0.95 -> 0.97-0.99, but edge F1 is not better and precision of stable edges is 0.9 (full), 0.55-0.70 (fixed), 0.84-0.87 (consensus).
+
+## Market factor and trust map (Nov 29)
+- `python/market_factor.py` - removes the equal-weighted market return (OLS beta), optional GARCH filter, repeats fit test + nested bootstrap (full/fixed/consensus). Raw: fit T 0.187 (95th 0.116, rejected), 136 edges; market removed: T 0.082 (0.118, not rejected), 91 edges, Mines/Coal never sources; stability not improved. Output: `results/market_factor/`.
+- `python/trust_map.py` - edge tiers A robust (4) / B supported (18) / C order-dependent (40) / D unsupported (710). Output: `results/trust_map/`.
