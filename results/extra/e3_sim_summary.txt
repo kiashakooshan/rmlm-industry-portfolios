@@ -1,0 +1,6 @@
+simulation, 3 reps x 15 bootstrap resamples per density; mean correlation of the bootstrap estimate with the TRUE quantity
+         corr_chi_truth  corr_O_truth  edge_precision
+density                                              
+0.05              0.783         0.644           0.317
+0.10              0.754         0.822           0.458
+0.20              0.840         0.856           0.582

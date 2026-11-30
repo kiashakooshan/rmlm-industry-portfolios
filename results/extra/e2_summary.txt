@@ -1,0 +1,5 @@
+n=2285, Hill k_h=114 (5% of n), block bootstrap B=100; single-run edges: 136 directed, 136 distinct adjacent pairs
+all 435 pairs: median eta 0.909; share with upper 95% limit < 1 (asymptotic independence): 0.41
+edge pairs: median eta 0.921; share with upper limit < 1: 0.44 (60 of 136)
+non-edge pairs: median eta 0.909; share asymptotically independent: 0.40
+note: Hill-type eta is biased upward/downward depending on k_h; eta=1 does not mean proven dependence. Descriptive.

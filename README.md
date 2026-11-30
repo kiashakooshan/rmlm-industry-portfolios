@@ -541,3 +541,8 @@ The authors' original R code is by Mario Krali (https://github.com/mariokrali) a
 ## Market factor and trust map (Nov 29)
 - `python/market_factor.py` - removes the equal-weighted market return (OLS beta), optional GARCH filter, repeats fit test + nested bootstrap (full/fixed/consensus). Raw: fit T 0.187 (95th 0.116, rejected), 136 edges; market removed: T 0.082 (0.118, not rejected), 91 edges, Mines/Coal never sources; stability not improved. Output: `results/market_factor/`.
 - `python/trust_map.py` - edge tiers A robust (4) / B supported (18) / C order-dependent (40) / D unsupported (710). Output: `results/trust_map/`.
+
+## Extra experiments (Nov 29): `python/extra_experiments.py` -> `results/extra/`
+- e1/e1b: hidden common factor in simulation (max-type and additive). Strong factor (c=4) lowers order accuracy 0.94 -> 0.83-0.88, edge recall 0.68 -> 0.39-0.46, precision of generation 0 from 1.0 to 0.5-0.57, and raises fit-test rejection 20% -> 40-60%. Estimated generation does not correlate with factor loading. Generation 0 has precision ~1 but recall only 11-23% of the true sources.
+- e2: Ledford-Tawn eta per pair. 44% of estimated edge pairs and 40% of other pairs have upper limit < 1, but in a max-linear control 55% of TRUE edge pairs do too, so the Hill eta test at k=5% is not informative (biased).
+- e3: stable functionals. Reproducibility over bootstrap (real data): implied tail dependence chi_ij 0.80; a_ij^2 0.38; edges 0.24; out-influence 0.41; order 0.32. In simulation corr(chi estimate, truth) 0.75-0.84.

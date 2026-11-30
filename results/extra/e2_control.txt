@@ -1,0 +1,1 @@
+eta control on max-linear simulated data (edges are truly asymptotically dependent): share of true-edge pairs with upper 95% limit < 1: 0.55 (per rep [0.54 0.49 0.62])

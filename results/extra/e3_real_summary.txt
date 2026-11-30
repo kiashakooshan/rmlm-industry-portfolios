@@ -1,0 +1,10 @@
+real data, B=100 block bootstrap resamples of the full pipeline (single reference graph 136 edges)
+mean correlation with the original-sample quantity, over resamples:
+  implied tail dependence chi_ij (435 pairs):       0.802
+  squared coefficients a_ij^2 (870 entries):         0.381
+  edge indicators (870 entries):                     0.240
+  out-influence O_j = sum_i a_ij^2 (30 nodes):       Pearson 0.405, Kendall rank 0.267
+  causal order (generation ranks), Kendall:          0.318
+correlation between model-implied chi (original sample) and empirical chi(q=.95): 0.800
+top out-influence nodes (original sample): Coal 6.13, Cnstr 4.52, Oil 4.23, Mines 2.88, Books 0.94, Meals 0.73, Other 0.59, Rtail 0.44
+share of 40 resamples in which the node is in the top-5 out-influence: Mines 0.93, Coal 0.72, Oil 0.55, Autos 0.40, Telcm 0.38, Meals 0.38, Util 0.23, BusEq 0.20
