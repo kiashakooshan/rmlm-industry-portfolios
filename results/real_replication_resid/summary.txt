@@ -1,0 +1,15 @@
+top-K overlap between consecutive windows (B=40); chance level for K=20: ~0.5 directed, ~1 skeleton
+                overlap_dir  overlap_skel  pairs
+L K  method                                     
+3 20 coef              4.17          6.17      6
+     fixedfreq         2.00          3.33      6
+     freq              5.17          6.00      6
+  30 coef              5.83          8.83      6
+     fixedfreq         3.67          7.50      6
+     freq              8.17          9.83      6
+5 20 coef              3.25          5.75      4
+     fixedfreq         3.00          7.00      4
+     freq              7.25          9.25      4
+  30 coef              6.00         11.25      4
+     fixedfreq         5.50         10.00      4
+     freq             11.25         13.50      4

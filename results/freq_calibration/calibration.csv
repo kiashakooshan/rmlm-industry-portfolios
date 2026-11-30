@@ -1,0 +1,16 @@
+setting,bin,edges,share_true
+"factor c=2, adjusted",0.1-0.3,459,0.065
+"factor c=2, adjusted",0.3-0.5,152,0.23
+"factor c=2, adjusted",0.5-0.7,80,0.5
+"factor c=2, adjusted",0.7-0.9,53,0.698
+"factor c=2, adjusted",0.9-1.0,119,0.992
+"factor c=2, raw",0.1-0.3,479,0.1
+"factor c=2, raw",0.3-0.5,197,0.228
+"factor c=2, raw",0.5-0.7,113,0.363
+"factor c=2, raw",0.7-0.9,92,0.641
+"factor c=2, raw",0.9-1.0,55,0.964
+model true,0.1-0.3,582,0.053
+model true,0.3-0.5,188,0.165
+model true,0.5-0.7,84,0.452
+model true,0.7-0.9,71,0.859
+model true,0.9-1.0,103,1.0

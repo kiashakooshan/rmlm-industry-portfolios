@@ -1,0 +1,19 @@
+reps=4, B=30, d=30, n=2285, density 0.1
+                 AP_directed  AP_skeleton
+c   variant                              
+0.0 drop5              0.734        0.749
+    raw                0.744        0.758
+    resid              0.754        0.771
+    resid+drop5        0.721        0.741
+1.0 drop5              0.721        0.735
+    raw                0.615        0.639
+    resid              0.703        0.722
+    resid+drop5        0.677        0.699
+2.0 drop5              0.694        0.712
+    raw                0.452        0.506
+    resid              0.700        0.720
+    resid+drop5        0.680        0.704
+4.0 drop5              0.602        0.643
+    raw                0.338        0.415
+    resid              0.729        0.751
+    resid+drop5        0.668        0.695

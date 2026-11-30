@@ -1,0 +1,13 @@
+L,K,method,overlap_dir,overlap_skel,pairs
+3,20,coef,4.17,6.17,6
+3,20,fixedfreq,2.0,3.33,6
+3,20,freq,5.17,6.0,6
+3,30,coef,5.83,8.83,6
+3,30,fixedfreq,3.67,7.5,6
+3,30,freq,8.17,9.83,6
+5,20,coef,3.25,5.75,4
+5,20,fixedfreq,3.0,7.0,4
+5,20,freq,7.25,9.25,4
+5,30,coef,6.0,11.25,4
+5,30,fixedfreq,5.5,10.0,4
+5,30,freq,11.25,13.5,4

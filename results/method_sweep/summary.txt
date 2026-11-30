@@ -1,0 +1,19 @@
+reps=4, B=30, d=30, n=2285, density 0.1
+                                           AP_directed  AP_skeleton
+setting             variant                                        
+additive factor c=2 base                         0.508        0.543
+                    delta=0.05                   0.539        0.563
+                    delta=0.15                   0.467        0.511
+                    hybrid base+tc               0.430        0.498
+                    k1=0.06n                     0.538        0.584
+                    k1=0.16n                     0.513        0.545
+                    k2 grid (.03,.04,.05)        0.542        0.578
+                    tc-order                     0.225        0.429
+model true          base                         0.764        0.775
+                    delta=0.05                   0.775        0.783
+                    delta=0.15                   0.745        0.757
+                    hybrid base+tc               0.781        0.793
+                    k1=0.06n                     0.785        0.796
+                    k1=0.16n                     0.760        0.769
+                    k2 grid (.03,.04,.05)        0.783        0.793
+                    tc-order                     0.721        0.748

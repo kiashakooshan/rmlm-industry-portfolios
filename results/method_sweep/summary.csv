@@ -1,0 +1,17 @@
+setting,variant,AP_directed,AP_skeleton
+additive factor c=2,base,0.508,0.543
+additive factor c=2,delta=0.05,0.539,0.563
+additive factor c=2,delta=0.15,0.467,0.511
+additive factor c=2,hybrid base+tc,0.43,0.498
+additive factor c=2,k1=0.06n,0.538,0.584
+additive factor c=2,k1=0.16n,0.513,0.545
+additive factor c=2,"k2 grid (.03,.04,.05)",0.542,0.578
+additive factor c=2,tc-order,0.225,0.429
+model true,base,0.764,0.775
+model true,delta=0.05,0.775,0.783
+model true,delta=0.15,0.745,0.757
+model true,hybrid base+tc,0.781,0.793
+model true,k1=0.06n,0.785,0.796
+model true,k1=0.16n,0.76,0.769
+model true,"k2 grid (.03,.04,.05)",0.783,0.793
+model true,tc-order,0.721,0.748
