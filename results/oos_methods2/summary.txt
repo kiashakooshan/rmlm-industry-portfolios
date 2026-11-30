@@ -1,0 +1,39 @@
+PART A real data, out-of-sample Spearman with observed joint exceedances (mean over origins)
+                              spearman   top30
+train_years method                            
+3           bagged               0.406   3.200
+            corr                 0.504   6.600
+            corr+bag             0.492   5.600
+            emp                  0.477   4.800
+            emp+bag              0.476   4.600
+            emp+corr             0.512   5.800
+            emp+corr+bag         0.507   6.000
+            emp+corr+factor      0.515   6.600
+            fac+resid(l=0.5)     0.459   4.400
+            fac+resid(l=1.0)     0.387   4.400
+            factor               0.474   5.000
+            rmlm                 0.316   2.600
+5           bagged               0.403   2.667
+            corr                 0.592  10.000
+            corr+bag             0.528   5.333
+            emp                  0.557   7.000
+            emp+bag              0.504   4.333
+            emp+corr             0.591   9.333
+            emp+corr+bag         0.552   6.000
+            emp+corr+factor      0.600   9.333
+            fac+resid(l=0.5)     0.526   8.667
+            fac+resid(l=1.0)     0.425   8.000
+            factor               0.575   7.667
+            rmlm                 0.370   3.667
+
+PART B simulation (model true), correlation of the chi estimate with the TRUE chi
+                     spearman_true  pearson_true
+train_years method                              
+3           bagged           0.661         0.866
+            emp              0.733         0.941
+            emp+bag          0.724         0.724
+            rmlm             0.579         0.730
+5           bagged           0.683         0.897
+            emp              0.765         0.966
+            emp+bag          0.749         0.740
+            rmlm             0.624         0.791

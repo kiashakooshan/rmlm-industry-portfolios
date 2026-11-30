@@ -1,0 +1,9 @@
+train_years,method,spearman_true,pearson_true
+3,bagged,0.661,0.866
+3,emp,0.733,0.941
+3,emp+bag,0.724,0.724
+3,rmlm,0.579,0.73
+5,bagged,0.683,0.897
+5,emp,0.765,0.966
+5,emp+bag,0.749,0.74
+5,rmlm,0.624,0.791
