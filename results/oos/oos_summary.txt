@@ -1,0 +1,15 @@
+out-of-sample prediction of pair-wise joint exceedances (q=0.95, test = 2 years after the training window); mean over origins
+                    spearman   top30  origins
+train_years method                           
+3           bagged     0.396   3.400        5
+            cons       0.293   3.000        5
+            corr       0.504   6.600        5
+            emp        0.477   4.800        5
+            mktrm      0.059   2.200        5
+            rmlm       0.316   2.600        5
+5           bagged     0.397   2.667        3
+            cons       0.394   3.667        3
+            corr       0.592  10.000        3
+            emp        0.557   7.000        3
+            mktrm      0.034   2.333        3
+            rmlm       0.370   3.667        3

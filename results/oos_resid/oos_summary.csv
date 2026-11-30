@@ -1,0 +1,11 @@
+train_years,method,spearman,top30,origins
+3,bagged,0.11,5.2,5
+3,cons,0.113,3.8,5
+3,corr,0.293,8.8,5
+3,emp,0.18,5.8,5
+3,rmlm,0.108,4.6,5
+5,bagged,0.133,6.0,3
+5,cons,0.111,5.333,3
+5,corr,0.29,7.333,3
+5,emp,0.232,6.667,3
+5,rmlm,0.107,5.0,3
