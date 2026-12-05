@@ -1,0 +1,6 @@
+chance: dir@20=0.46 dir@30=1.03 skel@20=0.92 skel@30=2.07 src_top5=0.83
+        dir@20  skel@20  dir@30  skel@30  spearman  src_top5
+method                                                      
+bag        2.8      3.5     5.4      6.5     0.433       1.9
+coef       1.3      1.7     2.7      3.8     0.124       1.9
+fa         1.4      2.2     2.4      4.1     0.180       1.3

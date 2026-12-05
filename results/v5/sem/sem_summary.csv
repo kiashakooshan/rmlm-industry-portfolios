@@ -1,0 +1,17 @@
+,,AP_direct,AP_ancestor,AP_skeleton,F1,SHD
+,,mean,mean,mean,mean,mean
+c,method,,,,,
+0.0,bag_L20,0.891,0.678,0.906,0.782,20.8
+0.0,chi_tc_order,0.653,0.617,0.706,,
+0.0,fa_bag_L20,0.9,0.594,0.914,0.824,15.2
+0.0,rank_corr(skeleton only),,,0.809,,
+0.0,single_binary,0.359,0.316,0.4,0.551,60.5
+0.0,single_cont_margin,0.657,0.496,0.704,0.551,60.5
+0.0,tc_order_single_binary,0.409,0.345,0.445,0.599,50.7
+2.0,bag_L20,0.698,0.592,0.724,0.621,34.9
+2.0,chi_tc_order,0.278,0.319,0.38,,
+2.0,fa_bag_L20,0.912,0.622,0.921,0.849,13.9
+2.0,rank_corr(skeleton only),,,0.758,,
+2.0,single_binary,0.338,0.297,0.387,0.538,53.9
+2.0,single_cont_margin,0.371,0.349,0.421,0.538,53.9
+2.0,tc_order_single_binary,0.264,0.272,0.359,0.471,62.0

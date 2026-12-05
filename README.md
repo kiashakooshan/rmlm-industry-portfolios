@@ -560,3 +560,14 @@ Train on 3 or 5 years, predict pair-wise joint exceedances (q=0.95) in the next 
 - `python/factor_robust.py` -> `results/factor_robust/`: regressing each node on the cross-sectional mean before RMLM-Bag restores AP under an additive common factor (c=2: 0.45 -> 0.70; c=4: 0.34 -> 0.73) and costs nothing when there is no factor (0.744 -> 0.754). Dropping the 5% market-wide days helps less.
 - `python/freq_calibration.py` -> `results/freq_calibration/`: share of true edges by frequency bin. Model true: 0.05/0.17/0.45/0.86/1.00 for bins 0.1-0.3 ... 0.9-1.0. Factor raw: 0.10/0.23/0.36/0.64/0.96. Factor adjusted: 0.07/0.23/0.50/0.70/0.99. Frequency is monotone in precision but is not a probability.
 - `results/real_replication_resid/`: on real market-removed losses the frequency ranking still beats coefficient ranking for top-K overlap between consecutive windows (3y: 5.2 vs 4.2; 5y: 7.3 vs 3.3), and is not better than on raw losses (5.7 / 8.5).
+
+## Larger-replication headline table and disjoint-period replication (delta-update13)
+- `python/headline_bench.py` - 60 paired replications (d=30, n=2285, density 0.1) of single run vs RMLM-Bag vs FA-RMLM-Bag in three settings (model true; additive market factor c=2, c=4). Output: `results/headline/` (summary.txt: mean AP +- s.e., paired differences, win rate). Result: bagging +0.40 AP over the single run (100% wins); factor adjustment costs nothing when there is no factor (-0.004 +- 0.006) and gains +0.22 / +0.37 AP when there is one.
+- `python/period_replication.py` - five disjoint 9-year periods (1980-2025) of the same 30 industries; do top-ranked edges reappear in other periods? Output: `results/period_replication/`. Result: raw RMLM-Bag edges overlap strongly across eras (top-30 directed overlap 5.4 vs chance 1.0, Spearman 0.43), but after removing the market factor the overlap drops to 2.4 (Spearman 0.18): much of the reproducible structure is the persistent market-factor loading pattern.
+
+## Baseline comparison (delta-update14)
+- `python/baselines_bench.py` - 9 methods (published single run, tail-coef. order, empirical chi, rank correlation, chi+order, fixed-order bootstrap, FA-only, bag-only, FA-RMLM-Bag) x 60 paired replications x 3 settings; `--summarize` prints results/baselines/summary.txt.
+- `python/period_baselines.py` - the same baselines scored for cross-period reproducibility on five disjoint periods (B=150): results/period_baselines_B150.
+
+## V5 pilot (branch v5-pilot)
+`python/v5_audit.py`, `v5_bench.py`, `v5_sem.py`, `v5_collect.py`, `baselines_bench_fixedtruth.py`, `tests/test_v5_truth.py`; results in `results/v5/` (V5_REPORT.md, V5_RESULTS.csv), `results/baselines_fixedtruth/`. **Key audit finding: the simulation ground truth `hard_threshold_dag(A, 0.0)` contained ~11 float-noise redundant edges per graph; corrected truth uses delta=1e-9. Earlier simulation results (headline, baselines, calibration) used the old truth and are kept unchanged.**

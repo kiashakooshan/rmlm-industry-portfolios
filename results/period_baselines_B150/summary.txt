@@ -1,0 +1,10 @@
+mean over 10 period pairs; chance dir30=1.03, skel30=2.07
+           dir30  skel30  spearman
+method                            
+single       2.7     3.8     0.124
+tc_single    1.0     1.9     0.003
+chi_skel     NaN     9.4     0.675
+rho_skel     NaN    11.8     0.750
+fixed_bag    2.4     3.3     0.167
+bag          5.0     5.8     0.434
+fa_bag       3.3     5.0     0.193

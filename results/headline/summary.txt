@@ -1,0 +1,16 @@
+B=30, d=30, n=2285, density 0.1; mean AP (directed) +- s.e.
+c=0 single  AP=0.344 +- 0.007
+c=0 bag     AP=0.747 +- 0.009
+c=0 fa_bag  AP=0.743 +- 0.008
+c=0   bag-single: +0.403 +- 0.008  win 100%  (n=60)
+c=0   fa_bag-bag: -0.004 +- 0.006  win 43%  (n=60)
+c=2 single  AP=0.234 +- 0.010
+c=2 bag     AP=0.519 +- 0.014
+c=2 fa_bag  AP=0.743 +- 0.009
+c=2   bag-single: +0.286 +- 0.011  win 100%  (n=60)
+c=2   fa_bag-bag: +0.223 +- 0.013  win 100%  (n=60)
+c=4 single  AP=0.164 +- 0.007
+c=4 bag     AP=0.379 +- 0.014
+c=4 fa_bag  AP=0.748 +- 0.008
+c=4   bag-single: +0.215 +- 0.010  win 100%  (n=60)
+c=4   fa_bag-bag: +0.369 +- 0.014  win 100%  (n=60)

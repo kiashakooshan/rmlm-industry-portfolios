@@ -1,0 +1,9 @@
+[1] truth edges, 20 seeds: delta=0: mean 50.8; delta=1e-9: 40.5; delta=1e-6: 40.5; seeds where delta=0 differs from 1e-9: 20
+[1] every truth edge (j->i) is a generating edge C[i,j]>0: False; truth edges pointing against the ancestor relation: 0
+[2] Algorithm 2 with the TRUE order: mean |A_hat - A| = 0.0390 (mean A = 0.0553); edges at delta=0.1 vs truth: P/R = (0.52, 0.79)
+[2] Algorithm 1 on clean max-linear data: ancestor pairs ordered correctly (ancestor in an earlier or equal generation): 1.000; strictly: 0.975; generations: 9
+[3] single run on clean data: 68 edges, 37 correct, 0 reversed relative to truth, 31 other false
+[4] real losses (2285, 30): share of exact zeros 0.53; ties get distinct ranks by row order inside the transform (affects only the bulk, extremes are unaffected)
+[4] Frechet(2) transform: max 44.7 vs theoretical quantile 44.7; median 1.201 vs 1.201
+[5] AP directed: perfect 1.000, all-edges-reversed 0.054 (skeleton 1.000), random 0.062 vs density 0.054
+[6] seeds: data seeds 5000-5009 (V5), 3000-3059 (headline), 950-953 (component sweep/tuning); bootstrap RNG seed 7+rep shared across methods (common random numbers). Pipeline hyperparameters (k1=0.11n, k2=0.04n, delta=0.1, a=1.3, eps=0.1) were fixed before V5 and not tuned on V5 seeds; the factor proxy is computed from the evaluated data only (no ground truth); bootstrap re-ranks to Frechet inside every resample (no leakage across resamples).

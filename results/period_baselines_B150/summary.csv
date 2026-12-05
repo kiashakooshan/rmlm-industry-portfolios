@@ -1,0 +1,8 @@
+method,dir30,skel30,spearman
+single,2.7,3.8,0.124
+tc_single,1.0,1.9,0.003
+chi_skel,,9.4,0.675
+rho_skel,,11.8,0.75
+fixed_bag,2.4,3.3,0.167
+bag,5.0,5.8,0.434
+fa_bag,3.3,5.0,0.193
