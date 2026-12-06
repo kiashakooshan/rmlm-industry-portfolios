@@ -1,0 +1,20 @@
+{
+ "raw_bag|proj=False": 0.6,
+ "raw_bag|proj=True": 0.6,
+ "FA_bag|proj=False": 0.6,
+ "FA_bag|proj=True": 0.6,
+ "fixed_fusion|proj=False": 0.45,
+ "fixed_fusion|proj=True": 0.45,
+ "LR|proj=False": 0.35,
+ "LR|proj=True": 0.35,
+ "MLP|proj=False": 0.3,
+ "MLP|proj=True": 0.35,
+ "HGB|proj=False": 0.3,
+ "HGB|proj=True": 0.3,
+ "HGB_no_graph_diag|proj=False": 0.35,
+ "HGB_no_graph_diag|proj=True": 0.35,
+ "HGB_raw_features_only|proj=False": 0.25,
+ "HGB_raw_features_only|proj=True": 0.25,
+ "LR_shuffled_labels|proj=False": 0.05,
+ "LR_shuffled_labels|proj=True": 0.05
+}

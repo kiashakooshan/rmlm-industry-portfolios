@@ -1,0 +1,6 @@
+{"branch":"v6-pilot (from v5-pilot ffc4b66)","truth_delta":1e-9,"d":30,"n":2285,"algorithm":{"a":1.3,"eps":0.1,"k1":"0.11n","k2":"0.04n","delta":0.1},
+ "fair60":{"seeds":"7000..7059","c":[0,2,4],"B":30,"block":20},
+ "learning":{"train_graph_ids":"8000-8079","val":"8100-8119","test":"8200-8229","B_per_data_version":20,"structures":["er","hub","layered"],"density":[0.05,0.1,0.15],"c":[0,1,2,4],"node_labels":"randomly permuted","features":["see FEATS in python/v6_features.py (21)"],
+  "models":"sklearn LogisticRegression / MLPClassifier / HistGradientBoostingClassifier; grids in python/v6_learn.py","selection":"hyperparameters: val mean per-graph directed AP; thresholds: val mean per-graph F1 (grid 0.05..0.95), separately with/without projection"},
+ "sem":{"graph_ids":"9000-9029","c":"15 graphs c=0, 15 graphs c=2","density":0.1,"retraining":false},
+ "commands":["python v6_audit_close.py","python v6_fair60.py --start 0 --stop 30 ; --start 30 --stop 60","python v6_features.py --split train|val|test","python v6_learn.py","python v6_budget_check.py","python v6_collect.py","python test_v6.py"]}

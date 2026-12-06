@@ -1,0 +1,10 @@
+method,er,hub,layered
+FA_bag,0.762,0.787,0.715
+HGB,0.827,0.837,0.81
+HGB_no_graph_diag,0.829,0.838,0.804
+HGB_raw_features_only,0.651,0.75,0.738
+LR,0.818,0.821,0.772
+LR_shuffled_labels,0.044,0.031,0.058
+MLP,0.83,0.865,0.83
+fixed_fusion,0.755,0.804,0.74
+raw_bag,0.508,0.68,0.629
