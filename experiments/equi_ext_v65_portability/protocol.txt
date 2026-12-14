@@ -1,0 +1,10 @@
+EQUI-EXT portability development only, separate namespace portability-20261214.
+No V64 promotion, fitting, tuning, held-out roots or threshold selection.
+Before scoring: n=1000, d=10/30/60, 4 independent graphs per size; same ER DAG
+and shocks paired clean/latent. S3ME generator-inspired, 1/U, weights [.6,.9],
+edge probability 2/(d-1), floor(d/10) hidden sources with 5 targets [.5,.8].
+No proxies exposed. Random column order. Target generated directed edges,
+including possibly redundant ones. Mean per-graph AP on all directed pairs,
+tied scores grouped. Real Danube: physical adjacency only, unordered pairs
+max across directions. Compare overlap, directional and two-hop path penalty.
+Test one paired row/column shuffle per case. No superiority or causal claims.

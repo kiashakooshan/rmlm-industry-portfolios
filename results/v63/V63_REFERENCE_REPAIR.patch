@@ -1,0 +1,992 @@
+diff --git a/python/v63_reference.py b/python/v63_reference.py
+new file mode 100644
+index 0000000..3567d51
+--- /dev/null
++++ b/python/v63_reference.py
+@@ -0,0 +1,533 @@
++"""Finite-sample port of pinned CJS_functions_code.R, plus named research wrappers.
++
++Source SHA-256: 34dd8a01a5d838e46a07d148b4c8b31d926fb58469219c271c8ff24ee803ec83
++This is not a claim of equivalence until the exported R fixtures pass. Arrays here
++are observations by nodes; A[i,j] is child i / source j. Groups are source-first
++and retain the R within-generation ordering. Returned edges are (source, child).
++No historical project file is imported or edited. No simulation is performed.
++"""
++from __future__ import annotations
++
++import time
++import math
++import numpy as np
++from scipy.stats import rankdata
++
++
++SOURCE_SHA256 = "34dd8a01a5d838e46a07d148b4c8b31d926fb58469219c271c8ff24ee803ec83"
++
++
++def _sum(x, axis=None):
++    # R colSums/sum accumulate in extended precision on the reference platform.
++    return np.asarray(np.sum(x, axis=axis, dtype=np.longdouble), dtype=float)
++
++
++def frechet_reference(X):
++    X = np.asarray(X, dtype=float)
++    if X.ndim != 2 or not np.isfinite(X).all() or X.shape[0] < 2:
++        raise ValueError("X must be a finite observations-by-nodes matrix")
++    n = len(X)
++    ranks = rankdata(X, method="max", axis=0)
++    # Preserve R's ECDF then n/(n+1) multiplication, not a substituted ordinal rank.
++    # R applies scalar libm log/pow. NumPy's vectorized approximations can
++    # differ by one ulp, which matters for the authentic zero-width grouping
++    # boundary. Cache the scalar transform by integer rank without changing
++    # the ECDF convention or introducing a comparison tolerance.
++    values = np.array([0.0] + [math.pow(-math.log((n/(n+1.0))*(r/n)), -0.5)
++                               for r in range(1,n+1)])
++    return values[ranks.astype(int)]
++
++
++def _tail(Z, k, *, radius_ties="include", sort_squares=False):
++    if not 1 <= int(k) <= len(Z):
++        raise ValueError("k must be between 1 and n")
++    Q = np.asarray(Z, float) ** 2
++    R2 = _sum(np.sort(Q, axis=1) if sort_squares else Q, axis=1)
++    threshold = np.sort(R2)[-int(k)]
++    if radius_ties == "include":
++        indices = np.flatnonzero(R2 >= threshold)
++    elif radius_ties == "topk":
++        indices = np.argsort(-R2, kind="stable")[:int(k)]
++    else:
++        raise ValueError(radius_ties)
++    if len(indices) < 2:
++        raise ValueError("Pinned R angular routines drop matrix dimensions with one selected tail observation; at least two selected observations required")
++    with np.errstate(divide="ignore", invalid="ignore"):
++        omega2 = Q[indices] / R2[indices, None]
++    return R2, indices, omega2, float(threshold)
++
++
++def _trace_scale(trace, kind, nodes, Z, k, tail, **extra):
++    if trace is None:
++        return
++    R2, indices, omega2, threshold = tail
++    trace.append(dict(kind=kind, nodes=list(nodes), k=int(k), R2=R2.copy(),
++                      indices=indices.copy(), omega2=omega2.copy(),
++                      threshold=threshold, n_included=int(len(indices)), **extra))
++
++
++def sigma_coefficient(F, nodes, k, *, trace=None, radius_ties="include",
++                      global_radius=False, sort_squares=False):
++    """R sigma_M_I: local unweighted radius, ties included, actual-count mean.
++
++    global_radius and topk are explicit ablation departures, never R defaults.
++    """
++    nodes = list(nodes)
++    if not nodes:
++        return 0.0
++    Z = F[:, nodes]
++    if global_radius:
++        tail = _tail(F, k, radius_ties=radius_ties, sort_squares=sort_squares)
++        R2, indices, _, threshold = tail
++        omega2 = Z[indices] ** 2 / R2[indices, None]
++        mass = F.shape[1]
++        tail = (R2, indices, omega2, threshold)
++    else:
++        tail = _tail(Z, k, radius_ties=radius_ties, sort_squares=sort_squares)
++        mass = len(nodes)
++    value = float(mass * _sum(np.max(tail[2], axis=1)) / len(tail[1]))
++    _trace_scale(trace, "coefficient_sigma", nodes, Z, k, tail,
++                 mass=float(mass), divisor=int(len(tail[1])), value=value)
++    return value
++
++
++def _initial_delta(F, candidate, comparator, k, a, trace=None):
++    nodes = [candidate, comparator]
++    Z = F[:, nodes]
++    t0 = _tail(Z, k)
++    t1 = _tail(Z * np.array([a, 1.0]), k)
++    # R sigma_M always has mass 2, followed by (1+a^2)/2 outside.
++    s0 = float(2.0 * _sum(np.max(t0[2], axis=1)) / k)
++    s1 = float(2.0 * _sum(np.max(t1[2], axis=1)) / k)
++    value = (1 + a * a) / 2.0 * s1 - s0 - (a * a - 1)
++    _trace_scale(trace, "order_initial_unweighted", nodes, Z, k, t0,
++                 mass=2.0, divisor=int(k), value=s0)
++    _trace_scale(trace, "order_initial_weighted", nodes,
++                 Z * np.array([a, 1.0]), k, t1,
++                 mass=float(1+a*a), divisor=int(k), value=(1+a*a)/2*s1,
++                 delta=float(value), weights=[a, 1.0])
++    return float(value)
++
++
++def _later_delta(F, comparator, candidate, known_sink_first, k, a, trace=None):
++    nodes = [comparator, candidate] + list(known_sink_first)
++    weights = np.array([1.0] + [a] * (len(nodes) - 1))
++    Z = F[:, nodes] * weights
++    tail = _tail(Z, k)
++    y = tail[2]
++    y3 = y / (weights[None, :] ** 2)
++    mass = 1.0 + a * a * (len(nodes) - 1)
++    ycm = np.max(y3[:, 1:], axis=1)
++    s1 = float(mass * _sum(np.max(y, axis=1)) / k)
++    s2 = float(mass * _sum(np.maximum(y3[:, 0], ycm)) / k)
++    s3 = float(mass * _sum(ycm) / k)
++    # Match R line177's left-associated multiplication before division. The
++    # algebraically equivalent (a^2-1)*s3 can change an exact-zero score by ulps.
++    value = s1 - s2 - (((a * a - 1.0) * mass) * float(_sum(ycm))) / k
++    _trace_scale(trace, "order_later_common_weighted", nodes, Z, k, tail,
++                 mass=mass, divisor=int(k), s1=s1, s2=s2, s3=s3,
++                 value=float(value), weights=weights.tolist())
++    return float(value)
++
++
++def _select(colmin, remaining, eps, tie_band=0.0):
++    best = float(np.max(colmin[remaining]))
++    band = tie_band * max(1.0, float(np.max(np.abs(colmin[remaining]))))
++    selected = [j for j in remaining if abs(colmin[j] - best) <= abs(eps * best) + band]
++    # R which returns indices in ascending order, then ascending-score sort.
++    selected = sorted(selected, key=lambda j: colmin[j])
++    if not selected:
++        raise FloatingPointError("R-compatible selection yielded no node")
++    return selected, best
++
++
++def order_reference(F, k, a=1.3, eps=0.1, *, collect_scales=False, tie_band=0.0):
++    """Port of R causord_eps_a; returns a dictionary with stages and permutations."""
++    F = np.asarray(F, float)
++    d = F.shape[1]
++    if d < 2:
++        raise ValueError("Pinned R causal-order routine requires at least two nodes")
++    scale_trace = [] if collect_scales else None
++    delta = np.full((d, d), np.inf)
++    for candidate in range(d):
++        for comparator in range(d):
++            if candidate != comparator:
++                delta[comparator, candidate] = _initial_delta(
++                    F, candidate, comparator, k, a, scale_trace)
++    colmin = np.min(delta, axis=0)
++    known, best = _select(colmin, list(range(d)), eps, tie_band)
++    groups = [known.copy()]
++    trace = [dict(generation=0, known_before=[], delta=delta.copy(),
++                  col_min=colmin.copy(), best=best,
++                  tolerance=abs(eps*best), tie_band=tie_band,
++                  chosen=known.copy())]
++    while len(known) <= d - 2:
++        remaining = [j for j in range(d) if j not in known]
++        delta = np.full((d, d), np.inf)
++        for comparator in remaining:
++            for candidate in remaining:
++                if candidate != comparator:
++                    delta[comparator, candidate] = _later_delta(
++                        F, comparator, candidate, known, k, a, scale_trace)
++        colmin = np.min(delta, axis=0)
++        chosen, best = _select(colmin, remaining, eps, tie_band)
++        trace.append(dict(generation=len(groups), known_before=known.copy(),
++                          delta=delta.copy(), col_min=colmin.copy(), best=best,
++                          tolerance=abs(eps*best), tie_band=tie_band,
++                          chosen=chosen.copy()))
++        groups.append(chosen.copy())
++        known = chosen + known
++    remaining = [j for j in range(d) if j not in known]
++    # Preserve the possibly empty final generation emitted by the exact R source.
++    groups.append(remaining)
++    order = remaining + known
++    return dict(groups=groups, order=order, order_trace=trace,
++                scaling_trace=scale_trace or [])
++
++
++def _validate_groups(groups, d, order=None):
++    groups = [[int(v) for v in group] for group in groups]
++    if any(not group for group in groups[:-1]):
++        raise ValueError("Only the R-emitted terminal empty generation is supported; interior empty blocks are invalid")
++    flat = [v for group in groups for v in group]
++    if sorted(flat) != list(range(d)):
++        raise ValueError("groups must partition all nodes exactly once")
++    expected_order = [v for group in groups[::-1] for v in group]
++    order = expected_order if order is None else list(map(int, order))
++    if sorted(order) != list(range(d)):
++        raise ValueError("order must be a permutation")
++    # R uses block sizes, so provided order must place matching blocks together.
++    start = 0
++    for group in groups[::-1]:
++        if set(order[start:start+len(group)]) != set(group):
++            raise ValueError("order is not compatible with generation blocks")
++        start += len(group)
++    return groups, order
++
++
++def _postprocess(B):
++    clipped = np.maximum(B, 0.0)
++    A0 = np.sqrt(clipped)
++    norms = np.sqrt(_sum(A0 ** 2, axis=1))
++    with np.errstate(invalid="ignore", divide="ignore"):
++        A = A0 / norms[:, None]
++    return dict(A2_signed=B, A2_clipped=clipped, A_before_normalization=A0,
++                row_norms=norms, A=A)
++
++
++def coefficient_reference(F, k, groups, order=None, *, collect_scales=False,
++                          radius_ties="include", global_radius=False,
++                          clip_during=False, normalize=True,
++                          mask_same_generation=True):
++    """Port of R A_generations; clipping occurs after the recursion by default.
++
++    Reference R does not itself postprocess. We also return the paper/old driver's
++    clipped, square-rooted and row-normalized matrices as separately named stages.
++    clip_during/global_radius/topk are explicit diagnostic departures.
++    """
++    F = np.asarray(F, float)
++    d = F.shape[1]
++    if d < 2:
++        raise ValueError("Pinned R coefficient routine requires at least two nodes")
++    groups, order = _validate_groups(groups, d, order)
++    Z = F[:, order]
++    trace = [] if collect_scales else None
++    cache = {}
++    def sigma(nodes):
++        nodes = tuple(nodes)
++        if not nodes:
++            return 0.0
++        if nodes not in cache:
++            cache[nodes] = sigma_coefficient(Z, nodes, k, trace=trace,
++                radius_ties=radius_ties, global_radius=global_radius)
++        return cache[nodes]
++    b = np.zeros((d, d))
++    for i in range(d-1, 0, -1):
++        b[i, i] = sigma(range(i, d)) - sigma(range(i+1, d))
++        if clip_during:
++            b[i, i] = max(b[i, i], 0.0)
++    b[0, 0] = sigma(range(d)) - float(_sum(np.diag(b)))
++    if clip_during:
++        b[0, 0] = max(b[0, 0], 0.0)
++    block_of = {}
++    for g, group in enumerate(groups):
++        for node in group:
++            block_of[node] = g
++    raw_steps = []
++    for i in range(d-1):
++        for j in range(i+1, d):
++            value = (sigma([i] + list(range(j+1, d)))
++                     - float(_sum(b[i, i:j])) - sigma(range(j+1, d)))
++            b[i, j] = max(value, 0.0) if clip_during else value
++            same_generation = block_of[order[i]] == block_of[order[j]]
++            if same_generation and mask_same_generation:
++                b[i, j] = 0.0
++            raw_steps.append(dict(i=i, j=j, child=order[i], source=order[j],
++                                  raw_value=float(value),
++                                  masked_same_generation=bool(same_generation and mask_same_generation),
++                                  stored_value=float(b[i, j])))
++    original = np.zeros_like(b)
++    original[np.ix_(order, order)] = b
++    ans = _postprocess(original)
++    if not normalize:
++        ans["A"] = ans["A_before_normalization"].copy()
++    ans.update(A2_ordered_signed=b, order=order, groups=groups,
++               coefficient_trace=raw_steps, scaling_trace=trace or [])
++    return ans
++
++
++def groupcut_coefficients(F, k, groups, *, clip_during=False,
++                          radius_ties="include", global_radius=False,
++                          collect_scales=False, normalize=True):
++    """Population-valid set-cut estimator; NOT identical to R's finite recursion."""
++    F = np.asarray(F, float)
++    d = F.shape[1]
++    groups, order = _validate_groups(groups, d)
++    trace = [] if collect_scales else None
++    cache = {}
++    def sigma(nodes):
++        key = tuple(sorted(nodes))
++        if not key:
++            return 0.0
++        if key not in cache:
++            cache[key] = sigma_coefficient(F, key, k, trace=trace,
++                radius_ties=radius_ties, global_radius=global_radius,
++                sort_squares=True)
++        return cache[key]
++    B = np.zeros((d, d))
++    for t, G in enumerate(groups):
++        E = [v for g in groups[:t] for v in g]
++        for i in G:
++            v = sigma([i] + E) - sigma(E)
++            B[i, i] = max(v, 0.0) if clip_during else v
++            mass = B[i, i]
++            for u in range(t-1, -1, -1):
++                earlier = [v for g in groups[:u] for v in g]
++                values = []
++                for j in groups[u]:
++                    S = earlier + [v for v in groups[u] if v != j]
++                    v = sigma([i] + S) - sigma(S) - mass
++                    B[i, j] = max(v, 0.0) if clip_during else v
++                    values.append(B[i, j])
++                mass += float(_sum(sorted(values)))
++    result = _postprocess(B)
++    if not normalize:
++        result["A"] = result["A_before_normalization"].copy()
++    result.update(groups=groups, order=order, A2_ordered_signed=B[np.ix_(order,order)],
++                  scaling_trace=trace or [])
++    return result
++
++
++def margins_reference(A, delta=0.1):
++    """Port of mwp_gr_eps with no diagonal safeguard added to reference behavior."""
++    A = np.asarray(A, float)
++    d = len(A)
++    H = np.zeros_like(A)
++    for source in range(d):
++        for child in range(d):
++            if source == child:
++                continue
++            mid = [0.0]
++            for k in range(d):
++                if k in (source, child):
++                    continue
++                prod = A[child, k] * A[k, source]
++                if prod > 0:
++                    with np.errstate(divide="ignore", invalid="ignore"):
++                        mid.append(float(np.divide(prod, A[k, k])))
++                elif not np.isfinite(prod):
++                    mid.append(np.nan)
++            H[child, source] = np.nanmax(mid)
++    gap = A - H
++    np.fill_diagonal(gap, 0)
++    # R does not inspect the diagonal in its final off-diagonal `if`. NaN
++    # diagonal denominators enter midpath, then max(..., na.rm=TRUE) removes
++    # those terms. A NaN OFF-diagonal target instead makes R's `if` error.
++    # Preserve the former behavior and explicitly reject the latter state.
++    off_diagonal = ~np.eye(d,dtype=bool)
++    if np.isnan(A[off_diagonal]).any():
++        raise FloatingPointError("R mwp_gr_eps cannot compare a NaN off-diagonal coefficient")
++    edges = {(j, i) for i in range(d) for j in range(d)
++             if i != j and (H[i,j] + delta < A[i,j])}
++    status = "ok" if np.isfinite(A).all() else "nonfinite_reference_coefficients"
++    return dict(H=H, margins=gap,
++                positive_margins=np.where(A > 0, gap, 0.0),
++                edges=edges, status=status)
++
++
++def reference_pipeline(X, a=1.3, eps=0.1, k1=250, k2=100, delta=0.1, *,
++                       groups=None, order=None, frechet=None, collect_scales=False,
++                       coefficient_options=None, order_options=None,
++                       apply_threshold=True):
++    """Complete named R-compatible reference, with optional fixed order/groups."""
++    started = time.perf_counter()
++    F = frechet_reference(X) if frechet is None else np.asarray(frechet, float)
++    if groups is None:
++        ordering = order_reference(F, k1, a, eps, collect_scales=collect_scales,
++                                   **(order_options or {}))
++        groups, order = ordering["groups"], ordering["order"]
++    else:
++        groups, order = _validate_groups(groups, F.shape[1], order)
++        ordering = dict(groups=groups, order=order, order_trace=[], scaling_trace=[])
++    coeff = coefficient_reference(F, k2, groups, order,
++                                  collect_scales=collect_scales,
++                                  **(coefficient_options or {}))
++    out = dict(estimator="R-compatible-sequential", F=F, **ordering)
++    out.update(coeff)
++    out["scaling_trace"] = ordering["scaling_trace"] + coeff["scaling_trace"]
++    if apply_threshold:
++        out.update(margins_reference(out["A"], delta))
++    out["runtime_seconds"] = time.perf_counter() - started
++    return out
++
++
++def research_pipeline(X, a=1.3, eps=0.1, k1=250, k2=100, delta=0.1, *,
++                      square_floor=1e-12, diagonal_floor=1e-6,
++                      group_tie_band=5e-12, edge_boundary_band=1e-10,
++                      collect_scales=False, frechet=None, groups=None,
++                      coefficient_mode="sequential"):
++    """Canonical-observation R wrapper with explicit ambiguous-pair abstention.
++
++    Canonical keys are the complete observed rank columns in their input row
++    sequence. This removes node-name dependence, but is NOT sample-row-order
++    invariant. Duplicate rank columns are exchangeable; coefficients are orbit
++    averaged for reporting and all incident pair decisions abstain. No total
++    causal ordering is inferred within a generation. Floors are frozen controls,
++    not tuned on synthetic truth; dropping an undefined path is never permitted.
++    """
++    started = time.perf_counter()
++    F = frechet_reference(X) if frechet is None else np.asarray(frechet, float)
++    d = F.shape[1]
++    keys = [tuple(F[:, j]) for j in range(d)]
++    canonical = sorted(range(d), key=lambda j: keys[j])
++    inverse = np.argsort(canonical)
++    canonical_groups = None if groups is None else [sorted(inverse[g].tolist()) for g in groups]
++    canon = reference_pipeline(X, a, eps, k1, k2, delta,
++                               frechet=F[:, canonical], collect_scales=collect_scales,
++                               groups=canonical_groups,
++                               order_options=dict(tie_band=group_tie_band),
++                               apply_threshold=False)
++    if coefficient_mode == "groupcut":
++        grouped = groupcut_coefficients(F[:,canonical],k2,canon["groups"],
++                                        clip_during=False,collect_scales=collect_scales)
++        canon.update(grouped)
++    elif coefficient_mode != "sequential":
++        raise ValueError(coefficient_mode)
++    equivalence = []
++    for j in range(d):
++        if not any(j in block for block in equivalence):
++            equivalence.append([k for k in range(d) if keys[canonical[k]] == keys[canonical[j]]])
++    duplicates = [block for block in equivalence if len(block) > 1]
++    B = canon["A2_signed"].copy()
++    # Reynolds average over permutations of equal observed columns; diagonal
++    # and off-diagonal orbits are distinct under simultaneous relabeling.
++    original = B.copy()
++    for left in equivalence:
++        for right in equivalence:
++            block = original[np.ix_(left, right)]
++            if left != right:
++                B[np.ix_(left, right)] = float(_sum(block) / block.size)
++            elif len(left) > 1:
++                diagonal_mean = float(_sum(np.diag(block)) / len(left))
++                off = ~np.eye(len(left), dtype=bool)
++                off_mean = float(_sum(block[off]) / np.sum(off))
++                B[np.ix_(left, left)] = off_mean
++                B[left, left] = diagonal_mean
++    square_tolerance = square_floor * np.maximum(1.0,np.max(np.abs(B),axis=1))
++    B[np.abs(B) <= square_tolerance[:,None]] = 0.0
++    processed = _postprocess(B)
++    A = processed["A"]
++    invalid_normalization = set(np.flatnonzero(~np.isfinite(A).all(axis=1)))
++    # A zero-row representation is only an export convention for an unresolved
++    # node. Every incident decision/score explicitly abstains below.
++    A = np.nan_to_num(A,nan=0.0,posinf=0.0,neginf=0.0)
++    processed["A"] = A
++    bad_nodes = invalid_normalization | set(np.flatnonzero(np.diag(A) <= diagonal_floor))
++    ambiguous_nodes = {j for block in duplicates for j in block} | bad_nodes
++    uncertain = np.zeros((d, d), bool)
++    for i in range(d):
++        for j in range(d):
++            if i == j:
++                continue
++            if i in ambiguous_nodes or j in ambiguous_nodes:
++                uncertain[i,j] = True
++            for k in range(d):
++                if k in (i,j):
++                    continue
++                if k in invalid_normalization and A[i,k] > 0:
++                    # The zero row exported for k is not certified support.
++                    uncertain[i,j] = True
++                if (k in ambiguous_nodes or not np.isfinite(A[k,k])
++                        or A[k,k] <= diagonal_floor):
++                    product = A[i,k] * A[k,j]
++                    if not np.isfinite(product) or product > 0:
++                        uncertain[i,j] = True
++    edge_info = margins_reference(A, delta)
++    edge_scale = np.maximum(1.0,np.maximum(np.abs(A),np.abs(edge_info["H"])))
++    boundary = (np.isfinite(edge_info["margins"])
++                & (np.abs(edge_info["margins"]-delta) <= edge_boundary_band*edge_scale))
++    np.fill_diagonal(boundary,False)
++    uncertain |= boundary
++    edge_info["edges"] = {(j,i) for j,i in edge_info["edges"] if not uncertain[i,j]}
++    edge_info["margins"][uncertain] = np.nan
++    edge_info["positive_margins"][uncertain] = np.nan
++    scores = A.copy()
++    scores[uncertain] = np.nan
++    # Merge generation intervals touched by duplicate equivalence classes. This
++    # reports only stable partial-order information for indistinguishable nodes.
++    groups = [g.copy() for g in canon["groups"] if g]
++    original_group_labels = {j:t for t,g in enumerate(groups) for j in g}
++    while True:
++        labels = {j:t for t,g in enumerate(groups) for j in g}
++        changed = False
++        for block in duplicates:
++            lo,hi = min(labels[j] for j in block),max(labels[j] for j in block)
++            if lo != hi:
++                groups[lo:hi+1] = [[j for g in groups[lo:hi+1] for j in g]]
++                changed = True
++                break
++        if not changed:
++            break
++    # Merging exchangeable classes can also merge previously distinct blocks.
++    # Their intervening orientations are unresolved, not fresh causal negatives.
++    for group in groups:
++        for i in group:
++            for j in group:
++                if i != j and original_group_labels[i] != original_group_labels[j]:
++                    uncertain[i,j] = True
++    edge_info["edges"] = {(j,i) for j,i in edge_info["edges"] if not uncertain[i,j]}
++    edge_info["margins"][uncertain] = np.nan
++    edge_info["positive_margins"][uncertain] = np.nan
++    scores[uncertain] = np.nan
++    out = dict(canon)
++    out.update(processed)
++    out.update(edge_info)
++    for name in ("A2_signed","A2_clipped","A_before_normalization","A","H","margins","positive_margins"):
++        M = out[name]
++        original_labels = np.empty_like(M)
++        original_labels[np.ix_(canonical,canonical)] = M
++        out[name] = original_labels
++    out["F"] = F
++    out["row_norms"] = processed["row_norms"][inverse]
++    out["scores"] = np.empty_like(scores)
++    out["scores"][np.ix_(canonical,canonical)] = scores
++    out["abstention_mask"] = np.empty_like(uncertain)
++    out["abstention_mask"][np.ix_(canonical,canonical)] = uncertain
++    out["edges"] = {(canonical[j],canonical[i]) for j,i in edge_info["edges"]}
++    out["groups"] = [[canonical[j] for j in g] for g in groups]
++    out["groups_semantics"] = "source-first partial-order blocks; intervals joined by exchangeable duplicate classes are unresolved and no within-block edge is asserted"
++    out["order"] = [j for g in out["groups"][::-1] for j in g]
++    out["duplicate_classes"] = [[canonical[j] for j in g] for g in duplicates]
++    out["small_diagonal_nodes"] = sorted(canonical[j] for j in bad_nodes)
++    out["invalid_normalization_nodes"] = sorted(canonical[j] for j in invalid_normalization)
++    out["edge_boundary_mask"] = np.empty_like(boundary)
++    out["edge_boundary_mask"][np.ix_(canonical,canonical)] = boundary
++    out["square_tolerances"] = square_tolerance[inverse]
++    out["canonical_order"] = canonical
++    out["trace_coordinate_system"] = "canonical"
++    out["raw_coefficient_A2_ordered_signed"] = out["A2_ordered_signed"].copy()
++    out["A2_ordered_signed"] = out["A2_signed"][np.ix_(out["order"],out["order"])]
++    out["estimator"] = "Canonical-observation-R-safe" if coefficient_mode=="sequential" else "Canonical-groupcut-signed-safe"
++    out["status"] = "partial_abstention" if uncertain.any() else edge_info["status"]
++    out["runtime_seconds"] = time.perf_counter() - started
++    return out
+diff --git a/python/test_v63_reference_fixtures.py b/python/test_v63_reference_fixtures.py
+new file mode 100644
+index 0000000..dee7954
+--- /dev/null
++++ b/python/test_v63_reference_fixtures.py
+@@ -0,0 +1,120 @@
++"""Compare portable expected R stages without R or network access."""
++from pathlib import Path
++import argparse
++import json
++import sys
++import time
++import numpy as np
++import pandas as pd
++import v63_reference as R
++
++def groups_from_csv(path):
++    rows=pd.read_csv(path)
++    return [[int(v) for v in group.node.dropna()] for _,group in rows.groupby("generation",sort=True)]
++
++def matrix(path):
++    return np.loadtxt(path,delimiter=",",ndmin=2)
++
++def numeric_check(actual,expected,ordinary_coefficient=False):
++    if actual.shape!=expected.shape:
++        return dict(passed=False,error="shape",max_abs=np.nan,tolerance=np.nan)
++    finite=np.isfinite(actual)&np.isfinite(expected)
++    same_nonfinite=np.array_equal(np.isnan(actual),np.isnan(expected)) and np.array_equal(np.isposinf(actual),np.isposinf(expected)) and np.array_equal(np.isneginf(actual),np.isneginf(expected))
++    err=float(np.max(np.abs(actual[finite]-expected[finite]))) if finite.any() else 0.
++    scale=max(1.,float(np.max(np.abs(expected[np.isfinite(expected)])))) if np.isfinite(expected).any() else 1.
++    tol=1e-8 if ordinary_coefficient else 5e-11+5e-10*scale
++    return dict(passed=bool(same_nonfinite and err<=tol),error="",max_abs=err,tolerance=tol)
++
++def run(inputs,expected,output,subset=None):
++    cases=pd.read_csv(inputs/"cases.csv").fillna("")
++    if subset:
++        cases=cases[cases.case_id.isin(subset)]
++    output.mkdir(parents=True,exist_ok=True)
++    rows=[];statuses=[]
++    for row in cases.to_dict("records"):
++        case=row["case_id"];exp=expected/case
++        if not (exp/"status.csv").exists():
++            statuses.append(dict(case_id=case,status="missing_R_output"));continue
++        rs=pd.read_csv(exp/"status.csv").iloc[0].to_dict()
++        X=pd.read_csv(inputs/row["input_path"]).to_numpy(float)
++        kw=dict(a=float(row["a"]),eps=float(row["eps"]),k1=int(row["k1"]),k2=int(row["k2"]),delta=float(row["delta"]))
++        if int(row["already_frechet"]):kw["frechet"]=X
++        if row.get("order_mode")=="known":kw["groups"]=groups_from_csv(inputs/row["known_groups_path"])
++        t=time.perf_counter()
++        try:
++            p=R.reference_pipeline(X,apply_threshold=False,**kw)
++            status="OK"
++            exception=""
++            try:
++                p.update(R.margins_reference(p["A"],kw["delta"]))
++            except FloatingPointError as e:
++                # Preserve the exported partial reference stages and its error.
++                status="ERROR";exception=f"{type(e).__name__}: {e}"
++                diagnostic=p["A"].copy()
++                off=~np.eye(len(diagnostic),dtype=bool)
++                diagnostic[off&np.isnan(diagnostic)]=0.
++                h=R.margins_reference(diagnostic,kw["delta"])["H"]
++                p["H"]=h;p["margins"]=p["A"]-h
++                np.fill_diagonal(p["margins"],0.)
++                p["edges"]=None
++        except Exception as e:
++            p=None;status="ERROR";exception=f"{type(e).__name__}: {e}"
++        statuses.append(dict(case_id=case,R_status=rs["status"],Python_status=status,
++                             Python_error=exception,python_seconds=time.perf_counter()-t))
++        rows.append(dict(case_id=case,stage="execution_status",passed=(status==rs["status"]),
++                         error=exception,max_abs=np.nan,tolerance=np.nan))
++        if p is None:
++            continue
++        for key,file,ordinary in [
++            ("F","F.csv",False),("A2_ordered_signed","B_ordered.csv",False),
++            ("A2_signed","B_mapped.csv",False),("A2_clipped","A2_clipped.csv",False),
++            ("A_before_normalization","A_unnormalized.csv",True),("A","A.csv",True),
++            ("H","H.csv",False),("margins","margins.csv",False)]:
++            rows.append(dict(case_id=case,stage=key,**numeric_check(p[key],matrix(exp/file),ordinary)))
++        eg=groups_from_csv(exp/"generations.csv")
++        eo=pd.read_csv(exp/"order.csv").node.tolist()
++        ep=None
++        if (exp/"adjacency.csv").exists():
++            eadj=matrix(exp/"adjacency.csv")>0
++            ep={(j,i) for i,j in zip(*np.where(eadj))}
++        for stage,passed in [
++            ("generation_blocks_ordered",[set(g) for g in p["groups"]]==[set(g) for g in eg]),
++            ("within_block_and_sink_order",p["order"]==eo),
++            ("edge_set_or_matching_unavailable",p["edges"]==ep),
++            ("raw_positive_support",np.array_equal(p["A"]>0,matrix(exp/"A.csv")>0))]:
++            rows.append(dict(case_id=case,stage=stage,passed=bool(passed),error="",max_abs=np.nan,tolerance=np.nan))
++        # Compare actual candidate minima, not merely the resulting partition.
++        scorepath=exp/"order_min_scores.csv"
++        if row.get("order_mode")!="known" and scorepath.exists():
++            sc=pd.read_csv(scorepath)
++            stageorder=list(dict.fromkeys(sc.stage))
++            for idx,trace in enumerate(p["order_trace"]):
++                if idx>=len(stageorder):
++                    rows.append(dict(case_id=case,stage=f"order_minima_{idx}",passed=False,error="missing_R_stage",max_abs=np.nan,tolerance=np.nan));continue
++                sub=sc[sc.stage==stageorder[idx]]
++                actual=np.array([trace["col_min"][int(n)] for n in sub.candidate])
++                rows.append(dict(case_id=case,stage=f"order_minima_{idx}",**numeric_check(actual,sub.minimum.to_numpy(float))))
++        # Archive Python stages; these also make any mismatch inspectable.
++        np.savez_compressed(output/f"{case}.npz",F=p["F"],A=p["A"],A2_signed=p["A2_signed"],
++                            margins=p["margins"],groups_json=json.dumps(p["groups"]),
++                            edges=np.array(sorted(p["edges"] or []),dtype=int).reshape(-1,2),
++                            edge_set_available=p["edges"] is not None)
++    df=pd.DataFrame(rows);df.to_csv(output/"REFERENCE_STAGE_CHECKS.csv",index=False)
++    pd.DataFrame(statuses).to_csv(output/"REFERENCE_EXECUTION_STATUS.csv",index=False)
++    summary=df.groupby("stage").passed.agg(["sum","count"])
++    summary.to_csv(output/"REFERENCE_STAGE_SUMMARY.csv")
++    print(summary.to_string())
++    print("FAILED_CHECKS")
++    print(df[~df.passed].to_string(index=False))
++    return df
++
++if __name__=="__main__":
++    a=argparse.ArgumentParser()
++    a.add_argument("fixture_root",type=Path)
++    a.add_argument("--out",type=Path)
++    a.add_argument("--case",action="append")
++    args=a.parse_args()
++    out=args.out or args.fixture_root/"python_comparison"
++    result=run(args.fixture_root/"inputs",args.fixture_root/"expected_R",out,args.case)
++    # A nonzero exit is evidence; the driver never rewrites expected outputs.
++    sys.exit(0 if result.passed.all() else 1)
+diff --git a/python/v63_motif_guard.py b/python/v63_motif_guard.py
+new file mode 100644
+index 0000000..db84ea4
+--- /dev/null
++++ b/python/v63_motif_guard.py
+@@ -0,0 +1,159 @@
++"""V6.3 guard for the archived V6.2 motif policy; no model fitting.
++
++This module preserves V6.2's two-hop coefficient policy and thresholds. It fixes
++one failure state: an unavailable uncertainty band cannot authorize deletion.
++It does NOT turn that policy into a calibrated equivalence test or replace its
++closure entries with fitted structural edge weights. The separate explicit-
++weight path diagnostic makes that distinction testable.
++
++Call with ``gap_fn=v62_motifs.gap_edge`` after importing the archived module in
++its original environment. The bootstrap guard and rule must be used together.
++No graph IDs, simulators, historical outputs, or model weights are accessed.
++"""
++from __future__ import annotations
++
++from collections import deque
++from math import exp, isfinite, log
++from typing import Callable, Iterable, Mapping
++
++import numpy as np
++
++Edge = tuple[int, int]  # (parent, child)
++LEGACY_MISSING_SD = 1e9
++
++
++def bootstrap_sd_fn_guarded(
++    coefficient_draws: Iterable[np.ndarray],
++    *,
++    gap_fn: Callable,
++    min_finite: int = 3,
++) -> Callable:
++    """Return empirical SD; NaN means unavailable, never weak evidence.
++
++    Retains the historical ddof=1 and finite-gap filtering. No minimum sample
++    count here supplies a statistical coverage guarantee. The default 3 merely
++    makes the archived availability condition explicit.
++    """
++    if min_finite < 3:
++        raise ValueError("At least three finite draws are required by this guard")
++    draws = tuple(coefficient_draws)
++
++    def sd_fn(edge: Edge, retained: set[Edge]) -> float:
++        gaps = [gap_fn(A, edge, retained)[0] for A in draws]
++        finite = [g for g in gaps if np.isfinite(g)]
++        if len(finite) < min_finite:
++            return float("nan")
++        sd = float(np.std(finite, ddof=1))
++        return sd if np.isfinite(sd) and sd >= 0 else float("nan")
++
++    return sd_fn
++
++
++def unc_rule_guarded(
++    Ahat: np.ndarray,
++    E0: Iterable[Edge],
++    sd_fn: Callable,
++    z: float,
++    r: float,
++    *,
++    gap_fn: Callable,
++    tie: float = 1e-9,
++) -> tuple[set[Edge], dict[Edge, str]]:
++    """V6.2's policy with explicit missing/invalid uncertainty abstention.
++
++    For valid uncertainty this intentionally preserves the archived decisions,
++    candidate sorting and protected supports. A numeric 1e9 is also treated as
++    unavailable, to catch accidental use of the archived sentinel. A real SD
++    exactly equal to 1e9 is conservatively rejected. No-competitor/protected
++    ``retain`` is an operational choice, not a certificate of a direct cause.
++    """
++    if not all(isfinite(x) for x in (z, r, tie)) or not (0 <= r < z and tie >= 0):
++        raise ValueError("Require finite 0 <= r < z and tie >= 0")
++    original = set(E0)
++    retained = set(original)
++    protected: set[Edge] = set()
++    decisions: dict[Edge, str] = {}
++    for edge in sorted(original, key=lambda e: gap_fn(Ahat, e, original)[0]):
++        gap, middle = gap_fn(Ahat, edge, retained)
++        if middle is None or edge in protected:
++            decisions[edge] = "retain"
++            continue
++        sd = float(sd_fn(edge, retained))
++        if (not isfinite(gap) or not isfinite(sd) or sd < 0
++                or sd == LEGACY_MISSING_SD):
++            decisions[edge] = "abstain"
++            continue
++        if gap > z * sd + tie:
++            decisions[edge] = "retain"
++        elif gap <= r * sd + tie:
++            decisions[edge] = "remove"
++            retained.discard(edge)
++            protected.update(((edge[0], middle), (middle, edge[1])))
++        else:
++            decisions[edge] = "abstain"
++    return retained, decisions
++
++
++def explicit_weight_path_diagnostic(
++    observed_coefficient: float,
++    source_innovation_scale: float,
++    edge: Edge,
++    retained: Iterable[Edge],
++    edge_weights: Mapping[Edge, float],
++) -> tuple[float, float | None]:
++    """Log gap versus ALL retained paths, using EXPLICIT structural weights.
++
++    Returns (log_gap, best_alternative_coefficient), with (inf, None) when no
++    alternative route exists. Excludes the tested edge, requires a DAG, and
++    uses only actual retained arcs. Missing/invalid weights raise an error.
++    This diagnostic is not called by unc_rule_guarded and is not fitted here.
++    Do not populate ``edge_weights`` automatically from closure coefficients:
++    their ratios can contain influence carried by omitted routes.
++    """
++    if not isfinite(observed_coefficient) or observed_coefficient <= 0:
++        raise ValueError("Observed coefficient must be finite and positive")
++    if not isfinite(source_innovation_scale) or source_innovation_scale <= 0:
++        raise ValueError("Source innovation scale must be finite and positive")
++    original = set(retained)
++    if edge not in original:
++        raise ValueError("The tested edge must be retained")
++    nodes = set(edge)
++    children: dict[int, list[tuple[int, float]]] = {}
++    indegree: dict[int, int] = {}
++    for parent, child in original:
++        if parent == child:
++            raise ValueError("A DAG has no self loops")
++        weight = edge_weights.get((parent, child))
++        if weight is None or not isfinite(weight) or weight <= 0:
++            raise ValueError("Every retained arc needs an explicit positive finite weight")
++        nodes.update((parent, child))
++        children.setdefault(parent, []).append((child, float(weight)))
++        indegree[child] = indegree.get(child, 0) + 1
++    queue = deque(sorted(node for node in nodes if indegree.get(node, 0) == 0))
++    order = []
++    while queue:
++        parent = queue.popleft()
++        order.append(parent)
++        for child, _ in children.get(parent, ()):
++            indegree[child] -= 1
++            if indegree[child] == 0:
++                queue.append(child)
++    if len(order) != len(nodes):
++        raise ValueError("Retained graph must be acyclic")
++    source, target = edge
++    best_log = {node: -float("inf") for node in nodes}
++    best_log[source] = 0.0
++    for parent in order:
++        if not isfinite(best_log[parent]):
++            continue
++        for child, weight in children.get(parent, ()):
++            if (parent, child) == edge:
++                continue
++            best_log[child] = max(best_log[child], best_log[parent] + log(weight))
++    if not isfinite(best_log[target]):
++        return float("inf"), None
++    log_alternative = log(source_innovation_scale) + best_log[target]
++    alternative = exp(log_alternative)
++    if not isfinite(alternative) or alternative <= 0:
++        raise ValueError("Path coefficient exceeds the finite positive numeric range")
++    return log(observed_coefficient) - log_alternative, alternative
+diff --git a/python/test_v63_motif_guard.py b/python/test_v63_motif_guard.py
+new file mode 100644
+index 0000000..0e03042
+--- /dev/null
++++ b/python/test_v63_motif_guard.py
+@@ -0,0 +1,156 @@
++"""Small deterministic regressions; no simulation IDs or cohort outputs.
++
++python test_v63_motif_guard.py --legacy /path/to/python/v62_motifs.py
++"""
++import argparse
++import ast
++import hashlib
++from pathlib import Path
++import sys
++import unittest
++
++import numpy as np
++
++from v63_motif_guard import (
++    bootstrap_sd_fn_guarded,
++    explicit_weight_path_diagnostic,
++    unc_rule_guarded,
++)
++
++
++def load_archived_functions(path):
++    """Execute only three audited pure definitions, avoiding top-level imports."""
++    source = Path(path).read_text()
++    names = {"gap_edge", "unc_rule", "bootstrap_sd_fn"}
++    defs = [node for node in ast.parse(source).body
++            if isinstance(node, ast.FunctionDef) and node.name in names]
++    if {node.name for node in defs} != names:
++        raise ValueError("Expected archived motif definitions were not found")
++    env = {"np": np, "TIE": 1e-9}
++    exec(compile(ast.Module(body=defs, type_ignores=[]), str(path), "exec"), env)
++    return env
++
++
++class MotifGuardTests(unittest.TestCase):
++    def setUp(self):
++        self.A = np.array([[1., 0., 0.], [.8, 1., 0.], [.6, .75, 1.]])
++        self.E = {(0, 1), (1, 2), (0, 2)}
++        self.target = (0, 2)
++
++    def rule(self, A, E, sd):
++        return unc_rule_guarded(A, E, sd, 2., .5, gap_fn=LEGACY["gap_edge"])
++
++    def test_archived_missing_band_deletes_essential_edge(self):
++        essential = self.A.copy()
++        essential[2, 0] = .68
++        sdf = LEGACY["bootstrap_sd_fn"]([essential, essential])
++        self.assertEqual(sdf(self.target, self.E), 1e9)
++        E, decisions = LEGACY["unc_rule"](essential, self.E, sdf, 2., .5)
++        self.assertEqual(decisions[self.target], "remove")
++        self.assertNotIn(self.target, E)
++
++    def test_missing_band_abstains_and_keeps_essential_edge(self):
++        essential = self.A.copy()
++        essential[2, 0] = .68
++        sdf = bootstrap_sd_fn_guarded([essential, essential], gap_fn=LEGACY["gap_edge"])
++        self.assertTrue(np.isnan(sdf(self.target, self.E)))
++        E, decisions = self.rule(essential, self.E, sdf)
++        self.assertEqual(decisions[self.target], "abstain")
++        self.assertIn(self.target, E)
++
++    def test_nonfinite_negative_and_legacy_sentinel_abstain(self):
++        for invalid in [np.nan, np.inf, -np.inf, -1., 1e9]:
++            with self.subTest(sd=invalid):
++                E, decisions = self.rule(self.A, self.E, lambda e, E: invalid)
++                self.assertEqual(decisions[self.target], "abstain")
++                self.assertIn(self.target, E)
++
++    def test_three_finite_draws_preserve_sample_sd(self):
++        draws = [self.A.copy() for _ in range(3)]
++        draws[0][2, 0] = .57
++        draws[2][2, 0] = .65
++        old = LEGACY["bootstrap_sd_fn"](draws)
++        new = bootstrap_sd_fn_guarded(draws, gap_fn=LEGACY["gap_edge"])
++        self.assertEqual(old(self.target, self.E), new(self.target, self.E))
++
++    def test_finite_draw_count_after_filtering(self):
++        invalid = np.eye(3)
++        sdf = bootstrap_sd_fn_guarded([self.A, self.A, invalid, invalid], gap_fn=LEGACY["gap_edge"])
++        self.assertTrue(np.isnan(sdf(self.target, self.E)))
++
++    def test_exact_redundant_edge_removed_support_preserved(self):
++        E, decisions = self.rule(self.A, self.E, lambda e, E: 0.)
++        self.assertEqual(E, {(0, 1), (1, 2)})
++        self.assertEqual(decisions[self.target], "remove")
++
++    def test_exact_essential_edge_retained(self):
++        essential = self.A.copy()
++        essential[2, 0] = .68
++        E, decisions = self.rule(essential, self.E, lambda e, E: 0.)
++        self.assertEqual(E, self.E)
++        self.assertEqual(decisions[self.target], "retain")
++
++    def test_unretained_two_hop_support_not_used(self):
++        E0 = self.E - {(1, 2)}
++        E, decisions = self.rule(self.A, E0, lambda e, E: 0.)
++        self.assertEqual(E, E0)
++        self.assertEqual(decisions[self.target], "retain")
++
++    def test_three_arc_path_missed_by_archived_gap_is_detected_explicitly(self):
++        E = {(0, 1), (1, 2), (2, 3), (0, 3)}
++        A = np.eye(4)
++        A[3, 0] = .54
++        self.assertEqual(LEGACY["gap_edge"](A, (0, 3), E), (np.inf, None))
++        weights = {(0, 1): .8, (1, 2): .75, (2, 3): .9, (0, 3): .54}
++        gap, alt = explicit_weight_path_diagnostic(.54, 1., (0, 3), E, weights)
++        self.assertAlmostEqual(gap, 0.)
++        self.assertAlmostEqual(alt, .54)
++        _, missing = explicit_weight_path_diagnostic(.54, 1., (0, 3), E - {(1, 2)}, weights)
++        self.assertIsNone(missing)
++
++    def test_closed_coefficients_are_not_retained_structural_weights(self):
++        # Full graph had 0->2->1 (weights .9,.9), plus 0->1 (.2),
++        # 1->3 (.9) and 0->3 (.4). Its closed coefficient is .729.
++        # Retained graph omits both arcs through node 2. Its alternative
++        # 0->1->3 has coefficient .18, although A[1,0] remains .81.
++        A = np.eye(4)
++        A[2, 0] = .9
++        A[1, 2] = .9
++        A[1, 0] = .81
++        A[3, 1] = .9
++        A[3, 2] = .81
++        A[3, 0] = .729
++        E = {(0, 1), (1, 3), (0, 3)}
++        legacy_gap, _ = LEGACY["gap_edge"](A, (0, 3), E)
++        self.assertAlmostEqual(legacy_gap, 0.)
++        gap, alt = explicit_weight_path_diagnostic(
++            .729, 1., (0, 3), E, {(0, 1): .2, (1, 3): .9, (0, 3): .4})
++        self.assertAlmostEqual(alt, .18)
++        self.assertGreater(gap, 1.)
++
++    def test_explicit_weights_missing_or_cyclic_graph_rejected(self):
++        with self.assertRaises(ValueError):
++            explicit_weight_path_diagnostic(.6, 1., self.target, self.E, {})
++        E = self.E | {(2, 0)}
++        weights = {e: .8 for e in E}
++        with self.assertRaises(ValueError):
++            explicit_weight_path_diagnostic(.6, 1., self.target, E, weights)
++
++    def test_valid_band_decisions_match_archived_policy(self):
++        for direct in [.54, .60, .62, .68]:
++            for sd in [0., .02, .10]:
++                with self.subTest(direct=direct, sd=sd):
++                    A = self.A.copy()
++                    A[2, 0] = direct
++                    sdf = lambda e, E: sd
++                    expected = LEGACY["unc_rule"](A, self.E, sdf, 2., .5)
++                    self.assertEqual(self.rule(A, self.E, sdf), expected)
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--legacy", type=Path, required=True)
++    args, test_args = parser.parse_known_args()
++    LEGACY = load_archived_functions(args.legacy)
++    print("ARCHIVED_SOURCE_SHA256", hashlib.sha256(args.legacy.read_bytes()).hexdigest(), flush=True)
++    unittest.main(argv=[sys.argv[0]] + test_args, verbosity=2)

@@ -1,0 +1,9 @@
+section,method,n_roots,n_defined,n_failed,mean_edges,neg_signed_total,zero_diag_total,small_diag_1e3_total,zero_rows_total,closure_viol_triples_mean,closure_max_violation,closure_undefined_triples_mean,col_diag_dominance_viol_mean,mean_runtime_s,coverage_mean,F1,margin_AP
+stageA_truth_free,historical_fast_phi_full,20,20,0,65.15,,81.0,81.0,0.0,211.1,0.901469322702881,0.0,0.0,0.06336204999999775,,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,pair_increment_raw_k180,20,20,0,79.35,0.0,40.0,40.0,0.0,93.4,0.7283651349946122,0.0,0.4,0.009103546549991338,0.8742528735632182,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,pair_increment_raw_k360,20,20,0,94.6,0.0,15.0,15.0,0.0,70.45,0.499989619387813,0.0,0.15,0.010436149900010554,0.9526436781609195,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,pair_increment_raw_k91,20,20,0,66.75,0.0,75.0,75.0,0.0,88.1,0.7055117530277167,0.0,0.65,0.008383105149997013,0.7693103448275862,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,r_global_groupcut,20,20,0,75.9,681.0,75.0,75.0,0.0,169.8,2.644996154452406,7.85,1.1,0.37150690039999573,,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,r_global_sequential,20,20,0,71.8,473.0,86.0,86.0,0.0,130.7,22.261547447695097,2.1,0.85,0.26169691820000196,,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,r_order_plus_fast_coefficients,20,20,0,66.0,,89.0,89.0,0.0,218.85,0.901469322703058,0.0,0.0,0.01621129030000073,,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth
+stageA_truth_free,r_reference_full,20,19,1,94.10526315789474,2776.0,72.0,72.0,0.0,283.5263157894737,3.48121759480202,61.31578947368421,5.368421052631579,0.7833396521052661,,UNAVAILABLE_no_truth,UNAVAILABLE_no_truth

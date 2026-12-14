@@ -1,0 +1,5 @@
+V6.6 exploratory development pilot, namespace 20261216 (separate from existing reserved integer IDs).
+Goal: compare frozen CTS with learned pair evidence and learned third-node context; no final-test claim.
+Train: ER, d=10/20/30, 12 roots per size per mechanism (72 roots), n=600; alternating latent shocks.
+Development evaluation (new roots): ER d=60, ER d=100, hub d=60, layered d=60, weak ER d=60, 12 roots per mechanism per setting (120 roots). Each root has one mechanism, independent random stream, alternating latent shocks. No tuning. All consumed.
+Targets: max minimum DAG, additive generating direct DAG; ancestor-only target diagnostic separately. Source,target orientation. No positives: undefined. Compare mean graph AP, paired root bootstrap intervals conditional on models. CTS is average conditional ranks q=.90,.95. Fixed LR and HGB with pair features and context features; no fitting on evaluation. Context uses third-node summaries of positive directional evidence, not max-linear weights. No real-data evaluation, no calibration or causal guarantee.

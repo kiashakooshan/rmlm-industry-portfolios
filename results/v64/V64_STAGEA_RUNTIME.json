@@ -1,0 +1,8 @@
+{
+ "wall_seconds": 18.111972011999967,
+ "cpu_seconds_upper_bound": 36.223944023999934,
+ "workers": 2,
+ "python_attempts": 160,
+ "new_R_calls": 0,
+ "trained_models": 0
+}

@@ -1,0 +1,28 @@
+replay ER60
+replay ER100
+replay hub60
+replay layered60
+replay weak60
+fresh matched
+fresh frechet_scale
+fresh weak
+fresh dense
+fresh hidden_additive
+fresh mixed_hard
+cohort scenario        method     ap   delta      lo      hi   n
+ fresh      ALL           CTS 0.6266  0.0000  0.0000  0.0000  48
+ fresh      ALL    mixed_full 0.8151  0.1886  0.1552  0.2223  48
+ fresh      ALL    mixed_pair 0.6511  0.0245  0.0015  0.0477  48
+ fresh      ALL      old_full 0.8075  0.1809  0.1492  0.2131  48
+ fresh      ALL      old_node 0.7335  0.1069  0.0755  0.1400  48
+ fresh      ALL      old_pair 0.6767  0.0501  0.0348  0.0659  48
+ fresh      ALL      old_path 0.8021  0.1755  0.1462  0.2069  48
+ fresh      ALL path_contrast 0.6631  0.0365  0.0156  0.0616  48
+ fresh      ALL shuffled_full 0.0174 -0.6092 -0.6683 -0.5473  48
+replay      ALL           CTS 0.8607  0.0000  0.0000  0.0000 120
+replay      ALL      old_full 0.9753  0.1146  0.1025  0.1276 120
+replay      ALL      old_node 0.9222  0.0614  0.0501  0.0730 120
+replay      ALL      old_pair 0.8876  0.0269  0.0206  0.0336 120
+replay      ALL      old_path 0.9728  0.1120  0.0999  0.1244 120
+replay      ALL path_contrast 0.8759  0.0152  0.0072  0.0230 120
+replay      ALL shuffled_full 0.0130 -0.8478 -0.8625 -0.8329 120

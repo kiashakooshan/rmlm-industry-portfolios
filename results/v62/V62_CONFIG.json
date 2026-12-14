@@ -1,0 +1,37 @@
+{
+ "phase": "V6.2",
+ "branch": "v62-pilot",
+ "python": "3.13.18",
+ "platform": "Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39",
+ "roles": null,
+ "metric": "python/v62_metrics.py tie-aware AP",
+ "motif": {
+  "dev_roots": "30100-30147",
+  "challenge_roots": "31000-31047",
+  "n_obs": 3000,
+  "tail_counts": [
+   60,
+   180
+  ],
+  "k_order": "2.5*k",
+  "delta": 0.1,
+  "bootstrap_B": 15,
+  "noise_sigma": [
+   0.02,
+   0.05,
+   0.1
+  ],
+  "noise_draws": 3,
+  "tau_grid": [
+   0,
+   0.05,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "zr_grid": "z in 2,3,4; r in 0,.5,1 (r<z)"
+ },
+ "estimator_gate": "FAIL/UNVERIFIED (no R reference)",
+ "section_E": "not executed",
+ "final_ranges": "reserved, unopened"
+}

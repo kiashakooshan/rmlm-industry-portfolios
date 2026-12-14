@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "files_checked": 2709,
+  "steps": [
+    {
+      "step": 0,
+      "script": "compare_reference_fixtures.py",
+      "exit_code": 0,
+      "wall_seconds": 15.55041654499999
+    },
+    {
+      "step": 1,
+      "script": "test_v63_population.py",
+      "exit_code": 0,
+      "wall_seconds": 0.6219642769999894
+    },
+    {
+      "step": 2,
+      "script": "test_v63_scalar_stages.py",
+      "exit_code": 0,
+      "wall_seconds": 2.9153077320000023
+    },
+    {
+      "step": 3,
+      "script": "test_v63_threshold_boundaries.py",
+      "exit_code": 0,
+      "wall_seconds": 0.822744154999981
+    }
+  ],
+  "full_python_pipeline_attempts": 49,
+  "authentic_R_calls": 0,
+  "new_simulated_datasets": 0,
+  "learner_fits": 0,
+  "module_sha256": "1786de3de2a496d9c320136fb12be3855e001d7968f665969d65d227594a319f"
+}

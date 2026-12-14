@@ -1,0 +1,23 @@
+{
+ "phase": "V6.4",
+ "additive_to": {
+  "file": "results/v62/USED_AND_RESERVED_IDS.json",
+  "sha256": "ec831d81443aef85b0a9b1b30d345b3e5b637d76650e8c2e541a9815430179e2",
+  "note": "the V6.3 additive ledger itself was not supplied in this container (only the standalone fixture ZIP); the V6.2 manifest's generated flags may be stale"
+ },
+ "fresh_roots_generated": [],
+ "new_dev_ids_consumed": [],
+ "existing_roots_reanalysed": {
+  "pool_10000-pool_10019": "already consumed development inputs (raw X from R_REFERENCE_FIXTURES inputs/pool_*.csv); NOT new holdout evidence"
+ },
+ "stream_roots_used": {
+  "10000-10019": "v64_col_perm/v64_row_perm streams (existing pool ids)",
+  "30200-30213": "v64_col_perm/v64_row_perm streams for 14 known-group hand fixtures (inside the dev_motif role 30000-30999; 30100-30147 and 31000-31047 already used by V6.2 motifs; 30200-30213 newly recorded as consumed stream labels)"
+ },
+ "stage_C_roots": "none chosen or generated (34000-34499 untouched)",
+ "reserved_final_untouched": [
+  "40000-40999",
+  "41000-41999",
+  "42000-42499"
+ ]
+}

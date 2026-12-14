@@ -1,0 +1,93 @@
+cohort,n_graphs,condition,target,method,AP_definition,evidence,AP_direct
+fair60,60,c=0,minimum_RMLM_direct,bag,archived_rank_order,archived; reconciled,0.8287292153337158
+fair60,60,c=0,minimum_RMLM_direct,bag,tie_aware,stored arrays,0.8188876163796796
+fair60,60,c=0,minimum_RMLM_direct,fa_bag,archived_rank_order,archived; reconciled,0.8334025653354413
+fair60,60,c=0,minimum_RMLM_direct,fa_bag,tie_aware,stored arrays,0.8263395744836112
+fair60,60,c=0,minimum_RMLM_direct,fa_single_cont_margin,archived_rank_order,archived; reconciled,0.6966551128442795
+fair60,60,c=0,minimum_RMLM_direct,fa_single_cont_margin,tie_aware,regenerated single fit,0.6951852957435704
+fair60,60,c=0,minimum_RMLM_direct,single_binary,archived_rank_order,archived; reconciled,0.4579245304698686
+fair60,60,c=0,minimum_RMLM_direct,single_binary,tie_aware,regenerated single fit,0.3795624764528478
+fair60,60,c=0,minimum_RMLM_direct,single_cont_margin,archived_rank_order,archived; reconciled,0.6752319710469017
+fair60,60,c=0,minimum_RMLM_direct,single_cont_margin,tie_aware,regenerated single fit,0.6728692557925137
+fair60,60,c=2,minimum_RMLM_direct,bag,archived_rank_order,archived; reconciled,0.5677960092443876
+fair60,60,c=2,minimum_RMLM_direct,bag,tie_aware,stored arrays,0.5535901236413353
+fair60,60,c=2,minimum_RMLM_direct,fa_bag,archived_rank_order,archived; reconciled,0.8221283311975731
+fair60,60,c=2,minimum_RMLM_direct,fa_bag,tie_aware,stored arrays,0.813493196408558
+fair60,60,c=2,minimum_RMLM_direct,fa_single_cont_margin,archived_rank_order,archived; reconciled,0.6735135493159792
+fair60,60,c=2,minimum_RMLM_direct,fa_single_cont_margin,tie_aware,regenerated single fit,0.6715747533717307
+fair60,60,c=2,minimum_RMLM_direct,single_binary,archived_rank_order,archived; reconciled,0.2890865817553715
+fair60,60,c=2,minimum_RMLM_direct,single_binary,tie_aware,regenerated single fit,0.2363265465066219
+fair60,60,c=2,minimum_RMLM_direct,single_cont_margin,archived_rank_order,archived; reconciled,0.3046063020044532
+fair60,60,c=2,minimum_RMLM_direct,single_cont_margin,tie_aware,regenerated single fit,0.3017886480958896
+fair60,60,c=4,minimum_RMLM_direct,bag,archived_rank_order,archived; reconciled,0.4142136783266643
+fair60,60,c=4,minimum_RMLM_direct,bag,tie_aware,stored arrays,0.4017383639543661
+fair60,60,c=4,minimum_RMLM_direct,fa_bag,archived_rank_order,archived; reconciled,0.8275662558948702
+fair60,60,c=4,minimum_RMLM_direct,fa_bag,tie_aware,stored arrays,0.8187308571025435
+fair60,60,c=4,minimum_RMLM_direct,fa_single_cont_margin,archived_rank_order,archived; reconciled,0.6652075831513711
+fair60,60,c=4,minimum_RMLM_direct,fa_single_cont_margin,tie_aware,regenerated single fit,0.6632545653190479
+fair60,60,c=4,minimum_RMLM_direct,single_binary,archived_rank_order,archived; reconciled,0.182114353938315
+fair60,60,c=4,minimum_RMLM_direct,single_binary,tie_aware,regenerated single fit,0.1600795578019581
+fair60,60,c=4,minimum_RMLM_direct,single_cont_margin,archived_rank_order,archived; reconciled,0.2020728416389879
+fair60,60,c=4,minimum_RMLM_direct,single_cont_margin,tie_aware,regenerated single fit,0.1995136739422861
+learning_val,20,all,minimum_RMLM_direct,FA_bag,archived_rank_order,archived per-graph CSV,0.7577187916106463
+learning_val,20,all,minimum_RMLM_direct,HGB,archived_rank_order,archived per-graph CSV,0.8239201792862637
+learning_val,20,all,minimum_RMLM_direct,HGB_no_graph_diag,archived_rank_order,archived per-graph CSV,0.8209301702358065
+learning_val,20,all,minimum_RMLM_direct,HGB_raw_features_only,archived_rank_order,archived per-graph CSV,0.6087970844582618
+learning_val,20,all,minimum_RMLM_direct,LR,archived_rank_order,archived per-graph CSV,0.8058909578247331
+learning_val,20,all,minimum_RMLM_direct,LR_shuffled_labels,archived_rank_order,archived per-graph CSV,0.056967915721438125
+learning_val,20,all,minimum_RMLM_direct,MLP,archived_rank_order,archived per-graph CSV,0.8428912825357477
+learning_val,20,all,minimum_RMLM_direct,fixed_fusion,archived_rank_order,archived per-graph CSV,0.7491721901315928
+learning_val,20,all,minimum_RMLM_direct,raw_bag,archived_rank_order,archived per-graph CSV,0.46842764134978615
+learning_val,20,all,minimum_RMLM_direct,FA_Platt,tie_aware,regenerated packs; validation model selection,0.739304837421556
+learning_val,20,all,minimum_RMLM_direct,FA_bag,tie_aware,regenerated packs; validation model selection,0.739304837421556
+learning_val,20,all,minimum_RMLM_direct,HGB,tie_aware,regenerated packs; validation model selection,0.8235690579034145
+learning_val,20,all,minimum_RMLM_direct,HGB_no_graph_diag,tie_aware,regenerated packs; validation model selection,0.8195604573059976
+learning_val,20,all,minimum_RMLM_direct,HGB_raw_features_only,tie_aware,regenerated packs; validation model selection,0.6101214181590375
+learning_val,20,all,minimum_RMLM_direct,LR,tie_aware,regenerated packs; validation model selection,0.8058909578247331
+learning_val,20,all,minimum_RMLM_direct,LR_shuffled_labels,tie_aware,regenerated packs; validation model selection,0.0569679157214381
+learning_val,20,all,minimum_RMLM_direct,MLP,tie_aware,regenerated packs; validation model selection,0.8428912825357477
+learning_val,20,all,minimum_RMLM_direct,fixed_fusion,tie_aware,regenerated packs; validation model selection,0.7481323938423738
+learning_val,20,all,minimum_RMLM_direct,freq_LR,tie_aware,regenerated packs; validation model selection,0.7600076524332932
+learning_val,20,all,minimum_RMLM_direct,raw_bag,tie_aware,regenerated packs; validation model selection,0.4443626610836261
+learning_test,30,all,minimum_RMLM_direct,FA_bag,archived_rank_order,archived per-graph CSV,0.7511570806057558
+learning_test,30,all,minimum_RMLM_direct,HGB,archived_rank_order,archived per-graph CSV,0.8233148457341747
+learning_test,30,all,minimum_RMLM_direct,HGB_no_graph_diag,archived_rank_order,archived per-graph CSV,0.822807101556383
+learning_test,30,all,minimum_RMLM_direct,HGB_raw_features_only,archived_rank_order,archived per-graph CSV,0.6901882289285167
+learning_test,30,all,minimum_RMLM_direct,LR,archived_rank_order,archived per-graph CSV,0.8047547688791108
+learning_test,30,all,minimum_RMLM_direct,LR_shuffled_labels,archived_rank_order,archived per-graph CSV,0.046440510183451855
+learning_test,30,all,minimum_RMLM_direct,MLP,archived_rank_order,archived per-graph CSV,0.8342592840305081
+learning_test,30,all,minimum_RMLM_direct,fixed_fusion,archived_rank_order,archived per-graph CSV,0.7567906995971724
+learning_test,30,all,minimum_RMLM_direct,raw_bag,archived_rank_order,archived per-graph CSV,0.5675382749430008
+learning_test,30,all,minimum_RMLM_direct,FA_bag_B40,archived_rank_order,archived budget check CSV,0.7570705285823781
+learning_test,30,all,minimum_RMLM_direct,FA_Platt,tie_aware,regenerated packs; validation model selection,0.7345241336342698
+learning_test,30,all,minimum_RMLM_direct,FA_bag,tie_aware,regenerated packs; validation model selection,0.7345241336342698
+learning_test,30,all,minimum_RMLM_direct,FA_bag_B40,tie_aware,regenerated packs; validation model selection,0.7473920848290553
+learning_test,30,all,minimum_RMLM_direct,HGB,tie_aware,regenerated packs; validation model selection,0.8227089670399835
+learning_test,30,all,minimum_RMLM_direct,HGB_no_graph_diag,tie_aware,regenerated packs; validation model selection,0.8213261800026052
+learning_test,30,all,minimum_RMLM_direct,HGB_raw_features_only,tie_aware,regenerated packs; validation model selection,0.6910761043610056
+learning_test,30,all,minimum_RMLM_direct,LR,tie_aware,regenerated packs; validation model selection,0.8047547688791108
+learning_test,30,all,minimum_RMLM_direct,LR_shuffled_labels,tie_aware,regenerated packs; validation model selection,0.0464405101834519
+learning_test,30,all,minimum_RMLM_direct,MLP,tie_aware,regenerated packs; validation model selection,0.8342592840305082
+learning_test,30,all,minimum_RMLM_direct,fixed_fusion,tie_aware,regenerated packs; validation model selection,0.7555651457566851
+learning_test,30,all,minimum_RMLM_direct,freq_LR,tie_aware,regenerated packs; validation model selection,0.7614287412976274
+learning_test,30,all,minimum_RMLM_direct,raw_bag,tie_aware,regenerated packs; validation model selection,0.5426816227415492
+learning_sem,30,all,direct_additive_DAG,FA_bag,archived_rank_order,archived per-graph CSV,0.8961384983325043
+learning_sem,30,all,direct_additive_DAG,HGB,archived_rank_order,archived per-graph CSV,0.9461904567118605
+learning_sem,30,all,direct_additive_DAG,HGB_no_graph_diag,archived_rank_order,archived per-graph CSV,0.943418591850185
+learning_sem,30,all,direct_additive_DAG,HGB_raw_features_only,archived_rank_order,archived per-graph CSV,0.8835866987052771
+learning_sem,30,all,direct_additive_DAG,LR,archived_rank_order,archived per-graph CSV,0.9548547749179402
+learning_sem,30,all,direct_additive_DAG,LR_shuffled_labels,archived_rank_order,archived per-graph CSV,0.035027128625801186
+learning_sem,30,all,direct_additive_DAG,MLP,archived_rank_order,archived per-graph CSV,0.9540457423011423
+learning_sem,30,all,direct_additive_DAG,fixed_fusion,archived_rank_order,archived per-graph CSV,0.9040457757175255
+learning_sem,30,all,direct_additive_DAG,raw_bag,archived_rank_order,archived per-graph CSV,0.8072659056510348
+learning_sem,30,all,direct_additive_DAG,FA_Platt,tie_aware,regenerated packs; validation model selection,0.8873835461561225
+learning_sem,30,all,direct_additive_DAG,FA_bag,tie_aware,regenerated packs; validation model selection,0.8873835461561225
+learning_sem,30,all,direct_additive_DAG,HGB,tie_aware,regenerated packs; validation model selection,0.9461446324819444
+learning_sem,30,all,direct_additive_DAG,HGB_no_graph_diag,tie_aware,regenerated packs; validation model selection,0.9439175953779382
+learning_sem,30,all,direct_additive_DAG,HGB_raw_features_only,tie_aware,regenerated packs; validation model selection,0.884083156527189
+learning_sem,30,all,direct_additive_DAG,LR,tie_aware,regenerated packs; validation model selection,0.9548547749179402
+learning_sem,30,all,direct_additive_DAG,LR_shuffled_labels,tie_aware,regenerated packs; validation model selection,0.0350271286258012
+learning_sem,30,all,direct_additive_DAG,MLP,tie_aware,regenerated packs; validation model selection,0.9540457423011424
+learning_sem,30,all,direct_additive_DAG,fixed_fusion,tie_aware,regenerated packs; validation model selection,0.9038073707887052
+learning_sem,30,all,direct_additive_DAG,freq_LR,tie_aware,regenerated packs; validation model selection,0.9047216563036236
+learning_sem,30,all,direct_additive_DAG,raw_bag,tie_aware,regenerated packs; validation model selection,0.7897728575778026

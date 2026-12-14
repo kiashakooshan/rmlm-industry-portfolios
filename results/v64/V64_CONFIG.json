@@ -1,0 +1,100 @@
+{
+ "base": {
+  "reference_fixtures_zip_sha256": "4ac244563098c3deb88ccc46c13d7d817f67228dc35f50c8501c830cdadf511d",
+  "repo_base": "cc9af8530ec2228783f56c8d869d9d4aedb99d41",
+  "v63_reference_py_sha256": "1786de3de2a496d9c320136fb12be3855e001d7968f665969d65d227594a319f"
+ },
+ "candidate": {
+  "a": 1.3,
+  "attribution": "separate pair-increment estimator (proposed here); not the author's Algorithm 2; not established novelty",
+  "delta": 0.1,
+  "eps": 0.1,
+  "frozen_guard_constants": {
+   "boundary_band": 1e-10,
+   "diag_floor": 1e-06,
+   "row_floor": 1e-12
+  },
+  "groups": "R archived generation sets on the 20 old roots (fixed, set semantics, no within-group order)",
+  "k1": 251,
+  "k2_prespecified": [
+   91,
+   180,
+   360
+  ],
+  "mixture_of_measures": "not used",
+  "name": "pair_increment_common_angular_sample",
+  "no_other_sample_choice": true,
+  "sample": "global radius, rows with R2>=kth cutoff incl. ties; Q=F^2/sum F^2; w=d/actual_count; independent of node subset",
+  "shrinkage_or_pseudocount": "not used"
+ },
+ "compute_cap": {
+  "cpu_hours": 1.0,
+  "external_api": "none",
+  "new_bootstrap_feature_packs": "none",
+  "training": "none"
+ },
+ "fresh_ids_generated": [],
+ "frozen_before_new_evaluation": true,
+ "learner_retraining": "not authorized, not performed",
+ "phase": "V6.4 bounded coherent coefficient estimation pilot",
+ "reserved_final_ranges_untouched": [
+  "40000-40999",
+  "41000-41999",
+  "42000-42499"
+ ],
+ "stage_A": {
+  "d": 30,
+  "methods": [
+   "historical_fast_phi_full",
+   "r_reference_full(python port, failures recorded)",
+   "r_order_plus_fast_coefficients (diagnostic comparator)",
+   "r_global_sequential (diagnostic)",
+   "r_global_groupcut (diagnostic)",
+   "pair_increment_raw k=91/180/360",
+   "pair_increment_guarded k=91/180/360"
+  ],
+  "metrics_library": "v62_metrics tie-aware only; no legacy AP",
+  "n": 2285,
+  "operating_point_thresholds": "none selected here (no truth); delta fixed at .1",
+  "roots": "pool_10000..pool_10019 (already consumed development roots; NOT new holdout evidence)",
+  "truth_dependent_metrics": [
+   "F1",
+   "precision",
+   "recall",
+   "FP",
+   "FN",
+   "margin AP (abstentions last)",
+   "abstained-positive counts",
+   "paired whole-root bootstrap"
+  ],
+  "truth_free_metrics": [
+   "signed negative counts",
+   "zero/small diagonals",
+   "zero rows",
+   "row normalization",
+   "closure residuals incl. undefined triples",
+   "column diagonal dominance",
+   "coverage (all ordered off-diagonal pairs)",
+   "edge counts",
+   "edge agreement with Fast-Phi and R",
+   "runtime",
+   "failures"
+  ],
+  "truth_status": "UNAVAILABLE in this container: truth_edges live only in V62_handoff_estimator.zip (not attached). No lookalike inputs generated. Those metrics are NOT reported."
+ },
+ "stage_B": {
+  "executed_scope": "coefficient stage only: fixed-group coupled column permutations and row permutations for the candidate on 20 roots + 14 hand cases; 2 permutations each, identical row sets; generation-stage equivariance NOT tested (R order is label-dependent)",
+  "tolerance": 1e-12
+ },
+ "stage_C": {
+  "registered_continuation_gate_for_future_use": {
+   "catastrophic_failed_normalizations": 0,
+   "coupled_permutation_fixtures": "all pass within 1e-9 with identical or consistently abstained decisions",
+   "fresh_roots": "at most 24 from dev_challenge_graph 34000-34499, chosen and logged before generation",
+   "guarded_F1_mean_paired_diff_vs_historical_fast_phi": ">= -0.02 with paired 95% lower endpoint >= -0.04",
+   "mean_coverage": ">= 0.90",
+   "note": "engineering margins, not statistical guarantees; to be reported as too demanding rather than changed after outcomes"
+  },
+  "status": "not run (Stage A truth-dependent comparison impossible; condition 'A/B promising' not established)"
+ }
+}

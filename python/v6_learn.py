@@ -30,7 +30,7 @@ def ece(p, y, bins=10):
         m = b == k
         if m.any(): e += m.mean() * abs(p[m].mean() - y[m].mean())
     return e
-def ap1(s, y):
+def ap1(s, y):  # LEGACY tie handling (stable argsort breaks ties by index); archived V6 results only. New code: v62_metrics.average_precision
     if not y.any(): return np.nan
     o = np.argsort(-s, kind="stable"); yy = y[o]; tp = np.cumsum(yy); return float((tp[yy] / (np.arange(len(yy))[yy] + 1)).mean())
 def graph_ap(S, G, key="y"):

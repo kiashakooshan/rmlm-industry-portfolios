@@ -1,0 +1,26 @@
+[1] features2('X', 'B', 'seed'): free names used = ['Aa', 'Ar', 'B', 'Ca', 'Cr', 'Fa', 'Fr', 'I', 'J', 'Ma', 'Mr', 'Oa', 'Or', 'R', 'X', 'Xa', 'Z', 'bool', 'boot2', 'c', 'chi', 'cols', 'd', 'emp_chi', 'load', 'np', 'off', 'rankdata', 'resid_losses', 's', 'sa', 'seed', 'share', 'sr', 'tail_coef_scores', 'u', 'vt']
+    forbidden-name check (ground-truth / graph metadata / generator names): PASS (none referenced)
+[1] boot2('X', 'B', 'seed'): free names used = ['A0', 'B', 'Cf', 'F', 'Mg', 'O', 'X', '_', 'd', 'e0', 'eb', 'enumerate', 'g', 'g0', 'gb', 'i', 'int', 'j', 'k1', 'k2', 'len', 'margin_matrix', 'mbb', 'n', 'nodes', 'np', 'pipeline', 'range', 'rk', 'rng', 'seed', 'v']
+    forbidden-name check (ground-truth / graph metadata / generator names): PASS (none referenced)
+[1] work(): features2 is called as features2(X, 20, s['gid']) -> the only non-data argument is the graph id used as bootstrap RNG seed: True
+[1] feature list (21): ['freq_raw', 'freq_adj', 'rev_raw', 'rev_adj', 'margin_raw', 'margin_adj', 'coef_raw', 'coef_adj', 'ostab_raw', 'ostab_adj', 'chi', 'rho', 'tc_raw', 'tc_adj', 'pc1_j', 'pc1_i', 'outstr_j', 'instr_i', 'g_pc1share', 'g_chi_mean', 'g_edges_adj']
+[2] split 0: train 160 val 20 test 40; train&val=0 train&test=0 val&test=0
+[2] split 1: train 160 val 20 test 40; train&val=0 train&test=0 val&test=0
+[2] split 2: train 160 val 20 test 40; train&val=0 train&test=0 val&test=0
+[2] test graphs across the 3 splits are pairwise disjoint: True total independent test graphs: 120
+[3] split 0: StandardScaler.mean_ equals the TRAIN-graph mean: max|diff| = 8.50e-13; vs val mean 1.29e+00; vs test mean 2.49e+00
+[3] split 1: StandardScaler.mean_ equals the TRAIN-graph mean: max|diff| = 7.00e-13; vs val mean 4.69e-01; vs test mean 4.44e-01
+[3] split 2: StandardScaler.mean_ equals the TRAIN-graph mean: max|diff| = 7.67e-13; vs val mean 1.14e+00; vs test mean 2.23e+00
+[4] split 0 LR: selected hp {"C": 0.1} == argmax val_AP row {"C": 0.1}: True
+[4] split 0 MLP: selected hp {"h": [32, 16], "a": 0.001} == argmax val_AP row {"h": [32, 16], "a": 0.001}: True
+[4] split 0 HGB: selected hp {"depth": 3, "it": 200} == argmax val_AP row {"depth": 3, "it": 200}: True
+[4] split 1 LR: selected hp {"C": 1} == argmax val_AP row {"C": 1}: True
+[4] split 1 MLP: selected hp {"h": [32, 16], "a": 0.1} == argmax val_AP row {"h": [32, 16], "a": 0.1}: True
+[4] split 1 HGB: selected hp {"depth": 3, "it": 200} == argmax val_AP row {"depth": 3, "it": 200}: True
+[4] split 2 LR: selected hp {"C": 10} == argmax val_AP row {"C": 10}: True
+[4] split 2 MLP: selected hp {"h": [32, 16], "a": 0.001} == argmax val_AP row {"h": [32, 16], "a": 0.001}: True
+[4] split 2 HGB: selected hp {"depth": 3, "it": 200} == argmax val_AP row {"depth": 3, "it": 200}: True
+[4] select_thresholds signature: (methods, Gva, models) (receives validation graphs only; test graphs are first passed to eval_graph afterwards)
+[4] MLPClassifier(early_stopping=True) internally holds out 10% of TRAINING ROWS (random pairs from training graphs) to stop training; val/test graphs are never seen.
+[5] PCA loadings taken as np.abs(vt[0]) : True -> sign ambiguity of the singular vector cannot enter; no other signed PCA quantity is used (explained-variance share is sign-free).
+[5] Equivariance of every feature / score is tested empirically in v61_equiv.py (see results/v61/equivariance).

@@ -1,0 +1,619 @@
+fixture,estimator,check,value,tol,passed,note
+chain5,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+chain5,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,2.220446049250313e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 2.78e-16
+chain5,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #1: max_abs_dA,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #1: max_abs_dMargin,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #2: max_abs_dA,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #2: max_abs_dMargin,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #1: max_abs_dA,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #2: max_abs_dA,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,1.6653345369377348e-15,1e-09,True,first diverging stage: none
+chain5,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+chain5,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+chain5,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+chain5,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+chain5,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+chain5,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+fork_siblings,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+fork_siblings,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,2.220446049250313e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.11e-16
+fork_siblings,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #0: max_abs_dA,0.13430769700912198,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #0: max_abs_dMargin,0.13430769700912198,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #0: edges_equal,0.0,exact,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #1: max_abs_dA,0.10571127448925806,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #1: max_abs_dMargin,0.10571127448925806,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #1: edges_equal,0.0,exact,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #2: max_abs_dA,0.10571127448925806,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #2: max_abs_dMargin,0.10571127448925806,1e-09,False,first diverging stage: A
+fork_siblings,fast_phi,coupled column permutation #2: edges_equal,0.0,exact,False,first diverging stage: A
+fork_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dA,8.083811398051921e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,8.083811398051921e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dA,4.038436252074007e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,4.038436252074007e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dA,4.038436252074007e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,4.038436252074007e-15,1e-09,True,first diverging stage: none
+fork_siblings,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+fork_siblings,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+fork_siblings,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+fork_siblings,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+fork_siblings,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+fork_siblings,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+collider,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+collider,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,2.220446049250313e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.11e-16
+collider,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #0: max_abs_dA,5.273559366969494e-16,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #0: max_abs_dMargin,5.273559366969494e-16,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #1: max_abs_dA,2.400857290751901e-15,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #1: max_abs_dMargin,2.400857290751901e-15,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+collider,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #0: max_abs_dA,5.273559366969494e-16,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,5.273559366969494e-16,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #1: max_abs_dA,2.400857290751901e-15,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,2.400857290751901e-15,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+collider,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+collider,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+collider,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+collider,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+collider,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+collider,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+diamond,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+diamond,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,4.440892098500626e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 4.44e-16
+diamond,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #1: max_abs_dA,5.551115123125783e-16,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #1: max_abs_dMargin,5.551115123125783e-16,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #1: max_abs_dA,5.551115123125783e-16,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,5.551115123125783e-16,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+diamond,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+diamond,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+diamond,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+diamond,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+diamond,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+independent6,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+independent6,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,0.0,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 0.00e+00
+independent6,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #0: max_abs_dA,0.3057824490379052,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #0: max_abs_dMargin,0.3057824490379052,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #0: edges_equal,0.0,exact,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #1: max_abs_dA,0.14683156281642196,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #1: max_abs_dMargin,0.14683156281642196,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #1: edges_equal,0.0,exact,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: A
+independent6,fast_phi,coupled column permutation #2: max_abs_dA,0.16880266787892376,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #2: max_abs_dMargin,0.16880266787892376,1e-09,False,first diverging stage: A
+independent6,fast_phi,coupled column permutation #2: edges_equal,0.0,exact,False,first diverging stage: A
+independent6,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #0: max_abs_dA,1.0449974219284286e-14,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,1.0449974219284286e-14,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #1: max_abs_dA,5.224987109642143e-15,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,5.224987109642143e-15,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #2: max_abs_dA,5.224987109642143e-15,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,5.224987109642143e-15,1e-09,True,first diverging stage: none
+independent6,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+independent6,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+independent6,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+independent6,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+independent6,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+independent6,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+two_chains,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+two_chains,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,8.881784197001252e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 2.11e-08
+two_chains,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #0: max_abs_dA,0.29978116008543954,1e-09,False,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #0: max_abs_dMargin,0.29978116008543954,1e-09,False,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #0: edges_equal,0.0,exact,False,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,fast_phi,coupled column permutation #1: max_abs_dA,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,fast_phi,coupled column permutation #1: max_abs_dMargin,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #2: max_abs_dA,0.29978116008543954,1e-09,False,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #2: max_abs_dMargin,0.29978116008543954,1e-09,False,first diverging stage: A
+two_chains,fast_phi,coupled column permutation #2: edges_equal,0.0,exact,False,first diverging stage: A
+two_chains,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #0: max_abs_dA,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #1: max_abs_dA,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #2: max_abs_dA,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,4.135580766728708e-15,1e-09,True,first diverging stage: none
+two_chains,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+two_chains,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+two_chains,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+two_chains,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+two_chains,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+two_chains,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+shortcut_redundant,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+shortcut_redundant,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,2.220446049250313e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.11e-16
+shortcut_redundant,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_redundant,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_redundant,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_redundant,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_redundant,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_redundant,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+shortcut_essential,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+shortcut_essential,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,4.440892098500626e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 3.33e-16
+shortcut_essential,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #0: max_abs_dA,3.3306690738754696e-16,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #0: max_abs_dMargin,4.996003610813204e-16,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #2: max_abs_dA,3.3306690738754696e-16,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #2: max_abs_dMargin,4.996003610813204e-16,1e-09,True,first diverging stage: none
+shortcut_essential,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #0: max_abs_dA,3.3306690738754696e-16,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,4.996003610813204e-16,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #2: max_abs_dA,3.3306690738754696e-16,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,4.996003610813204e-16,1e-09,True,first diverging stage: none
+shortcut_essential,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+shortcut_essential,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+shortcut_essential,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_essential,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_essential,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+shortcut_essential,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+star_factor,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+star_factor,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,2.220446049250313e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.11e-16
+star_factor,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #0: max_abs_dA,0.09595766338550507,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #0: max_abs_dMargin,0.09199403453295152,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #1: max_abs_dA,0.08991906423371358,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #1: max_abs_dMargin,0.08991906423371358,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #2: max_abs_dA,0.08991906423371111,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #2: max_abs_dMargin,0.08991906423371111,1e-09,False,first diverging stage: A
+star_factor,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: A
+star_factor,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #1: max_abs_dA,6.342149028171207e-15,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,6.755013215453687e-15,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #2: max_abs_dA,5.23192600354605e-15,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,5.23192600354605e-15,1e-09,True,first diverging stage: none
+star_factor,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+star_factor,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+star_factor,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+star_factor,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+star_factor,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+star_factor,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+near_tied_sources,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+near_tied_sources,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,3.3306690738754696e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 3.33e-16
+near_tied_sources,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #0: max_abs_dA,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #0: max_abs_dMargin,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #2: max_abs_dA,7.216449660063518e-16,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #2: max_abs_dMargin,7.216449660063518e-16,1e-09,True,first diverging stage: none
+near_tied_sources,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #0: max_abs_dA,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #2: max_abs_dA,7.216449660063518e-16,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,7.216449660063518e-16,1e-09,True,first diverging stage: none
+near_tied_sources,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+near_tied_sources,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+near_tied_sources,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+near_tied_sources,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+near_tied_sources,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+near_tied_sources,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+weak_edge_siblings,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+weak_edge_siblings,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,3.968179951296946e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.49e-08
+weak_edge_siblings,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #1: max_abs_dA,2.6506574712925612e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #1: max_abs_dMargin,2.7755575615628914e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #2: max_abs_dA,5.3013149425851225e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #2: max_abs_dMargin,5.551115123125783e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dA,2.6506574712925612e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,2.7755575615628914e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dA,5.3013149425851225e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,5.551115123125783e-15,1e-09,True,first diverging stage: none
+weak_edge_siblings,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+weak_edge_siblings,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+weak_edge_siblings,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+weak_edge_siblings,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+weak_edge_siblings,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+weak_edge_siblings,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+long_plus_competing,ref_candidate(oracle scalings),groups == true generations,1.0,exact,True,"paper eq.(17),(19)-(21) algebra with exact sigma"
+long_plus_competing,ref_candidate(oracle scalings),max|A_hat^2 - A^2|,6.661338147750939e-16,1e-09,True,compared on the squared scale: sqrt amplifies a 1e-16 error at a zero entry to 1e-8 (sqrt(1e-16)); max|A_hat-A| = 1.49e-08
+long_plus_competing,fast_phi,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: A
+long_plus_competing,fast_phi,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: A
+long_plus_competing,fast_phi,coupled column permutation #0: max_abs_dA,0.36737888791545464,1e-09,False,first diverging stage: A
+long_plus_competing,fast_phi,coupled column permutation #0: max_abs_dMargin,0.36737888791545464,1e-09,False,first diverging stage: A
+long_plus_competing,fast_phi,coupled column permutation #0: edges_equal,0.0,exact,False,first diverging stage: A
+long_plus_competing,fast_phi,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #1: max_abs_dA,1.609823385706477e-15,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #1: max_abs_dMargin,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #2: max_abs_dA,4.718447854656915e-16,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #2: max_abs_dMargin,4.718447854656915e-16,1e-09,True,first diverging stage: none
+long_plus_competing,fast_phi,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #0: max_abs_dA,1.9359513991901167e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #0: max_abs_dMargin,1.9359513991901167e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #1: max_abs_dA,1.609823385706477e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #1: max_abs_dMargin,2.1649348980190553e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #2: max_abs_dA,1.9359513991901167e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #2: max_abs_dMargin,1.9359513991901167e-15,1e-09,True,first diverging stage: none
+long_plus_competing,canonical_asc_diag,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #0: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #0: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #0: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #0: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #0: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #1: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #1: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #1: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #1: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #1: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #2: max_abs_dFrechet,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #2: groups_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #2: max_abs_dA,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #2: max_abs_dMargin,0.0,1e-09,True,first diverging stage: none
+long_plus_competing,ref_candidate,coupled column permutation #2: edges_equal,1.0,exact,True,first diverging stage: none
+long_plus_competing,fast_phi,row permutation: max|dA|,0.0,1e-09,True,
+long_plus_competing,canonical_asc_diag,row permutation: max|dA|,0.0,1e-09,True,
+long_plus_competing,ref_candidate,row permutation: max|dA|,0.0,1e-09,True,
+long_plus_competing,graph selection (hard_threshold_dag),selection commutes with relabelling,1.0,exact,True,"same A, relabelled"
+duplicate_column,fast_phi,identical columns share a generation,1.0,exact,True,no causal relation may be asserted between identical columns
+duplicate_column,fast_phi,"identical columns receive identical coefficients toward a common child (A[0,1]==A[0,3])",0.2174654144710791,1e-09,False,
+duplicate_column,canonical_asc_diag,identical columns share a generation,1.0,exact,True,no causal relation may be asserted between identical columns
+duplicate_column,canonical_asc_diag,"identical columns receive identical coefficients toward a common child (A[0,1]==A[0,3])",0.1397930519568143,1e-09,False,
+duplicate_column,ref_candidate,identical columns share a generation,1.0,exact,True,no causal relation may be asserted between identical columns
+duplicate_column,ref_candidate,"identical columns receive identical coefficients toward a common child (A[0,1]==A[0,3])",0.0,1e-09,True,

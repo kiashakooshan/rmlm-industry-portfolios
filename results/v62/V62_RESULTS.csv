@@ -1,0 +1,62 @@
+section,item,legacy,corrected,note
+A_metric,test120 AP_dir FA_bag,0.7751199144142388,0.7585848326514911,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir FA_bag_B40,0.7897647572543377,0.7806262491720133,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB,0.8465536930075037,0.8465534387901544,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|adjusted_only,0.7941782760765166,0.7941082443757241,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|bootstrap_only,0.7862015448329525,0.7847848546415245,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|no_ctx,0.8418956749021971,0.8418949827559964,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|no_graph_diag,0.8462692123022293,0.8462661294440046,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|order_only,0.296881379188291,0.2865726911802868,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|raw_only,0.6873006483466373,0.687272020180113,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|raw_plus_adjusted,0.8397500213290762,0.8397495688989607,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir HGB|tail_only,0.3543902038578334,0.3540252713992455,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR,0.8216763941183437,0.8216763941183437,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR_shuffled,0.0348106269675787,0.0348106269675788,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|adjusted_only,0.7777127274359991,0.7777127274359991,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|bootstrap_only,0.7786703550070392,0.777621032195699,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|no_ctx,0.8152260290667507,0.8152260290667509,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|no_graph_diag,0.8167995774898746,0.8167995774898746,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|order_only,0.2768922618255561,0.2620457360703675,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|raw_only,0.6421285944787297,0.6421285944787297,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|raw_plus_adjusted,0.8164730265229473,0.8164730265229473,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir LR|tail_only,0.2906698478648132,0.2906698478648133,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP,0.8575623746370764,0.8575623746370764,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|adjusted_only,0.7897343831405395,0.7897343831405395,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|bootstrap_only,0.7864322931890584,0.7852522334247636,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|no_ctx,0.8440977465848153,0.8440977465848153,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|no_graph_diag,0.8515373665198757,0.8515373665198755,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|order_only,0.2440805685576676,0.2425482096710942,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|raw_only,0.6895887595392334,0.6895887595392334,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|raw_plus_adjusted,0.8414543304151455,0.8414543304151455,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir MLP|tail_only,0.3554764709401493,0.3554764709401493,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir fixed_fusion,0.7746024921937485,0.7735548581130741,"tie-aware AP; V6.1 saved models rescored, no retraining"
+A_metric,test120 AP_dir raw_bag,0.5661558065707243,0.5438685302656002,"tie-aware AP; V6.1 saved models rescored, no retraining"
+C_fixtures,canonical_asc_diag checks passed,,193/194,12 deterministic fixtures
+C_fixtures,fast_phi checks passed,,160/194,12 deterministic fixtures
+C_fixtures,graph selection (hard_threshold_dag) checks passed,,12/12,12 deterministic fixtures
+C_fixtures,ref_candidate checks passed,,194/194,12 deterministic fixtures
+C_fixtures,ref_candidate(oracle scalings) checks passed,,24/24,12 deterministic fixtures
+C_20graphs,canonical_asc_diag runs with max|dA|<=1e-9,,0/80,"20 dev graphs x (full+3 bootstrap), identical row indices"
+C_20graphs,fast_phi runs with max|dA|<=1e-9,,0/80,"20 dev graphs x (full+3 bootstrap), identical row indices"
+C_20graphs,ref_candidate runs with max|dA|<=1e-9,,80/80,"20 dev graphs x (full+3 bootstrap), identical row indices"
+D_challenge,exact|generic,,0.8015,deleted=0 ess_removed=0 fp_retained=104 abst=0
+D_challenge,exact|transitive_reduction,,0.9175,deleted=136 ess_removed=32 fp_retained=0 abst=0
+D_challenge,exact|margin_tuned,,0.9952,deleted=106 ess_removed=2 fp_retained=0 abst=0
+D_challenge,exact|unc_tuned,,0.9633,deleted=88 ess_removed=0 fp_retained=16 abst=0
+D_challenge,exact|weakest_matched_to_unc,,0.7844,deleted=88 ess_removed=39 fp_retained=55 abst=0
+D_challenge,exact|marginrank_matched_to_unc,,0.9633,deleted=88 ess_removed=0 fp_retained=16 abst=0
+D_challenge,exact|weakest_matched_to_margin,,0.7847,deleted=106 ess_removed=46 fp_retained=44 abst=0
+D_challenge,noisy|generic,,0.8015,deleted=0 ess_removed=0 fp_retained=936 abst=0
+D_challenge,noisy|transitive_reduction,,0.9175,deleted=1224 ess_removed=288 fp_retained=0 abst=0
+D_challenge,noisy|margin_tuned,,0.9558,deleted=1073 ess_removed=149 fp_retained=12 abst=0
+D_challenge,noisy|unc_tuned,,0.9263,deleted=743 ess_removed=50 fp_retained=243 abst=80
+D_challenge,noisy|weakest_matched_to_unc,,0.7783,deleted=743 ess_removed=344 fp_retained=537 abst=0
+D_challenge,noisy|marginrank_matched_to_unc,,0.9283,deleted=743 ess_removed=46 fp_retained=239 abst=0
+D_challenge,noisy|weakest_matched_to_margin,,0.7505,deleted=1073 ess_removed=523 fp_retained=386 abst=0
+D_challenge,sampled|generic,,0.6842,deleted=0 ess_removed=0 fp_retained=357 abst=0
+D_challenge,sampled|transitive_reduction,,0.6793,deleted=392 ess_removed=136 fp_retained=101 abst=0
+D_challenge,sampled|margin_tuned,,0.7983,deleted=249 ess_removed=32 fp_retained=140 abst=0
+D_challenge,sampled|unc_tuned,,0.7836,deleted=178 ess_removed=11 fp_retained=190 abst=36
+D_challenge,sampled|weakest_matched_to_unc,,0.7178,deleted=178 ess_removed=44 fp_retained=223 abst=0
+D_challenge,sampled|marginrank_matched_to_unc,,0.7856,deleted=178 ess_removed=10 fp_retained=189 abst=0
+D_challenge,sampled|weakest_matched_to_margin,,0.7232,deleted=249 ess_removed=67 fp_retained=175 abst=0

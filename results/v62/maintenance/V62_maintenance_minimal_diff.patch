@@ -1,0 +1,131 @@
+diff --git a/python/v61_learn.py b/python/v61_learn.py
+index 591a7ae..c4a4669 100644
+--- a/python/v61_learn.py
++++ b/python/v61_learn.py
+@@ -39,7 +39,7 @@ def to_mat(v, d):
+     M = np.zeros((d, d)); M[~np.eye(d, dtype=bool)] = v; return M
+ def tset(y, d):
+     return {(int(j), int(i)) for j, i in zip(*np.where(to_mat(y.astype(float), d) > 0))}
+-def ap1(s, y):
++def ap1(s, y):  # LEGACY tie handling; V6.1 archived numbers. v62_patch.install() replaces it with the tie-aware version for all V6.2 evaluations
+     if not y.any(): return np.nan
+     o = np.argsort(-s, kind="stable"); yy = y[o]; tp = np.cumsum(yy); return float((tp[yy] / (np.arange(len(yy))[yy] + 1)).mean())
+ def skel_ap(M, T, d):
+diff --git a/python/v62_motif_analyze.py b/python/v62_motif_analyze.py
+index c3556a8..c1526b5 100644
+--- a/python/v62_motif_analyze.py
++++ b/python/v62_motif_analyze.py
+@@ -1,7 +1,7 @@
+ """Tune on dev motifs, evaluate on held-out challenge motifs; writes PATH_MOTIF_RESULTS.csv (+ paired diffs, per-stratum target-edge table)."""
+-import numpy as np, pandas as pd
++import os, numpy as np, pandas as pd
+ import v62_ids as ids
+-O = "../results/v62/"
++O = os.environ.get("V62_MOTIF_OUT", "../results/v62/maintenance/motif_fixed/")
+ dev = pd.read_csv(O + "path_motif_fixture_scores_dev.csv"); ch = pd.read_csv(O + "path_motif_fixture_scores_challenge.csv")
+ fam = lambda s: "exact" if s == "exact" else ("noisy" if s == "noisy" else "sampled")
+ def pooled(df):
+diff --git a/python/v62_motifs.py b/python/v62_motifs.py
+index cee0801..87f1075 100644
+--- a/python/v62_motifs.py
++++ b/python/v62_motifs.py
+@@ -4,12 +4,15 @@ Stages: exact A | controlled lognormal noise on A (sigma 0.02/0.05/0.10) | sampl
+ Methods on the SAME provisional DAG and SAME coefficient matrix: generic, transitive_reduction, margin (prune_ml, tau tuned on dev),
+ weakest_matched, margin_ranked_matched, uncertainty rule (retain/remove/abstain, sequential with protected supports and recomputation).
+ Oracle coefficients are used only for the exact/noisy stages (code tests/ceilings); the sampled stage uses estimated coefficients only."""
+-import sys, itertools, json, numpy as np, pandas as pd
++import sys, os, itertools, json, numpy as np, pandas as pd
+ sys.path.insert(0, "."); sys.path.insert(0, "rmlm")
+ from rmlm import fast_lib as FL
+ import v62_ids as ids
+ from v61_learn import prune_ml
+-OUT = "../results/v62/"
++# maintenance (V6.2 follow-up): outputs go to a SEPARATE directory by default so the original archived results (results/v62/PATH_MOTIF_*) are never overwritten.
++OUT = os.environ.get("V62_MOTIF_OUT", "../results/v62/maintenance/motif_fixed/"); os.makedirs(OUT, exist_ok=True)
++LEGACY_SD = os.environ.get("V62_MOTIF_LEGACY_SD", "0") == "1"   # 1 reproduces the original (buggy) behaviour: <3 usable bootstrap draws -> sd=1e9
++COUNT = []   # (z, r, gap_hat finite?, event) events when the band was unavailable
+ TIE = 1e-9
+ STRATA = ["indirect_only", "redundant_direct", "near_tie", "separated"]
+ VARIANTS = ["len2"] * 4 + ["len3"] * 4 + ["competing"] * 2 + ["small_diag"] * 2
+@@ -66,7 +69,8 @@ def truth(A):
+ 
+ # ---------------------------------------------------------------- rules
+ def gap_edge(A, e, E, floor=1e-6):
+-    """log-gap of edge e=(j,i) against the best 2-hop product through m whose supporting edges (j,m),(m,i) are still retained in E; (inf,None) if none."""
++    """TWO-RETAINED-ARC rule (not a full path refit): log-gap of edge e=(j,i) against the best 2-hop product A[i,m]A[m,j]/A[m,m] through m whose supporting arcs (j,m),(m,i) are still retained in E; (inf,None) if none.
++    Longer paths are only seen through the closure already contained in A (valid for exact A; estimated A is not refit after deletions)."""
+     j, i = e; best, bm = 0.0, None
+     for m in range(A.shape[0]):
+         if m in (i, j) or (j, m) not in E or (m, i) not in E or A[m, m] <= floor: continue
+@@ -96,6 +100,8 @@ def unc_rule(Ahat, E0, sd_fn, z, r):
+         if m is None: dec[e] = "retain"; continue
+         sd = sd_fn(e, E)
+         if e in protected: dec[e] = "retain"; continue
++        if not np.isfinite(sd) or sd < 0:   # uncertainty unavailable (<3 usable bootstrap draws): never remove, never certify -> abstain (kept in the graph, flagged)
++            COUNT.append((z, r, bool(np.isfinite(g)), "legacy_remove" if LEGACY_SD else "abstain")); dec[e] = "abstain"; continue
+         if g > z * sd + TIE: dec[e] = "retain"
+         elif g <= r * sd + TIE:
+             dec[e] = "remove"; E.discard(e); protected |= {(e[0], m), (m, e[1])}
+@@ -152,7 +158,8 @@ def fixtures(cohort):
+ def bootstrap_sd_fn(Abs):
+     def f(e, E):
+         gs = [gap_edge(Ab, e, E)[0] for Ab in Abs]; gs = [g for g in gs if np.isfinite(g)]
+-        return float(np.std(gs, ddof=1)) if len(gs) >= 3 else 1e9   # no usable band -> never certify, never remove by band: treated as uncertain
++        if len(gs) >= 3: return float(np.std(gs, ddof=1))
++        return 1e9 if LEGACY_SD else float("nan")   # legacy: huge sd => g<=r*sd => REMOVAL for any r>0 (bug). fixed: NaN => abstain+retain in unc_rule
+     return f
+ 
+ def stage_inputs(fx, stage, sigma=None, k=None, rep=0, n=3000, B=15):
+@@ -176,7 +183,7 @@ def main():
+     settings = [("exact", None, None, 0)] + [("noisy", s, None, rep) for s in (0.02, 0.05, 0.10) for rep in range(3)] + [("sampled", None, k, 0) for k in (60, 180)]
+     allrecs, alledges = {}, {}
+     for cohort in ("dev", "challenge"):
+-        recs, edge_recs = [], []; fxs = fixtures(cohort)
++        recs, edge_recs = [], []; fxs = fixtures(cohort); c0 = len(COUNT)
+         for fx in fxs:
+             for (stage, sg, k, rep) in settings:
+                 Ah, E0, sdf, setting = stage_inputs(fx, stage, sigma=sg, k=k, rep=rep)
+@@ -186,7 +193,8 @@ def main():
+         allrecs[cohort] = pd.DataFrame(recs); alledges[cohort] = pd.DataFrame(edge_recs)
+         allrecs[cohort].to_csv(OUT + f"path_motif_fixture_scores_{cohort}.csv", index=False)
+         alledges[cohort].to_csv(OUT + f"path_motif_per_edge_{cohort}.csv", index=False)
+-        print(cohort, "done", len(recs), "rows", flush=True)
++        ev = pd.DataFrame(COUNT[c0:], columns=["z", "r", "gap_finite", "event"]); ev.groupby(["z", "r", "gap_finite", "event"]).size().rename("n_edge_decisions").reset_index().to_csv(OUT + f"unavailable_band_events_{cohort}.csv", index=False)
++        print(cohort, "done", len(recs), "rows; unavailable-band decisions:", len(ev), flush=True)
+     return allrecs, alledges
+ 
+ if __name__ == "__main__":
+diff --git a/python/v6_common.py b/python/v6_common.py
+index 4375121..2a13d6d 100644
+--- a/python/v6_common.py
++++ b/python/v6_common.py
+@@ -26,9 +26,15 @@ def greedy_dag(M, thr):
+ def prf_shd(pred, truth):
+     pred, truth = set(pred), set(truth); tp = len(pred & truth); P = tp / len(pred) if pred else 0.0; R = tp / len(truth) if truth else 0.0; F = 2 * P * R / (P + R) if tp else 0.0; return P, R, F, len(pred ^ truth)
+ def ap_scores(M, truth, d):
+-    """directed and skeleton average precision of a score matrix M[j,i] (j->i)"""
++    """LEGACY TIE HANDLING (stable argsort splits ties by matrix index; inflates tie-heavy frequency baselines). Kept ONLY to reproduce archived V6 numbers; new evaluations must use ap_scores_tieaware. directed and skeleton average precision of a score matrix M[j,i] (j->i)"""
+     off = ~np.eye(d, dtype=bool); y = np.zeros((d, d), bool)
+     for (j, i) in truth: y[j, i] = True
+     def ap(s, yy):
+         o = np.argsort(-s, kind="stable"); yy = yy[o]; tp = np.cumsum(yy); return float((tp[yy] / (np.arange(len(yy))[yy] + 1)).mean()) if yy.any() else np.nan
+     dap = ap(M[off], y[off]); iu = np.triu_indices(d, 1); sk = np.maximum(M, M.T)[iu]; ys = (y | y.T)[iu]; return dap, ap(sk, ys)
++def ap_scores_tieaware(M, truth, d):
++    """V6.2 maintenance: tie-aware directed and skeleton (max-aggregated) AP via the shared library v62_metrics (does not change legacy ap_scores)."""
++    import v62_metrics as VM
++    y = np.zeros((d, d), bool)
++    for (j, i) in truth: y[j, i] = True
++    return VM.directed_ap(M, y), VM.skeleton_ap(M, y, "max")
+diff --git a/python/v6_learn.py b/python/v6_learn.py
+index 418af06..84addfd 100644
+--- a/python/v6_learn.py
++++ b/python/v6_learn.py
+@@ -30,7 +30,7 @@ def ece(p, y, bins=10):
+         m = b == k
+         if m.any(): e += m.mean() * abs(p[m].mean() - y[m].mean())
+     return e
+-def ap1(s, y):
++def ap1(s, y):  # LEGACY tie handling (stable argsort breaks ties by index); archived V6 results only. New code: v62_metrics.average_precision
+     if not y.any(): return np.nan
+     o = np.argsort(-s, kind="stable"); yy = y[o]; tp = np.cumsum(yy); return float((tp[yy] / (np.arange(len(yy))[yy] + 1)).mean())
+ def graph_ap(S, G, key="y"):
