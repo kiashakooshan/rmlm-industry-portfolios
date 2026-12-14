@@ -1,0 +1,18 @@
+packed 0 96
+packed 1 32
+packed 2 32
+packed 3 64
+selected legacy_context 10 0.8459432295284339 0.3858535336643038
+selected multiscale 1 0.8630246731477942 0.31214158357274124
+selected conditional_context 10 0.8807335508554245 0.31214158357274124
+             method       ap       f1    brier  brier_cal      ece  ece_cal
+                CTS 0.690342 0.529593 0.282130   0.012660 0.516185 0.010837
+conditional_context 0.879606 0.819241 0.006357   0.006010 0.006881 0.005949
+     legacy_context 0.849829 0.801616 0.006772   0.006594 0.008933 0.006546
+         multiscale 0.866695 0.811605 0.006601   0.006341 0.006839 0.006081
+scenario              method       baseline    delta       lo       hi  n
+     ALL conditional_context legacy_context 0.029777 0.021978 0.038105 64
+     ALL          multiscale legacy_context 0.016866 0.011395 0.022990 64
+     ALL conditional_context     multiscale 0.012910 0.008325 0.017979 64
+     ALL conditional_context            CTS 0.189264 0.157111 0.220910 64
+     ALL      legacy_context            CTS 0.159487 0.129739 0.189352 64

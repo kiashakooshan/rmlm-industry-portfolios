@@ -1,0 +1,10 @@
+test_features (test_robust.RobustTests.test_features) ... ok
+test_monotone_marginal (test_robust.RobustTests.test_monotone_marginal) ... ok
+test_permutation (test_robust.RobustTests.test_permutation) ... ok
+test_role_separation (test_robust.RobustTests.test_role_separation) ... ok
+test_undefined_ap (test_robust.RobustTests.test_undefined_ap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.067s
+
+OK

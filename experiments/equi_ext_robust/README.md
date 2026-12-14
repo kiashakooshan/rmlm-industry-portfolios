@@ -1,0 +1,2 @@
+# EQUI-EXT robust context learning
+A self-contained, development-only milestone following V6.7. See REPORT.md for findings and limitations; PROTOCOL.md for the frozen design; root_ledger.csv for data roles; paired.csv for comparisons. New folder only: no existing repository files need to be overwritten. Replay with Python and requirements.txt. `run.py` writes local CSV outputs. Original V6.6 feature module retained locally for reproducibility. Test via `python -m unittest -v test_robust`.
