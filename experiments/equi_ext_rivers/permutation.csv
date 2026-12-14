@@ -1,0 +1,16 @@
+river,rep,score_error,tree_agrees
+danube,0,1.2378986724570495e-14,True
+danube,1,1.2989609388114332e-14,True
+danube,2,1.3877787807814457e-14,True
+lower-colorado,0,1.1157741397482823e-14,True
+lower-colorado,1,1.2156942119645464e-14,True
+lower-colorado,2,1.0103029524088925e-14,True
+lower-colorado150,0,8.049116928532385e-15,True
+lower-colorado150,1,7.549516567451064e-15,True
+lower-colorado150,2,8.382183835919932e-15,True
+middle-colorado,0,7.771561172376096e-15,True
+middle-colorado,1,8.326672684688674e-15,True
+middle-colorado,2,6.2727600891321345e-15,True
+upper-colorado,0,3.941291737419306e-15,True
+upper-colorado,1,5.551115123125783e-15,True
+upper-colorado,2,5.6066262743570405e-15,True

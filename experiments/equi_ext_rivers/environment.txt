@@ -1,0 +1,9 @@
+3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+Linux-6.18.64-x86_64-with-glibc2.41
+numpy 2.3.5
+pandas 2.2.3
+networkx 3.6.1
+scipy 1.17.0
+sklearn 1.8.0
+qtree_archive_sha256 442afe17a7360a85a7aa6ec1f668f941def3a1ce891a0247fa65c09e678d63a3
+frozen_lr_sha256 1c2681caeb35a59f7365709659148093eaae67bf364e4d7b668519d900877369

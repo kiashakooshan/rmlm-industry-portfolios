@@ -1,0 +1,30 @@
+            river     mode               method   q variability  d  direct_ap  skeleton_ap  direct_f1  skeleton_f1  ancestor_f1  root_correct  tree_valid  edges
+           danube complete      EQUI_EXT_frozen NaN        None 31   0.364968     0.677839   0.433333     0.733333     0.539185             0        True     30
+           danube complete                  CTS NaN        None 31   0.355397     0.702684   0.400000     0.800000     0.265957             0        True     30
+           danube complete             Spearman NaN        None 31   0.329506     0.608331   0.766667     0.933333     0.634831             0        True     30
+           danube complete         tail_overlap NaN        None 31   0.329535     0.659069   0.466667     0.766667     0.361323             0        True     30
+           danube complete QTree_official_fixed 0.8        None 31   0.369849     0.606733   0.800000     0.833333     0.900344             1        True     30
+   lower-colorado complete      EQUI_EXT_frozen NaN        None 21   0.093309     0.146154   0.100000     0.150000     0.405286             0        True     20
+   lower-colorado complete                  CTS NaN        None 21   0.214249     0.456037   0.350000     0.550000     0.187793             0        True     20
+   lower-colorado complete             Spearman NaN        None 21   0.209739     0.419445   0.450000     0.450000     0.776119             1        True     20
+   lower-colorado complete         tail_overlap NaN        None 21   0.140167     0.280333   0.050000     0.300000     0.366071             0        True     20
+   lower-colorado complete QTree_official_fixed 0.8        None 21   0.359602     0.514236   0.650000     0.800000     0.500000             0        True     20
+   lower-colorado original QTree_official_fixed 0.8        None 21   0.360761     0.426864   0.450000     0.550000     0.860759             0        True     20
+lower-colorado150 complete      EQUI_EXT_frozen NaN        None 16   0.179712     0.284795   0.133333     0.266667     0.454545             0        True     15
+lower-colorado150 complete                  CTS NaN        None 16   0.361136     0.548081   0.266667     0.533333     0.301587             0        True     15
+lower-colorado150 complete             Spearman NaN        None 16   0.223358     0.446584   0.200000     0.333333     0.289855             0        True     15
+lower-colorado150 complete         tail_overlap NaN        None 16   0.191432     0.382864   0.066667     0.333333     0.037500             0        True     15
+lower-colorado150 complete QTree_official_fixed 0.8        None 16   0.341144     0.651512   0.733333     0.933333     0.611570             0        True     15
+lower-colorado150 original QTree_official_fixed 0.8        None 16   0.469406     0.584031   0.800000     0.866667     0.873239             0        True     15
+  middle-colorado complete      EQUI_EXT_frozen NaN        None 12   0.301482     0.337996   0.272727     0.363636     0.340426             0        True     11
+  middle-colorado complete                  CTS NaN        None 12   0.544072     0.600448   0.636364     0.727273     0.535714             0        True     11
+  middle-colorado complete             Spearman NaN        None 12   0.351771     0.700787   0.636364     0.636364     0.636364             0        True     11
+  middle-colorado complete         tail_overlap NaN        None 12   0.274113     0.548225   0.363636     0.454545     0.521739             0        True     11
+  middle-colorado complete QTree_official_fixed 0.8        None 12   0.627075     0.697788   0.727273     0.727273     0.871795             1        True     11
+  middle-colorado original QTree_official_fixed 0.8        None 12   0.851912     0.864355   0.909091     0.909091     0.944444             1        True     11
+   upper-colorado complete      EQUI_EXT_frozen NaN        None  9   0.734615     0.859643   0.750000     0.875000     0.666667             0        True      8
+   upper-colorado complete                  CTS NaN        None  9   0.522362     0.689168   1.000000     1.000000     1.000000             1        True      8
+   upper-colorado complete             Spearman NaN        None  9   0.350929     0.701859   0.625000     0.875000     0.372093             0        True      8
+   upper-colorado complete         tail_overlap NaN        None  9   0.357812     0.715625   0.625000     1.000000     0.372093             0        True      8
+   upper-colorado complete QTree_official_fixed 0.8        None  9   0.689286     0.815812   1.000000     1.000000     1.000000             1        True      8
+   upper-colorado original QTree_official_fixed 0.8        None  9   0.606899     0.723230   0.875000     0.875000     0.975610             1        True      8

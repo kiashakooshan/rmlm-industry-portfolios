@@ -1,0 +1,6 @@
+- EASE: https://arxiv.org/abs/1908.05097 ; https://causalxtreme.software.ngnecco.com/reference/ease.html ; https://github.com/nicolagnecco/causalXtreme . Upper-tail algorithm reimplemented; official R package not executed.
+- QTree: https://academic.oup.com/jrsssb/article/86/3/771/7606808 (2024, sections 2.3 & 5); https://github.com/princengoc/qtree (main, includes river data). Fixed Algorithm 1 reimplemented, not auto-tuned QTree. Official code and data not downloaded. Danube file documented as qtree/data/danube/data.pk, tuple (data_frame, labels, G_true). Repository GPL-3.0; keep external files separate and review data rights before public redistribution.
+- S3ME: https://arxiv.org/abs/2604.21620 (Li & Castro-Camilo, April 23 2026); proxy-adjusted skeleton and tail-risk orientation. Not executed; unavailable R/runtime and downloads. Do not describe current hidden-shock stress tests as S3ME comparison.
+- XSCM/tailSCM: https://arxiv.org/abs/2505.08008 ; https://github.com/junshujiang/tailSCM . Official code not executed.
+- eSCM: https://arxiv.org/abs/2508.00223 . Not executed.
+- Blocker: direct curl to raw.githubusercontent.com failed DNS resolution; Rscript absent. Binary Danube data retrieval through web/container download also unavailable. No fabricated data or numerical external real-data results.

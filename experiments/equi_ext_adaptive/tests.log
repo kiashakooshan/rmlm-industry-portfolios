@@ -1,0 +1,8 @@
+test_missing_and_constant (test_adaptive.Checks.test_missing_and_constant) ... ok
+test_permutation (test_adaptive.Checks.test_permutation) ... ok
+test_roles (test_adaptive.Checks.test_roles) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.206s
+
+OK

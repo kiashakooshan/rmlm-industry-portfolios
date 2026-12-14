@@ -1,0 +1,4 @@
+method,C,validation_ap
+rank_LR,0.1,0.7605926137943451
+rank_dispersion_LR,0.1,0.785534877686915
+full_LR,0.1,0.8878594957510272

@@ -1,0 +1,12 @@
+metric,method,mean,count
+backward_edge_fraction,EASE_5pct,0.0859857937708812,64
+backward_edge_fraction,EASE_default,0.0888280966586057,64
+backward_edge_fraction,context_score_order,0.03494035527934095,64
+direct_AP,CTS,0.690341876788766,64
+direct_AP,EASE_5pct_CTS_adapter,0.7016657486510124,64
+direct_AP,EASE_default_CTS_adapter,0.6939169798276524,64
+direct_AP,context,0.8796055820827718,64
+skeleton_AP,CTS,0.7345889614614607,64
+skeleton_AP,Spearman,0.6031588121761837,64
+skeleton_AP,context,0.8845665767450596,64
+skeleton_AP,tail_overlap,0.45126414825325656,64

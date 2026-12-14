@@ -1,0 +1,28 @@
+train ready
+val ready
+selected [('rank_LR', (0.1, np.float64(0.7605926137943451))), ('rank_dispersion_LR', (0.1, np.float64(0.785534877686915))), ('full_LR', (0.1, np.float64(0.8878594957510272)))]
+dev 0
+dev 1
+dev 2
+dev 3
+dev 4
+dev 5
+                          ap   tree_f1
+method                                
+CTS_missing         0.663099  0.786861
+QTree_formula       0.492317  0.647996
+full_LR             0.847058  0.822125
+rank_LR             0.691517  0.795592
+rank_dispersion_LR  0.725802  0.805772
+                                    ap   tree_f1
+mode      method                                
+available CTS_missing         0.316589  0.453788
+          QTree_formula       0.531765  0.766818
+          full_LR             0.413226  0.477121
+          rank_LR             0.213700  0.296061
+          rank_dispersion_LR  0.482813  0.611970
+complete  CTS_missing         0.398058  0.530606
+          QTree_formula       0.477391  0.782121
+          full_LR             0.359185  0.495758
+          rank_LR             0.246454  0.251061
+          rank_dispersion_LR  0.497298  0.625606

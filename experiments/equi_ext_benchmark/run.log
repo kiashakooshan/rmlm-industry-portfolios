@@ -1,0 +1,46 @@
+fit complete 4.141704559326172
+                metric                   method     mean  count
+backward_edge_fraction                EASE_5pct 0.085986     64
+backward_edge_fraction             EASE_default 0.088828     64
+backward_edge_fraction      context_score_order 0.034940     64
+             direct_AP                      CTS 0.690342     64
+             direct_AP    EASE_5pct_CTS_adapter 0.701666     64
+             direct_AP EASE_default_CTS_adapter 0.693917     64
+             direct_AP                  context 0.879606     64
+           skeleton_AP                      CTS 0.734589     64
+           skeleton_AP                 Spearman 0.603159     64
+           skeleton_AP                  context 0.884567     64
+           skeleton_AP             tail_overlap 0.451264     64
+tree 31 0 0
+tree 31 0 1
+tree 31 0 2
+tree 31 0 3
+tree 31 0 4
+tree 31 0 5
+tree 31 1 0
+tree 31 1 1
+tree 31 1 2
+tree 31 1 3
+tree 31 1 4
+tree 31 1 5
+tree 31 2 0
+tree 31 2 1
+tree 31 2 2
+tree 31 2 3
+tree 31 2 4
+tree 31 2 5
+tree 60 0 0
+tree 60 0 1
+tree 60 0 2
+tree 60 0 3
+tree 60 0 4
+tree 60 0 5
+tree 60 1 0
+tree 60 1 1
+tree 60 1 2
+tree 60 1 3
+tree 60 1 4
+tree 60 1 5
+tree 60 2 0
+tree 60 2 1
+tree 60 2 2
