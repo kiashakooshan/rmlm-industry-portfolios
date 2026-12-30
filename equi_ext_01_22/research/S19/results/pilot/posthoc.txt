@@ -1,0 +1,24 @@
+outcome
+any_front    116
+any_out      118
+dtype: int64
+                hgb   control      full
+outcome                                
+any_front  0.809403  0.858196  0.891433
+any_out    0.808503  0.874372  0.896173
+         reserve_hits  reserve_tp  initial_tp     tp   pred
+method                                                     
+control          1088         212       11082  11294  11584
+full             1235         232       11077  11309  11600
+hgb               712         132       11087  11219  11509
+random            555          88       11079  11167  11457
+any_out            False  True 
+kind                           
+complete            3754      0
+internal_or_mixed    820   1010
+outside                0    560
+raw alarm any_front  False  True 
+mask_flag              
+0           5032    942
+1              9    161
+raw thresholds [(32, 64, 28), (32, 192, 67), (64, 64, 29), (64, 192, 69)]

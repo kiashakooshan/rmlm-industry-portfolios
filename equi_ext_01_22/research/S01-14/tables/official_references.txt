@@ -1,0 +1,49 @@
+    [1] C. Klüppelberg and M. Krali. Causal analysis of extreme risk in a network of industry portfolios. arX-
+        iv:2504.00523v2, 2025 (version used in this study). Published version: Canadian Journal of Statistics,
+        doi:10.1002/cjs.70041, 2026.
+
+
+ [2] N. Gissibl and C. Klüppelberg. Max-linear models on directed acyclic graphs. Bernoulli, 24(4A):2693–2720,
+     2018.
+ [3] N. Gissibl, C. Klüppelberg and S. Lauritzen. Identifiability and estimation of recursive max-linear models.
+     Scandinavian Journal of Statistics, 48(1):188–211, 2021.
+ [4] N. Gissibl, C. Klüppelberg and M. Otto. Tail dependence of recursive max-linear models with regularly varying
+     noise variables. Econometrics and Statistics, 6:149–167, 2018.
+ [5] N. Gnecco, N. Meinshausen, J. Peters and S. Engelke. Causal discovery in heavy-tailed models. Annals of
+     Statistics, 49(3):1755–1778, 2021.
+ [6] S. Engelke and A. Hitz. Graphical models for extremes. J. R. Stat. Soc. B, 82(4):871–932, 2020.
+ [7] N. M. Tran, J. Buck and C. Klüppelberg. Estimating a directed tree for extremes. J. R. Stat. Soc. B, 86(3):771–
+     792, 2024. doi:10.1093/jrsssb/qkad165.
+ [8] M. Li and D. Castro-Camilo. Causal discovery in multivariate extremes via tail asymmetry. arXiv:2604.21620,
+     2026.
+ [9] D. Lopez-Paz, K. Muandet, B. Schölkopf and I. Tolstikhin. Towards a learning theory of cause-effect inference.
+     ICML, 2015.
+[10] D. Lopez-Paz, R. Nishihara, S. Chintala, B. Schölkopf and L. Bottou. Discovering causal signals in images.
+     CVPR, 2017.
+[11] H. Maron, H. Ben-Hamu, N. Shamir and Y. Lipman. Invariant and equivariant graph networks. ICLR, 2019.
+[12] M. Zaheer et al. Deep Sets. NeurIPS, 2017.
+[13] J. Friedman, T. Hastie and R. Tibshirani. Sparse inverse covariance estimation with the graphical lasso. Bio-
+     statistics, 9(3):432–441, 2008.
+[14] G. Owen. Values of games with a priori unions. In Mathematical Economics and Game Theory, pp. 76–88,
+     Springer, 1977.
+
+     Internal project records (not published literature)
+
+[15] EQUI-EXT Master Research Handoff, 16 December 2026, V4–V7 historical dossier. Superseded where ap-
+     propriate by later reports.
+[16] EQUI-EXT V6.3 Reference Repair Report and archived v63_reference.py, fixture and permutation checks.
+     Offline replay of archived R outputs, December 2026. Author functions at MarioKrali, commit 71cdee619612.
+[17] EQUI-EXT Target and Screening Audit, public target tables and checks, December 2026.
+[18] EQUI-EXT Independent Blind Challenge Evaluation, blind_REPORT.md, Benchmark II, frozen submissions
+     and challenge summary records, December 2026.
+[19] EQUI-EXT V7.2 Analysis, feature group attribution, density and candidate-budget results, December 2026.
+[20] EQUI-EXT Feature Ablation, feature redundancy and observed common-source diagnostic, December 2026.
+[21] EQUI-EXT Independent Neural OOD Evaluation, neural_ood_REPORT.md, December 2026.
+[22] EQUI-EXT Training Robustness Evaluation, training_robustness_REPORT.md, December 2026.
+[23] EQUI-EXT Independent Sample-Size and Rescaling Audit, sample_size_REPORT.md, December 2026.
+[24] EQUI-EXT Financial Transfer, finance_REPORT.md and critical review, retrospective team study, December
+     2026.
+[25] EQUI-EXT Final Proposal Consolidation Handoff, V7.4 PDF, statistical-screen audit, public clean panel and
+     new 13-arm decoder replay, December 2026.
+[26] EQUI-EXT eight-case retrospective comparison, December 2026. Pre-scoring policy, reconstructed Eq. (32),
+     frozen grids and graph-level results in the accompanying archive.

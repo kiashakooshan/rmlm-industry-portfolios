@@ -1,0 +1,7 @@
+initial graph mean bound/reference 0.9679261 0.7786427 alerts/nonvacuous/violations/extra 692 104 0 2
+4d mask mean bound/reference 0.9967485 0.9091721 alerts/nonvacuous/violations/extra 170 60 0 0
+100 fixed-plan indistinguishability witnesses under binary law
+delta,cost,common interval all 6 0.003 1.7969216666666668 10.7281188 10.74213
+delta,cost,common interval all 6 0.01 2.0 14.553 14.5945
+loss of strict separation at 1/426 0.002347417840375587
+loss of strict separation at 5/583 0.008576329331046312

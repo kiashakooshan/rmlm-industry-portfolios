@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,booktabs,tabularx,array,caption,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{TeXGyreTermes}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=normalfont,labelsep=period}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Emin}{E_{\min}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\Fone}{F_1}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries EQUI-EXT\par}
+\vspace{4pt}
+{\large Learning and Structural Reasoning for Extreme-Value Graph Recovery\par}
+\vspace{6pt}
+{\itshape Executive summary \enspace $\cdot$ \enspace Kiasha Kooshanfarnia \enspace $\cdot$ \enspace December 2026}
+\end{center}
+\textbf{Research question.} When exactly $5d$ unordered pairs may be considered, does a frozen learned screen improve directed recovery of the minimum max-linear graph over a strong fixed statistical rule? Extreme losses can coincide through indirect paths or shared sources. We therefore assess direct links on simulations with known weighted targets. A common acyclic search receives only observations and candidate membership.
+
+\subsection*{What has been demonstrated}
+On 108 sealed same-family graphs scored by a separate project agent, histogram gradient boosting (HGB) improved generating-edge F1 from 66.33\% to 73.04\% relative to a conditional-tail score (CTS). The paired gain was 6.714 percentage points (95\% interval 6.246 to 7.150). The historical rule included all boundary ties, giving CTS 195 additional pairs. On two independent synthetic panels, a graph network improved on a matched multilayer perceptron by 1.324 and 1.441 points. The gain varied with the mechanism.
+
+\textbf{A stronger comparison.} A retrospective 13-arm replay used 54 development and 54 validation graphs. The three shortlists below admit exactly $5d$ pairs. All four procedures use the same greedy search, objective and ten-parent limit. The target here is the weighted minimum graph.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Procedure & Mean pairs & Development F1 & Validation F1 \\\midrule
+HGB, 44 features & 283.333 & 74.582\% & 76.282\%\\
+Logistic regression, 44 features & 283.333 & 74.41\% & 76.12\%\\
+Signed log-Pareto partial correlation & 283.333 & 71.48\% & 72.78\%\\
+All pairs & 2,121.667 & 74.788\% & 76.740\%\\\bottomrule
+\end{tabular}\end{center}
+HGB exceeds the strongest fixed screen by 3.10 and 3.50 points. Feature inputs also differ, so the gain cannot be attributed entirely to learning. Relative to all pairs, the HGB shortlist excludes 86.65\% of candidate pairs in aggregate and loses 0.206 and 0.458 points. This quantifies a trade-off. Neither noninferiority nor faster end-to-end inference has been demonstrated.
+
+\subsection*{Evidence limits and final design}
+On eight reused clean graphs at $n=2048$, an article-based reconstruction of Eq.~(32) attained 35.14\% F1 versus 94.10\% for HGB with common search. The former proposed 176.25 edges on average against 69.125 target edges. All 49 offline reference contracts matched saved R results, including six expected errors. The historical selection driver remains unauthenticated. The pilot cannot establish superiority over the original article. Financial co-exceedance ranking also favored simple statistical controls.
+
+The proposed 144-graph study compares HGB with signed log-Pareto partial correlation. A positive lower 95\% confidence limit and one above two points answer different questions. A separate 24-graph study addresses article-scale recovery. Both studies await registration. Their structural, sample-size and scale limitations will be analyzed within the fixed designs.
+\end{document}

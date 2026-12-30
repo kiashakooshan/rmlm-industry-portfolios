@@ -1,0 +1,41 @@
+t                      138.625000
+tp                      85.989583
+a                       88.447917
+initial_missing         52.635417
+outside                 23.114583
+illegal                  0.104167
+not_positive             3.802083
+same_child              10.979167
+max_add                 14.635417
+ub_all_missing           0.992109
+ub_masked                0.920415
+ub_legal                 0.919906
+ub_positive              0.904236
+ub_one                   0.851360
+op_full                  0.827611
+ub_op_full               0.835747
+eq_full                  0.810101
+ub_eq_full               0.816384
+eq_net                   0.809623
+ub_eq_net                0.816384
+allpen                   0.866528
+allbase                  0.843415
+allpen_beats_bound       0.562500
+allbase_beats_bound      0.312500
+dtype: float64
+t                  13308
+tp                  8255
+a                   8491
+initial_missing     5053
+outside             2219
+illegal               10
+not_positive         365
+same_child          1054
+max_add             1405
+dtype: int64
+       ub_positive    ub_one   op_full    allpen  allpen_beats_bound
+n   m                                                               
+64  2     0.947886  0.872228  0.839903  0.864838            0.333333
+    4     0.799873  0.692536  0.659272  0.767069            1.000000
+192 2     0.984153  0.977082  0.962631  0.964425            0.250000
+    4     0.885034  0.863592  0.848637  0.869781            0.666667

@@ -1,0 +1,35 @@
+PASS: KS reflection formula n=1..9, direct step CDF checks including ties
+analytic a,t,unexplained,innovation: 0.0 4.0 0.225 0.25
+analytic a,t,unexplained,innovation: 0.0 20.0 0.049 0.05
+analytic a,t,unexplained,innovation: 0.05 4.0 0.23354167 0.25
+analytic a,t,unexplained,innovation: 0.05 20.0 0.05132833 0.05
+analytic a,t,unexplained,innovation: 0.8 4.0 0.36166667 0.25
+analytic a,t,unexplained,innovation: 0.8 20.0 0.08625333 0.05
+PASS: all subsets, monotonicity and deterministic domination. Total, covered: 17280 10272
+64 0.0 exact 25 18 0.002 0.001
+64 0.0 ignored 25 18 0.5715 0.5455
+64 0.0 adjusted 25 18 0.002 0.001
+64 0.05 exact 25 18 0.006 0.0015
+64 0.05 ignored 25 18 0.61 0.603
+64 0.05 adjusted 25 18 0.006 0.0015
+64 0.8 exact 25 18 0.371 0.137
+64 0.8 ignored 25 18 0.9815 0.9985
+64 0.8 adjusted 25 18 0.3675 0.136
+192 0.0 exact 62 31 0.0 0.0
+192 0.0 ignored 62 31 0.986 0.9985
+192 0.0 adjusted 62 31 0.0 0.0
+192 0.05 exact 62 31 0.0015 0.0
+192 0.05 ignored 62 31 0.992 0.999
+192 0.05 adjusted 62 31 0.0015 0.0
+192 0.8 exact 62 31 0.879 0.517
+192 0.8 ignored 62 31 1.0 1.0
+192 0.8 adjusted 62 31 0.8765 0.508
+1024 0.0 exact 287 71 0.0 0.0
+1024 0.0 ignored 287 71 1.0 1.0
+1024 0.0 adjusted 287 71 0.0 0.0
+1024 0.05 exact 287 71 0.0 0.0
+1024 0.05 ignored 287 71 1.0 1.0
+1024 0.05 adjusted 287 71 0.0 0.0
+1024 0.8 exact 287 71 1.0 1.0
+1024 0.8 ignored 287 71 1.0 1.0
+1024 0.8 adjusted 287 71 1.0 1.0

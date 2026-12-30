@@ -1,0 +1,8 @@
+contrasts, destinations, graphs 4830 415 77
+before    0.779775
+good      0.807431
+bad       0.766977
+dtype: float64
+good before mean pp 2.7656351026265273 simple descriptive graph bootstrap [0.27433995 5.18771741]
+bad before mean pp -1.2797828179897293 simple descriptive graph bootstrap [-3.70084694  1.30915926]
+good bad mean pp 4.0454179206162575 simple descriptive graph bootstrap [0.34166366 7.72385468]

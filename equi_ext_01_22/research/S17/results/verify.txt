@@ -1,0 +1,2 @@
+PASS | 192 graphs: input, independent rows and minimum-target digests, no duplicated S15 or S16 test inputs
+PASS | 2400 metric rows, addition counts, 96 decompositions, 288 feasible bounds. Test edges 13308

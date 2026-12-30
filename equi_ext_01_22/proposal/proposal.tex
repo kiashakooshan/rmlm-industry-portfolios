@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=23mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math,graphicx,booktabs,tabularx,array,caption,enumitem,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{TeXGyreTermes}}
+\setmathfont{latinmodern-math.otf}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=normalfont,labelsep=period}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Emin}{E_{\min}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\Fone}{F_1}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries EQUI-EXT: Learning and Structural Reasoning\par for Extreme-Value Graph Recovery\par}
+\vspace{7pt}
+{\large\itshape From Statistical Reliability to Controlled Candidate Screening\par in Recursive Max-Linear Models\par}
+\vspace{12pt}
+Kiasha Kooshanfarnia\\
+Department of Computer Engineering, Sharif University of Technology\\
+{\small Research proposal \enspace $\cdot$ \enspace Final study design \enspace $\cdot$ \enspace December 2026}
+\end{center}
+\begin{abstract}
+When many variables become extreme together, a short list of plausible links can exclude real edges before their direction is ever considered. Building on recursive max-linear models for industry losses, we ask how much a learned shortlist improves directed graph recovery at a fixed candidate budget. EQUI-EXT combines 44 observable features, supervised ranking and acyclic Max-Plus search. On 108 sealed same-family simulations, replacing a conditional-tail screen with histogram gradient boosting (HGB) improved generating-edge F1 by 6.714 percentage points under a common search. A separate replay on previously used graphs compares twelve exact-budget screens with all-pairs search. HGB exceeds the strongest fixed screen by 3.10 and 3.50 points on development and validation minimum graphs. It admits 86.65\% fewer pairs in aggregate than all-pairs search, with observed F1 losses of 0.206 and 0.458 points. Linear learning performs nearly as well. Neural gains vary by mechanism, and financial transfer is weak. Saved R outputs support finite-panel validation of the reference functions. An eight-case pilot uses a reconstructed selection rule. We propose a prospective 144-graph test against the strongest fixed shortlist and a separate 24-graph comparison at the original article's scale. Both remain unexecuted.
+\end{abstract}
+
+\section{Introduction and Motivation}
+\textbf{Original problem.} Klüppelberg and Krali \cite{kk} analyze extreme negative returns for 30 US industry portfolios using 2,285 daily observations from 1 June 1989 to 15 June 1998. Their recursive max-linear model (RMLM) estimates causal generations and ancestral coefficients, then thresholds the coefficients to estimate a minimum graph. This provides a mathematically grounded picture of extreme-risk propagation, but real financial networks do not have a known causal adjacency matrix. An estimated arrow may be a genuine direct transmission, a finite-sample artefact, or an indirect association. Its selection stability is not its causal correctness.
+
+\textbf{Our strategy.} We simulate weighted networks so that the set of essential edges is known to the evaluator. A scorer estimates which unordered pairs merit consideration. A common structural search sees only the observations and the selected pairs. This design isolates the effect of changing the shortlist procedure under fixed decoding. Separate controls examine classifier complexity, feature content and the cost in accuracy of excluding pairs. The results concern specified data-generating families.
+
+\subsection{Research evolution and completed achievements}
+\begin{table}[htbp]\centering\small
+\caption{Research trajectory. Each stage has its own endpoint and evidence status; the table is not an accuracy progression.}\label{tab:evolution}
+\begin{tabularx}{\linewidth}{@{}p{.13\linewidth}p{.28\linewidth}Y@{}}\toprule
+Stage & Scientific question & Completed achievement / decision \\\midrule
+V4--V5 & Can an extreme-risk graph be trusted? & Audited the original RMLM pipeline; factor-adjusted block bootstrap and controlled shared-shock simulations. Identified mechanical dependence induced by internal market residualization.\\
+V6--V6.4 & Can learning rank reliable edges? Is the estimator coherent? & Tie-aware evaluation; multivariate edge reliability, reference repair against R fixtures, permutation and coefficient tests; rejected inaccurate guarded coefficient variants.\\
+V6.5--V6.8 & Can a common representation transfer across graph sizes? & Rank and tail features, pair/node/path context, learned screening, robustness and external controls; positive synthetic evidence, negative river comparisons.\\
+V7 & Does screening improve final recovery? & Official S3ME reproduction, difficult benchmark and independent frozen challenge; shared-decoder contrast and conditional Max-Plus ablation.\\
+V7 neural & Does graph message passing add value? & Matched MLP/GNN, independent OOD and three additional paired training seeds; qualified advantage and failed common-precision control.\\
+V7.1--V7.4 & What drives the gains and limits? & Weighted target audit, density/budget study, feature-group attribution, redundancy, sample-size/scale and financial diagnostics; stronger statistical screens.\\
+Consolidation & Is screening needed at all? & Full public-panel 13-arm replay, all-pairs control, overlap/tie diagnostics and corrected prospective protocol.\\\bottomrule
+\end{tabularx}\end{table}
+
+The earliest simulation study found that factor adjustment helped in the presence of strong simulated shared shocks (raw bagging average precision (AP) about .554 and .402, adjusted AP .813 and .819 at factor strengths 2 and 4, respectively). At zero factor strength the gap was small (.819 versus .826). The later V6.1 tie-aware evaluation on 120 historical test graphs gave MLP AP .8576 versus FA-Bag B40 .7806; the reported paired gain was .0769. These historical AP results use an earlier approximate pipeline and should not be compared numerically with the current F1 studies. The legacy learning experiment, motif-deletion tests and reference repair exposed dependence on variable numbering, finite-sample inconsistency and the limits of path pruning. These findings motivated rank-based evidence and a separate search rather than promoting an estimator merely because it passes a permutation test \cite{master,refrepair}.
+
+\subsection{Research questions}
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt,font=\normalfont\bfseries]
+\item[RQ1: Learned versus statistical screening.] Does a frozen learned ranking improve minimum-DAG recovery relative to the strongest fixed statistical rule at exactly the same candidate budget and with the same search?
+\item[RQ2: Representation and classifier complexity.] How much of that advantage survives a matched linear classifier? What evidence supports multivariate features and graph message passing, and under what mechanisms does it fail?
+\item[RQ3: Screening versus structural recovery.] How much useful structure is admitted by the screen, how much reaches the final graph, and how do candidate budget, density, objective and sample size affect this relation?
+\end{description}
+
+\section{Background and Relation to the Original Article}
+Positive max-linear models and their minimum graph representation are developed in \cite{gissibl18,gissibl21,gissiblotto}. The distinction between an edge and an ancestral path is essential. The article's estimator uses extremal angular scalings to estimate a causal order and coefficient matrix; EQUI-EXT's screen is an upstream restriction on unordered candidate pairs, not a replacement for the article's downstream coefficient thresholding.
+
+Causal tail coefficients and Extremal Ancestral SEarch (EASE) \cite{gnecco} provide directional tail evidence under appropriate model assumptions. Our smoothed conditional-tail score (CTS) has a precise finite-sample relationship to the empirical tail coefficient (Appendix A), but it is not the full EASE algorithm. Extremal graphical models \cite{engelke} and directed-tree estimation \cite{tran} target related, but different, graphical objects or restrictions. S3ME \cite{s3me} performs screening and structural orientation using tail prediction. Its upstream R code was independently reproduced; its performance is a useful external comparator but cannot stand in for \cite{kk}.
+
+Supervised cause-effect inference \cite{lopez15,lopez17} motivates learned pair representations; invariant and equivariant graph networks and Deep Sets \cite{maron,zaheer} motivate shared pair encoders and symmetric aggregation. Our partial correlations use ridge-regularized inverse correlations, not the penalized sparse precision estimation of graphical lasso \cite{friedman}. We make no priority claim over the broader supervised causal-discovery literature. The research contribution is the controlled analysis of statistical representation, learned screening and structural search in an extremes-specific setting.
+
+\begin{table}[htbp]\centering\small
+\caption{Original estimator and current experimental intervention.}\label{tab:article}
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}YY@{}}\toprule
+Component & Klüppelberg--Krali \cite{kk} & EQUI-EXT screening experiment \\\midrule
+Model & Positive recursive max-linear, marginal Fréchet transformation & Same clean positive simulation target; separate stress mechanisms \\
+Order & Algorithm 1 ($a=1.3$, $\varepsilon=0.1$, 250 exceedances at article scale) & Search over acyclic directed graphs; no true order \\
+Coefficients & Algorithm 2, nonnegative clipping and row normalization & Tail prediction objective with empirical Max-Plus terms \\
+Direct links & Coefficient threshold and nSHD centroid selection & Weighted minimum graph as target; no use of truth at inference \\
+Pair restriction & Not a separate learned shortlist & Exact $5d$ candidates, or all pairs in the diagnostic \\
+Evidence & Real portfolios, no true graph & Simulations with truth; separate prospective article-scale comparison \\\bottomrule\end{tabularx}\end{table}
+
+\section{Mathematical Formulation}
+\subsection{Weighted graph and target}
+Let $X\in\mathbb{R}^{n\times d}$ denote observations on a directed acyclic graph (DAG) $\mathcal{G}=(V,E)$, with adjacency indexed by source row and target column. For a clean positive RMLM,
+\begin{equation}
+ X_j=\max\left\{Z_j,\max_{i\in\mathrm{pa}(j)}c_{ij}X_i\right\},\qquad c_{ij}>0,
+ \label{eq:rmlm}
+\end{equation}
+where the $Z_j$ are independent innovations and $\mathrm{pa}(j)$ denotes the parents of $j$. A path transmits the product of its edge weights. Let $\mathcal P^{(-ij)}_{ij}$ be the alternate paths excluding edge $(i,j)$. A generating edge is essential exactly when
+\begin{equation}
+ (i,j)\in\Emin\quad\Longleftrightarrow\quad c_{ij}>\max_{p\in\mathcal P^{(-ij)}_{ij}}\prod_{e\in p}c_e,
+ \label{eq:minimal}
+\end{equation}
+with an empty-path maximum of zero. Equality or a weaker direct link is redundant under this model. For example, two successive links of weight .8 transmit .64; a direct link of weight .6 adds no information to the max-linear mapping. The target audit verified 715 redundant edges among 38,250 generating edges (1.87\%) on 270 public non-additive graphs \cite{target}. For the clean positive system, the weighted minimum graph is primary and generating-edge recovery secondary. In hidden-shock, noisy or signed/additive systems, recovering simulated generating edges does not by itself prove identifiability. Observed shared ancestry is not the same as an unobserved confounder.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex, every node/.style={font=\small}, n/.style={circle,draw,minimum size=6mm,inner sep=1pt}]
+\node at (0,1.7) {(a) Direct link};\node[n] (a) at (-.8,.6) {A};\node[n] (b) at (.8,.6) {B};\draw[->] (a)--node[above]{.8}(b);
+\node at (4,1.7) {(b) Dominated edge};\node[n](c) at (3,0){A};\node[n](e) at (5,0){C};\node[n](f) at (4,1){B};\draw[->](c)--node[above left]{.8}(f);\draw[->](f)--node[above right]{.8}(e);\draw[->,dashed](c)--node[below]{.6}(e);
+\node at (8,1.7) {(c) Observed common source};\node[n](g)at(8,1){S};\node[n](h)at(7,0){A};\node[n](i)at(9,0){B};\draw[->](g)--(h);\draw[->](g)--(i);\draw[dotted](h)--node[below]{association}(i);
+\end{tikzpicture}
+\caption{Pairwise tail dependence can arise from direct transmission, a dominating path, or observed common ancestry. Dashed link in (b) is redundant. No edge is implied between the descendants in (c).}\label{fig:motifs}
+\end{figure}
+
+\subsection{Ranking, candidate budget and ceiling}
+Let $\phi_{ij}(X)$ be observable pair features and $s_{ij}=f_\theta(\phi_{ij}(X))$ a learned or fixed score. Define
+\begin{equation}
+ q_{ij}=\max(s_{ij},s_{ji}),\qquad \mathcal C_B=\operatorname{TopB}_{i<j}\, q_{ij},\quad B=5d.
+ \label{eq:screen}
+\end{equation}
+The search receives $X$ and the symmetric mask only; no class probabilities, true order or labels. Precision measures the fraction of predictions that are correct, and recall the fraction of true edges recovered. For $T=|\Emin|$, $H$ retained true pairs, $A$ predicted directed edges and $t$ true directed edges recovered,
+\begin{equation}
+ \Fone=\frac{2t}{T+A}\leq\frac{2t}{T+t}\leq\frac{2H}{T+H}.
+ \label{eq:ceiling}
+\end{equation}
+With at most ten parents per node, replace $H$ by $H_{10}=\sum_j\min(10,\sum_i\mathbf 1\{(i,j)\in\Emin,\{i,j\}\in\mathcal C_B\})$. This is an oracle upper bound, attainable by selecting only the admitted true edges subject to the cap. It is elementary accounting rather than a new identifiability theorem. The remaining gap includes orientation, finite-sample statistical evidence, the objective, constraints and local search, not pure search error.
+
+At $B=5d$, the selected fraction of all pairs is $10/(d-1)$, whereas slots per generating edge are $5/m$ for $md$ edges. Graph dimension, density, pair-space fraction and slots per true edge are therefore coupled in the present grid. Any budget based on true target size would be an oracle diagnostic, not a deployable rule.
+
+\section{EQUI-EXT Methodology}
+\subsection{Multivariate statistical representation}
+The archived 44-dimensional representation combines tail, marginal, multivariate and structural evidence. For $r_{ti}$ the within-column rank of observation $t$, use $U_{ti}=r_{ti}/(n+1)$ and the archived log-Pareto transform $L_{ti}=\log[n/(n+1-r_{ti})]$. The directed CTS at threshold $q$ is
+\begin{equation}
+ C_{ij}(q)=\frac{\sum_t U_{tj}\,\mathbf 1\{U_{ti}>q\}+2}{\sum_t\mathbf 1\{U_{ti}>q\}+4}.
+ \label{eq:cts}
+\end{equation}
+Three thresholds (.70, .85, .95) provide forward/reverse tail means, differences and overlaps. Regularized partial correlation from the rank or log-Pareto correlation matrix $R$ uses
+\begin{equation}
+ P=(R+\lambda I)^{-1},\qquad \rho_{ij\mid-ij}=-P_{ij}/\sqrt{P_{ii}P_{jj}}\quad (i\ne j).
+ \label{eq:partial}
+\end{equation}
+The ridge values are .1 and .5 in the learned representation; the factorial fixed screens use .1. This is a ranking statistic, not a conditional-independence guarantee for extremes. The remaining pair statistics encode singleton tail-fit improvement, dispersion of log differences, and graph-level counts.
+\begin{table}[htbp]\centering\small
+\caption{Frozen feature representation, grouped by role. Feature groups are related and need not contain independent information.}\label{tab:features}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}rY@{}}\toprule
+Group & Count & Observable evidence \\\midrule
+Tail dependence &12& Three thresholds, two directions, asymmetry and overlap\\
+Correlation &5& Rank and log-Pareto marginal correlations; three ridge partial statistics\\
+Gain and dispersion &6& Forward/reverse/difference of singleton Max-Plus fit gain and log-ratio dispersion\\
+Counts &3& $\log n,\log d,\log k$ (retained tail rows)\\
+Context &18& Max path, reverse path, path residual, shared-source and in/out summaries for three evidence matrices\\\midrule
+Total &44& No graph ID, true edge count, label or mechanism supplied at inference\\\bottomrule\end{tabularx}\end{table}
+For example, a nonnegative evidence matrix $W$ yields a two-hop statistic $\max_{k\ne i,j}W_{ik}W_{kj}$ and a common-source statistic $\max_k W_{ki}W_{kj}$ (diagonal entries zeroed). These are structural features, not estimates of the true path coefficients. They encode hypotheses about why two extremes co-occur.
+
+\subsection{Learned scoring and equivariance}
+Histogram gradient boosting (HGB) and standardized L2 logistic regression (LR) use the same 44 features and graph-balanced weights, fitted on 108 training graphs with generating-edge labels. The archived HGB uses 70 iterations, at most 15 leaves, minimum leaf 40, L2 penalty 2 and seed 42; LR uses $C=1$. Validation informed historical selection. The primary prospective screen is the frozen HGB; LR is a linear control. Comparison with a fixed statistic changes the ranking procedure and the inputs, so its gain is not attributable to learning alone.
+
+The neural study uses a graph neural network (GNN) with edge messages and a matched multilayer perceptron (MLP) (5,169 and 5,201 parameters). A shared pair encoder and symmetric aggregation over intermediate vertices produce a relabeling-equivariant score mapping in exact arithmetic. In schematic form, a layer aggregates shared messages by a permutation-invariant operation, $h'_{ij}=\psi(h_{ij},\operatorname{Agg}_k g(h_{ik},h_{kj}))$; the schematic illustrates equivariance, not a replacement for the archived implementation. For permutation $P$, the ideal score relation is $S(XP)=P^\top S(X)P$. Symmetric candidate masks and acyclic decisions require their own tests, including numerical ties. The neural results below concern the full frozen systems with their chosen thresholds, not a universal GNN theorem. No new network or refit is introduced in this consolidation.
+
+\subsection{Structural reasoning and shared search}
+The full historical pipeline uses a direct learned-score DAG and a conditional Max-Plus refinement; they are not interchangeable with the common structural search. In the screening experiment, all arms start from an empty graph and use a common penalized tail objective. Write $v_{ti}=n/(n+1-r_{ti})$, $q_n=1-n^{-0.3}$, retain rows exceeding at least one column's empirical $q_n$ quantile, and let $z_{ti}=\log v_{ti}$ there. Let $k$ be the retained row count. A standardized row-wise count $b_t$ of exceedances above $1/(1-q_n)$ acts as an observable common-shock proxy. For each child $j$, using empirical quantiles $Q_{.05}$,
+\begin{align}
+ B_j(t)&=\max\{Q_{.05}(z_j),\, b_t+Q_{.05}(z_j-b)\},\\
+ P_{ij}(t)&=z_{ti}+Q_{.05}(z_j-z_i),\\
+ \widehat z_j(t;\mathcal G)&=\max\{B_j(t),\max_{i\in\mathrm{pa}(j)}P_{ij}(t)\}.
+\end{align}
+The fixed decoder seeks to minimize
+\begin{equation}
+ \mathcal L(\mathcal G)=\frac{k}{2}\sum_j\log\left(\frac1k\sum_t|z_{tj}-\widehat z_j(t;\mathcal G)|+10^{-12}\right)
+ +\frac{\log k+2\gamma\log d}{2}|E(\mathcal G)|,
+ \label{eq:objective}
+\end{equation}
+with $\gamma=1$, acyclicity and a ten-parent cap. It greedily adds, deletes or reverses edges within the candidate set. It stops when no move improves the objective by more than $10^{-9}$, or when best improving moves are ambiguous within that tolerance; a 1,000-step cap is a failure. There is no learned score prior in any of the 13 audit arms. Acyclicity is a structural constraint, not evidence of causal correctness or global optimization. This Max-Plus prediction surrogate is not the original coefficient estimator or a validated general max-times closure solver.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,node distance=6mm,box/.style={draw,align=center,minimum height=11mm,inner sep=4pt,font=\small},scale=.95,transform shape]
+\node[box](x){Data $X$\\$n\times d$};\node[box,fill=black!8,right=of x](f){Frozen HGB/LR\\or fixed statistic};\node[box,right=of f](m){Candidate mask\\$5d$ or all pairs};\node[box,right=of m](s){Common greedy\\Max-Plus search};\node[box,right=of s](a){DAG};\draw[->](x)--(f);\draw[->](f)--(m);\draw[->](m)--(s);\draw[->](s)--(a);\draw[->](x.south)--++(0,-.45)-|node[pos=.25,below,font=\small]{same observations} (s.south);
+\end{tikzpicture}
+\caption{Matched screen comparison. The all-pairs arm bypasses the scorer and candidate restriction; it uses exactly the same search and constraints. No ground truth is an input.}\label{fig:pipe}
+\end{figure}
+
+\section{Completed Evidence: Independent Evaluation and Mechanism Analysis}
+\subsection{Official baselines and sealed Benchmark II challenge}
+The first S3ME reproduction used 24 shared development graphs in three information regimes: observed $X$ only, noisy observed proxy $P$, and oracle latent factor $U$. The archived evaluation reported identical final DAGs from R and the Python port for all 72 runs, despite differences in 18 initial masks; this is finite-panel fidelity, not universal equality. The primary comparison uses observations alone. Structural Hamming distance (SHD) counts additions, deletions and reversals at unit cost. Benchmark II crossed six regimes, $d=20,50,100$ and $d$ or $4d$ generating edges with three replicates per cell in each of four partitions (432 graphs). Validation selected S3ME $\gamma=3$; $\gamma=10$ is the original preset. The blind challenge scored all 540 frozen submitted predictions and 216 upstream R results on 108 sealed same-family graphs \cite{blind}. All were acyclic and no execution failures occurred. A separate agent evaluated submissions. This does not certify the original training timeline. The challenge has been consumed.
+\begin{table}[htbp]\centering\small
+\caption{Independent blind challenge ($n_g=108$ graphs). Macro directed F1 on generating edges; minimum F1 on 90 max-mechanism cases only. HGB is the historical primary model.}\label{tab:blind}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & F1 (\%) & Min. F1 (\%) & Precision (\%) & Recall (\%) & SHD \\\midrule
+HGB conditional Max-Plus &76.60&78.56&75.97&79.08&77.03\\
+HGB direct masked &76.03&77.93&76.78&77.15&78.98\\
+HGB direct full &76.02&77.87&76.59&77.48&79.26\\
+HGB screen + common search &73.04&77.06&92.56&65.02&68.46\\
+CTS + common search &66.33&70.03&91.00&57.48&87.36\\
+S3ME $\gamma=3$ (validation) &44.12&50.73&90.68&34.24&111.74\\
+S3ME $\gamma=10$ (preset) &17.30&20.96&46.34&12.56&130.35\\\bottomrule
+\end{tabular}\end{table}
+
+\textbf{Core completed contribution.} The shared-decoder comparison improved directed F1 by $6.714\pp$ (stratified paired 95\% interval $[6.246,7.150]\pp$; 73 wins, 31 ties, 4 losses). Screening recall rose from 71.64\% to 86.51\%; 2,010 additional true directed edges were recovered. Both screens used the nominal $5d$ rule with inclusive boundary ties; CTS received 195 extra pairs across 51 graphs. Thus this comparison holds the decoder and budget rule fixed, not the exact realized budget. The learned procedure's feature inputs also differ. The much larger gap to official S3ME reflects several differences (screen, budget, penalty, objective, supervised training) and is not an isolated estimate of learning. The primary HGB conditional pipeline gained only $0.571\pp$ over its direct masked control, with interval $[0.321,0.822]\pp$. Refinement improved dense cases by 1.81 pp and reduced sparse cases by .66 pp. These are distinct effects.
+
+\subsection{Density and candidate allocation}
+A post hoc restriction of the blind panel to 54 clean positive graphs with the minimum target found that HGB versus CTS with common search differed by only about .15 pp on sparse graphs (85.55\% versus 85.39\%), but by 12.62 pp on dense graphs (62.08\% versus 49.46\%). A separate five-budget study on 54 clean development graphs found a dense minimum-target screening recall advantage of 26.71 pp at nominal $5d$ \cite{feature}. These subgroup/budget analyses are exploratory, not new independent replications. Dense graphs leave fewer candidate slots per true link, and the absolute number of alternatives and dimension vary simultaneously. They motivate matched candidate counts, not a causal claim that density alone produces the effect.
+
+\subsection{Feature attribution and redundancy}
+The feature study uses 88 fitted variants, 1,296 grouped orders and 9,504 model--graph metric observations on previously used public splits. On 27 dense development graphs, minimum-edge mask recall at nominal $5d$ was 52.00\% for CTS, 61.50\% for HGB17, 74.82\% for HGB26 and 78.72\% for HGB44. The 26-minus-17 contrast is 13.32 pp. Grouped Owen attribution \cite{owen,feature} allocates this refitted utility difference over specified feature groups:
+\begin{table}[htbp]\centering\small
+\caption{Grouped feature attribution to dense minimum-edge screening recall (pp); reused development and validation, 27 graphs each, one training realization. Not directed F1.}\label{tab:owen}
+\begin{tabular}{@{}lrr@{}}\toprule
+Feature group & Development & Validation \\\midrule
+Regularized partial correlations &7.50&6.53\\
+Singleton Max-Plus gains &4.36&4.56\\
+Count features &1.46&1.49\\\midrule
+Total (26 minus 17 features) &13.32&12.58\\\bottomrule\end{tabular}\end{table}
+These allocations quantify a refit utility game under the chosen grouping; they are not causal effects of individual variables. Removing the three explicit shared-source features from the 44-input model reduced dense recall by only .12 pp (descriptive interval $[-.41,.71]$). After removing true adjacencies for evaluation only, the share with observed common ancestry among the top $d$ nonedges on dense development graphs was 56.61\% for CTS, 39.85\% for HGB41, 34.93\% for HGB44 and 35.25\% for uniform selection \cite{ablation}. CTS overselects this category. HGB44 is near its natural frequency. This analysis cannot detect removal of latent confounding. Direct versus common-ancestor AUC (.9239 full versus .9175 reduced) and correlated/derived inputs suggest redundancy. The count-feature contribution does not imply that $\log n$ alone is responsible for shifts.
+
+\subsection{Neural generalization and training robustness}
+An independent out-of-distribution (OOD) study used 48 fresh graphs from four new generator families, dimensions 24 and 64, two densities and three replicates per combination. The GNN and matched MLP used the same 44 features, candidate rule and structural constraints, with frozen validation-chosen thresholds. Average graph metrics over the two seeds, not prediction ensembles, are reported. The later replication trained three additional matched seeds (44--46) on the original training/validation partitions and used 48 fresh draws from the same four OOD families \cite{ood,robust}. The frozen HGB remained unchanged.
+\begin{table}[htbp]\centering\small
+\caption{Separate independent neural evaluation panels. Directed F1 (\%) on generating graphs. First two rows use conditional decoding. Seed means summarize metrics without ensembling.}\label{tab:neural}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Cohort & GNN & MLP & HGB \\\midrule
+OOD, 48 graphs, seeds 42--43 &59.840&58.516&57.832\\
+Fresh-draw replication, seeds 44--46 &58.791&57.349&57.658\\
+Replication direct decoding &57.836&56.037&55.782\\\bottomrule\end{tabular}\end{table}
+The initial GNN--MLP improvement was 1.324 pp, interval $[.931,1.707]\pp$, with roughly 77\% of the gain from Spatial Saturation (low absolute F1). The replication difference was 1.441 pp, interval $[1.031,1.859]\pp$. Individual new matched-seed differences were .673, 1.535 and 2.116 pp, with sample SD .726 pp across the three training differences. Including the two older matched seeds, all five differences on the replication panel were positive. Excluding Spatial Saturation the replicated GNN--MLP mean difference remains .706 pp, interval $[.324,1.117]\pp$; the GNN--HGB difference becomes $-.245\pp$ with interval $[-1.029,.555]\pp$. The three new seeds are too few for strong inference over initialization distributions; graph-resampled intervals condition on trained weights. Every training run completed 25 epochs, but four selected epochs were at the cap and completion is not proof of convergence. No matched pair reached the prespecified validation precision of .90 in both models, so the equal-precision comparison is unavailable. The GNN trades precision for recall, and thresholds differ. The structural refinement benefited all three model families on average (GNN .955, MLP 1.313, HGB 1.875 pp in the replication). These findings support a modest neural contribution, not universal architecture superiority. Historical permutation tests (24/24 matching masks and DAGs) and the ideal score symmetry support limited equivariance evidence; the exact-budget tie policy is tested separately below.
+
+\subsection{Reliability, sample size and real-world transfer}
+Bootstrap stability is an estimate of repeatability, not correctness. A historical selective-reliability diagnostic found no clear bootstrap advantage over model-score selection at matched coverage, and 52 false edges remained among 1,866 edges in the 80\%-stable group \cite{master}. Calibrated causal confidence remains unestablished.
+
+The independent sample-size and scale audit used 24 base graphs and 192 inputs, crossing nested sample sizes 128, 240, 1024 and 2048 with original and positively rescaled columns, evaluated by eleven frozen models and two decoders. On eight clean positive systems, the primary GNN conditional minimum-DAG F1 fell from .92268 at 240 to .87244 at 2048. The paired change was $-.05024$, with descriptive interval $[-.06337,-.03613]$ (0 wins, 8 losses). MLP and HGB instead improved. GNN AP rose from .97689 to .98615 and screening recall reached 1, while precision fell from .90869 to .79453 and the mean predicted edge count rose from 71.50 to 85.75. Seed 45 improved slightly while seeds 44 and 46 declined. Larger sample sizes change explicit count inputs, statistical evidence and decoder terms simultaneously; no unique explanation or generator shortcut has been demonstrated. All 1,056 score/mask comparisons and 2,112 graph comparisons were exactly equal after positive scaling for the archived inclusive-mask implementation. This does not establish scale invariance of the new hash tie policy. Signed-saturation recovery was near zero for all models \cite{sample}.
+\begin{figure}[htbp]\centering\includegraphics[width=.8\linewidth]{figures/sample_size.pdf}
+\caption{Independent sample-size audit: eight clean positive base graphs, frozen conditional predictions, minimum-DAG F1. Neural metrics averaged across matched seeds 44--46; no ensembling. The sample prefixes are paired.}\label{fig:samples}
+\end{figure}
+
+The retrospective financial transfer study (main research agent, not independently rerun) returned to 30 industries and 21 annual test windows (2005--2025); each estimates from the preceding five years, with a five-observation gap, approximately 1,251--1,255 estimation observations. Both raw industry losses and market-adjusted residual losses were tested. No causal labels exist. Ranking direct edges is a different estimand from forecasting marginal pair co-exceedances. Spearman and CTS outperformed the learned rankings on raw and residual losses; unrestricted empirical joint forecasts had the best average Brier score at a different budget (435 pairs, versus 30 pair units for rank methods). The unrestricted raw/residual Brier values were .02754973/.00887763; no compelling learned advantage was established among the budget-matched controls. Market residualization uses observed contemporaneous market data and does not establish causal identification. Overlapping estimation windows limit inference about stability. No retrospective tuning is justified by these outcomes \cite{finance}.
+\begin{table}[htbp]\centering\small
+\caption{Financial transfer: mean annual rank correlation with future joint-loss exceedance rates, 21 test years. Not causal F1; retrospective project-team results. Raw model score rankings shown before decoding.}\label{tab:finance}
+\begin{tabular}{@{}lrr@{}}\toprule
+Method & Raw losses & Market residual losses \\\midrule
+Spearman &.39346&.37035\\ CTS &.38610&.36186\\ Empirical joint tail &.35474&.30092\\ HGB &.14957&.29761\\ MLP &.17660&.30425\\ GNN &.20753&.28955\\\bottomrule\end{tabular}\end{table}
+
+On five previously inspected river networks, mean directed tree F1 against physical flow topology was .7821 for fixed QTree and .5744 for conditional HGB \cite{master}. Incomplete observations, overlapping networks and the distinction between flow direction and extremal causation limit interpretation. Full QTree tuning was incomplete.
+
+\section{New Public-Panel Controls and Reproducibility Audit}
+\subsection{Design and verification}
+The consolidation executed the supplied archived runner \cite{consolidation} on all 108 already-consumed clean positive max-linear graphs (54 development, 54 validation; three per regime-by-dimension-by-density cell). No model was retrained. Eight fixed screens cross rank/log-Pareto, marginal/partial and signed/absolute statistics. The other arms are HGB, LR, CTS, pooled absolute partial, and unrestricted search. Each restricted arm has exactly $5d$ unordered pairs; the unrestricted mask includes all $d(d-1)/2$ unordered pairs. All arms use Eq.~\eqref{eq:objective}, $\gamma=1$, identical parent cap and move constraints, with no learned prior. Unrestricted search is not the historical HGB direct\_full classifier.
+
+The handoff manifest and all 40 listed member hashes matched. All 324 observation/generating/minimum arrays matched the public ledger. All 1,404 arm--graph results were checked for masks, acyclicity, cap, metric arithmetic and objective values; maximum absolute objective discrepancy was $9.10\times10^{-12}$. There were no execution or integrity failures. Thirteen arms on the same small-sample development graph stopped on ambiguous moves with empty DAGs; these valid empty outputs count as zero F1. All remaining 1,391 terminated without the ambiguous flag. Seven corresponding methods reproduce V7.4 Table 3 to rounding precision. The new eight-statistic comparison retains signed log-Pareto partial correlation as the strongest fixed shortlist on both public splits. It is descriptive, not fresh confirmatory evidence. Runtime is decoder-only under two concurrent single-thread processes, with shared feature/preparation times stored separately; no end-to-end speed claim is made.
+
+\subsection{Accuracy and stronger statistical controls}
+\begin{table}[htbp]\centering\small
+\caption{Full 13-arm public replay. Macro percentages and SHD for the 54 development minimum DAGs, except final column (54 validation graphs). Ceiling includes parent cap. The all-pairs arm has a larger realized budget.}\label{tab:full}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Screen & Mask rec. & Ceiling & Prec. & Recall & F1 & SHD & Val. F1\\\midrule
+HGB (44 features) & 88.29 & 93.12 & 93.85 & 67.00 & 74.58 & 55.81 & 76.28 \\
+LR (44 features) & 87.79 & 92.84 & 93.92 & 66.73 & 74.41 & 56.26 & 76.12 \\
+Log-Pareto partial, signed & 78.45 & 86.92 & 93.85 & 62.50 & 71.48 & 65.74 & 72.78 \\
+Log-Pareto partial, absolute & 71.63 & 82.08 & 93.61 & 59.36 & 69.02 & 71.04 & 70.45 \\
+Log-Pareto marginal, signed & 69.41 & 78.49 & 91.07 & 56.05 & 64.53 & 86.59 & 66.52 \\
+Log-Pareto marginal, absolute & 68.45 & 77.93 & 91.16 & 55.81 & 64.39 & 86.76 & 66.41 \\
+Rank partial, signed & 71.51 & 82.04 & 93.16 & 56.75 & 67.04 & 77.09 & 69.11 \\
+Rank partial, absolute & 63.44 & 75.99 & 92.91 & 52.31 & 63.39 & 83.22 & 65.16 \\
+Rank marginal, signed & 67.64 & 77.27 & 91.17 & 53.98 & 63.14 & 89.52 & 65.44 \\
+Rank marginal, absolute & 65.20 & 75.80 & 91.32 & 52.95 & 62.54 & 90.22 & 64.64 \\
+Pooled partial & 69.87 & 80.77 & 93.58 & 57.68 & 67.69 & 74.04 & 69.38 \\
+CTS & 73.09 & 81.74 & 92.00 & 58.40 & 66.99 & 79.50 & 68.94 \\
+All pairs (unrestricted) & 100.00 & 99.84 & 93.61 & 67.35 & 74.79 & 55.15 & 76.74 \\
+\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.95\linewidth]{figures/screen_search.pdf}
+\caption{Public development panel: screening recall, capped oracle F1 ceiling and realized directed minimum-DAG F1, each a macro mean. The last arm is unrestricted, not an equal-budget screen.}\label{fig:screen}
+\end{figure}
+Compared with the strongest fixed shortlist, HGB gives +3.10 pp and LR +2.93 pp on development; corresponding validation improvements are +3.50 and +3.34 pp. The HGB--LR point difference is only .171 pp on development and .164 pp on validation. With matched 44 inputs, these are small observed complexity effects, not proof of statistical equivalence. The intervals below are descriptive paired stratified bootstrap intervals (10,000 draws, resampling three graphs within each of 18 cells), conditional on the fixed models and reused splits. No multiplicity-adjusted confirmatory claim follows.
+\begin{table}[htbp]\centering\small
+\caption{Paired F1 differences (pp), percentile 95\% intervals, development win/tie/loss counts. Each split has 54 graphs.}\label{tab:paired}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Contrast & Development & Validation & W/T/L (Dev.)\\\midrule
+HGB -- Signed partial & +3.10 [+2.72, +3.48] & +3.50 [+3.12, +3.90] & 38/12/4 \\
+LR -- Signed partial & +2.93 [+2.50, +3.36] & +3.34 [+2.95, +3.77] & 36/13/5 \\
+HGB -- LR & +0.17 [+0.03, +0.33] & +0.16 [-0.06, +0.38] & 12/35/7 \\
+HGB -- CTS & +7.59 [+7.15, +8.05] & +7.34 [+6.87, +7.82] & 35/15/4 \\
+HGB -- All pairs & -0.21 [-0.32, -0.07] & -0.46 [-0.55, -0.37] & 3/36/15 \\
+LR -- All pairs & -0.38 [-0.57, -0.18] & -0.62 [-0.87, -0.38] & 3/32/19 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Does screening improve upon unrestricted search?}
+\textbf{Candidate space and accuracy.} In each split HGB admits 15,300 of 114,570 possible unordered pairs, a pooled reduction of 86.65\% (means 283.333 versus 2,121.667 per graph). Minimum-DAG F1 averages 74.582\% versus 74.788\% on development and 76.282\% versus 76.740\% on validation. The paired HGB differences are $-0.206\pp$ ($[-.325,-.073]\pp$) and $-0.458\pp$ ($[-.546,-.374]\pp$). Both deficits occur in the dense groups. This is an observed accuracy cost of a compact shortlist. It establishes neither noninferiority nor a speed gain. Development decoder times of 122.5 and 127.1 ms exclude scoring.
+\begin{table}[htbp]\centering\small
+\caption{Search diagnostics, 54 development and 54 validation graphs. Candidate counts averaged per graph; objective lower is better on matched inputs. Times are decoder-only milliseconds, not complete pipeline latency.}\label{tab:search}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Screen & Pairs & Dev. objective & Val. objective & Dev. ms & Val. ms\\\midrule
+HGB (44 features) & 283.3 & -2681.69 & -2705.07 & 122.5 & 121.5 \\
+LR (44 features) & 283.3 & -2667.84 & -2680.10 & 122.8 & 117.4 \\
+Log-Pareto partial, signed & 283.3 & -2619.04 & -2648.70 & 114.1 & 115.4 \\
+CTS & 283.3 & -2433.23 & -2454.68 & 82.2 & 82.7 \\
+All pairs (unrestricted) & 2121.7 & -2688.94 & -2717.89 & 127.1 & 129.3 \\
+\bottomrule\end{tabular}\end{table}
+All-pairs search still enforces ten parents and uses greedy moves. Enlarging the feasible set can only improve or preserve the global optimum of the objective, but greedy solutions and directed F1 need not follow that ordering. HGB wins on F1 in three development cases and one validation case. Against all pairs, its objective was lower, tied or higher in 1/36/17 development and 0/40/14 validation cases (tolerance $10^{-9}$).
+\begin{table}[htbp]\centering\small
+\caption{Density diagnostic, 27 development graphs per group. Macro percentages, minimum target. The $5d$ budget means different slots per generating edge across groups.}\label{tab:density}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ &\multicolumn{2}{c}{Sparse ($m=1$)}&\multicolumn{3}{c}{Dense ($m=4$)}\\\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Screen & Mask recall & F1 & Mask recall & Ceiling & F1\\\midrule
+HGB (44 features) & 97.87 & 83.58 & 78.72 & 87.37 & 65.59 \\
+LR (44 features) & 97.42 & 83.57 & 78.16 & 87.03 & 65.25 \\
+Log-Pareto partial, signed & 91.04 & 81.97 & 65.86 & 78.72 & 60.99 \\
+CTS & 95.36 & 83.20 & 50.83 & 65.97 & 50.79 \\
+All pairs (unrestricted) & 100.00 & 83.58 & 100.00 & 99.68 & 66.00 \\
+\bottomrule\end{tabular}\end{table}
+On dense development graphs HGB admits 78.72\% of minimum edges. The capped F1 ceiling is 87.37\%, with 65.59\% realized. All pairs admit 100\%, with ceiling 99.68\% and F1 66.00\%. Finite evidence, the objective, orientation, constraints and optimization can all affect recovery. These contrasts cannot apportion the shortfall to greedy search alone.
+
+\subsection{Mask overlap and exact tie policy}
+For equal budgets $B_g$ on graph $g$, write $I_g=|\mathcal C^H_g\cap\mathcal C^L_g|$ and $U_g=|\mathcal C^H_g\cup\mathcal C^L_g|$. Macro intersection fraction is $G^{-1}\sum_g I_g/B_g$; pooled intersection fraction is $\sum_g I_g/\sum_g B_g$. Jaccard uses $U_g$ in place of $B_g$. Direct replay verifies the following distinctions:
+\begin{table}[htbp]\centering\small
+\caption{HGB/LR mask overlap from saved exact masks. Counts are unordered candidate pairs pooled across 54 graphs per split.}\label{tab:overlap}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Development & Validation\\\midrule
+Pairs per arm &15,300&15,300\\
+Intersection / union &11,618 / 18,982&11,530 / 19,070\\
+Macro intersection fraction (\%) &77.95&77.75\\
+Pooled intersection fraction (\%) &75.93&75.36\\
+Macro Jaccard (\%) &64.37&64.18\\
+Pooled Jaccard (\%) &61.21&60.46\\
+Exclusive pairs per arm &3,682&3,770\\
+HGB / LR exclusive pairs used &115 / 62&135 / 82\\
+Identical final directed DAGs &33/54&35/54\\\bottomrule\end{tabular}\end{table}
+The exclusive-pair counts in the final graph count membership regardless of correctness or direction; they are not true-positive counts. The output agreement is substantial despite distinct masks, especially on sparse development graphs (25/27 versus 8/27 dense). In the exact rule, pairs above the cutoff plus $10^{-12}$ are included; remaining slots in the tolerance band are allocated using hashes of the unordered column-byte digests. This removes index-dependent tie breaking for distinct unchanged columns. It is not row-order or positive-scale invariant at boundary ties.
+
+A CTS mask diagnostic used one fixed representative per development cell (18 graphs). Node relabeling preserved all 18 exact masks; random observation reordering preserved 7/18, and positive rescaling 9/18. On the 13 graphs with genuine boundary competition, only 2/13 and 4/13 masks respectively were preserved for row and scale changes. Score discrepancies were at most $4.44\times10^{-16}$ for row permutations and zero for positive scaling. Thus mask changes can arise solely from tie priorities even if scores are equal within tolerance. This is a mask diagnostic, not a full-pipeline experiment, and does not contradict the previous inclusive-mask scale audit. More generally, if a tie orbit under symmetries of the input must be split to fill the budget, no deterministic equivariant selection can do so. An invariant subset of that orbit is either empty or the entire orbit.
+
+\subsection{Retrospective comparison on eight previously used graphs}\label{sec:bridge}
+All eight clean positive cases from the sample-size audit at $n=2048$ were retained (two replicates for each combination of $d=24,48$ and uniform or out-hub topology). We ran the reconstructed selector in Section~\ref{sec:ref} and the frozen exact-$5d$ HGB screen with common search from observations alone. Predictions were hashed before scoring. A separate max-product calculation recovered all eight minimum targets. Rescoring 176 archived DAGs against both targets reproduced all 352 F1 and SHD records \cite{bridge}.
+\begin{table}[htbp]\centering\small
+\caption{Retrospective pilot, eight minimum DAGs. Graph means, percentages for precision, recall and F1. The two archived pipelines use their historical inclusive masks. SHD counts one edit per reversal.}\label{tab:pilot}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Procedure & Precision & Recall & F1 & SHD & Edges \\\midrule
+Reconstructed Eq.~(32) & 24.43 & 64.22 & 35.14 & 164.375 & 176.250 \\
+HGB direct (archived) & 92.43 & 94.54 & 93.39 & 8.125 & 70.000 \\
+HGB conditional (archived) & 93.91 & 95.77 & 94.76 & 6.250 & 69.625 \\
+HGB exact + common search & 89.90 & 98.80 & 94.10 & 8.625 & 76.000 \\
+\bottomrule\end{tabular}\end{table}
+
+All 800 settings yielded valid graphs. Each input had a unique minimizing setting. The reconstruction returned 176.25 edges on average against 69.125 essential edges, with 135.875 false positives per graph. Stability across nearby tuning values can coexist with poor precision. The panel is small, previously examined and drawn from a familiar family. This comparison of complete procedures cannot isolate screening or establish superiority over the authors' historical implementation.
+\section{Final Research Objectives and Prospective Evaluation}
+\subsection{Primary 144-graph study (not yet executed)}
+The main remaining scientific objective is to determine whether the learned screen adds practically meaningful recovery beyond the strongest fixed statistical rule under a controlled shortlist constraint. An independent custodian draws eight new graphs in each of 18 cells after protocol registration, crossing three regimes, $d\in\{20,50,100\}$ and $m\in\{1,4\}$ generating edges per node (144 graphs). The generator samples $md$ edges uniformly from the strict upper triangle, uses independent Pareto innovations of minimum 1 and tail index 1, and applies a joint node permutation to observations and both target axes. These clean positive max-linear simulations have no hidden shocks or noise. No seeds or predictions have been created for this study.
+\begin{table}[htbp]\centering\small
+\caption{Preserved prospective regimes.}\label{tab:regimes}
+\begin{tabular}{@{}lll@{}}\toprule
+Regime & Observations $n$ & Independent edge weights\\\midrule
+Reference &240&Uniform[.60,.90]\\
+Small sample &$\lfloor .75d\rfloor$&Uniform[.60,.90]\\
+Weak links &180&Uniform[.12,.38]\\\bottomrule\end{tabular}\end{table}
+Each proposed restricted arm admits exactly $5d$ pairs. All twelve use the same search and weighted minimum target. The primary contrast is HGB minus signed log-Pareto partial correlation. Only a positive primary result opens the confirmatory LR versus the same fixed screen test. HGB versus LR is exploratory. CTS links to historical results. Other fixed screens, all pairs and generating-target scores are descriptive. The arm list requires approval before registration. No model is selected on fresh results.
+
+\subsection{Inference, practical margin and corrected power}
+For the primary contrast let $\Delta_{hi}$ denote the graph-level difference in F1 for cell $h$ and replicate $i$. Estimate the cell-balanced mean $\widehat\Delta=18^{-1}\sum_h\bar\Delta_h$. With within-cell sample variance $s_h^2$,
+\begin{equation}
+ v_h=\frac{s_h^2}{8\cdot18^2},\quad \mathrm{SE}=\sqrt{\sum_h v_h},\quad \nu=\frac{(\sum_h v_h)^2}{\sum_h v_h^2/7}.
+\end{equation}
+Use a two-sided 95\% $t$ interval with Satterthwaite degrees of freedom $\nu$. A lower endpoint above zero supports an average gain. A lower endpoint above .02 also clears the proposed two-point margin, the minimum gain considered worth fitting a supervised screen. This value requires approval before registration. The LR test uses the same positive-effect rule only after the primary test clears zero. If every within-cell variance is zero, report the point estimate without a confirmatory claim.
+
+For planning, at a true effect of 3.10 pp and assumed within-cell SD $\sigma=8$ or 10 pp, $\mathrm{SE}=\sigma/\sqrt{144}$ in pp. The normal approximation to the probability of a two-sided 95\% interval clearing margin $M$ is
+\begin{equation}
+ \Pr(L_{95}>M)\simeq\Phi\left(\frac{3.10-M}{\sigma/12}-1.96\right).
+\end{equation}
+\begin{table}[htbp]\centering\small
+\caption{Corrected normal-approximation power. Assumptions, not empirical assurance.}\label{tab:power}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Assumed SD (pp) & SE (pp) & Lower endpoint $>0$ & Lower endpoint $>2$ pp\\\midrule
+8 &.667&99.64\%&37.83\%\\
+10&.833&96.08\%&26.11\%\\\bottomrule\end{tabular}\end{table}
+The design is much more likely to detect a gain than to clear two points. Neither the margin nor the sample size will change after observing results. The public paired SDs for HGB minus signed partial were 3.65/3.72 pp (development/validation), versus .73/1.00 pp for HGB minus LR. Corresponding root-mean within-cell SDs were 1.76/1.80 and .71/1.00 pp. Only three reused observations per cell support these estimates. The study does not target a .17-point classifier contrast. Failure to detect such a difference would not establish equivalence.
+
+\subsection{Reference validation and prospective article-scale comparison}\label{sec:ref}
+Twelve sparse and twelve dense protected graphs ($d=30$) will use nested $n=240$ and $n=2285$ observations. Both methods receive the same full input and are scored against the weighted minimum DAG. The shorter prefix supports screening diagnostics only, since $k_1=250$ exceeds 240. Extrapolation beyond training sizes 15--240, count features, statistical precision and search penalties can change together. No article-scale cases have been generated.
+
+\textbf{Reference fidelity.} We checked the author R functions at commit \texttt{71cdee619612} and the pinned V6.3 port \cite{refrepair}. Offline replay against saved R outputs verified 2,709 hashes and passed 49 contracts on 35 distinct matrices (43 valid, six matching expected errors), 869 stage comparisons, 11,499 scalar checks, 31 population and 14 boundary checks. No live R call was made. Historical permutation checks passed in 67/80 cases, with identical edge sets in 70/80. Two more symmetric variants failed the accuracy gate. The checked repository contains the functions but no authenticated historical selection driver.
+
+\textbf{Paper-based reconstruction.} Following Section 7.1 of \cite{kk}, use maximum tie ranks $R$ and $[-\log(R/(n+1))]^{-1/2}$ margins. Infer one order per input with $a=1.3$, $\varepsilon=.1$, $k_1=250$. Fit coefficients once for each $r\in K_b=\{b,b+2,\ldots,b+8\}$, $b\in\{50,60,70,80,90\}$. Threshold at $\delta\in\{0,.025,.05,.1\}$. The coefficient matrix has child rows, but returned tuples are already (source, child). An asymmetric chain test checks orientation and the strict indirect-product boundary. For graphs $G_{r\delta}$ compute
+\begin{equation}
+ S_{b\delta}(r)=\sum_{s\in K_b\setminus\{r\}}
+ \frac{\mathrm{SHD}(G_{r\delta},G_{s\delta})}
+ {|E(G_{r\delta})|+|E(G_{s\delta})|}.
+\end{equation}
+Minimize first within each block and then across block minima. A reversal costs one. The reconstruction assigns zero to two empty graphs, records all exact rational ties and selects lexicographically by $(b,r,\delta)$. Any invalid or cyclic fit fails the grid. Neither a default count of 100 nor the article's financial choice $(92,.1)$ replaces this procedure.
+
+The independent custodian must freeze the comparator identity before generation. Our proposal uses the labeled reconstruction \cite{bridge}, subject to supervisor approval. An authenticated historical comparison requires the original driver and separate verification. The 144-graph study does not depend on that driver.
+
+\subsection{Safeguards and failure rules}
+\textbf{Proposed registration terms.} Freeze code, model hashes and environment before any draws. Separate seed namespaces by study, cell, replicate and purpose (generation, permutations and resampling). The primary hash rule is deterministic with salt zero, conditional on input representation. A separate sensitivity admits the entire cutoff band and reports actual budgets. No protected seeds were drawn. The custodian withholds targets until all predictions are hashed. Integrity mismatches halt scoring for investigation.
+
+Subject to approval, allow 60 minutes per graph and arm on one CPU thread from input read through output, excluding environment startup. No selective retries. A valid empty graph scores zero against nonempty truth. Missing, cyclic, timed-out or numerically invalid outputs score zero utility with separate counts. The paired sensitivity retains graphs valid for both arms, including valid empties. All estimates are reported, including descriptive results when the gate stays closed. The Final Lockbox remains separate and untouched.
+
+\section{Expected Contributions and Research Timeline}
+EQUI-EXT contributes a reproducible framework for multivariate extreme-value features, learned shortlists and constrained structural search. Its central empirical result is an independently scored advantage over CTS under shared decoding. The stronger public controls quantify how much accuracy is retained when the candidate space shrinks. Matched neural studies, structural refinements and failures of transfer narrow the scope of this result. The outstanding question is whether the benefit over the strongest fixed shortlist generalizes at the same budget.
+
+\begin{table}[htbp]\centering\small
+\caption{Evidence map. Independent scoring was performed by a separate project agent. No study constitutes external peer review.}\label{tab:status}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}p{.26\linewidth}YY@{}}\toprule
+Claim & Panel and target & Contrast & Evidence \\\midrule
+Screen gain & 108 blind, generating F1 & HGB vs CTS & Independent \cite{blind}\\
+Feature utility & 27 dense per split, mask recall & 26 vs 17 inputs & Exploratory \cite{feature}\\
+Neural gain & Two panels of 48, directed F1 & GNN vs MLP & Independent \cite{ood,robust}\\
+Sample-size shift & Eight clean bases, minimum F1 & 240 vs 2,048 rows & Independent \cite{sample}\\
+Weak transfer & 21 years, future joint loss ranks & HGB vs Spearman & Retrospective \cite{finance}\\
+Shortlist cost & $2\times54$, minimum F1 & HGB vs fixed and all pairs & Public replay \cite{consolidation}\\
+Excess edges & Eight reused, minimum DAG & Eq.~(32) vs HGB variants & Pilot \cite{bridge}\\
+\bottomrule\end{tabularx}\end{table}
+
+
+
+
+
+
+
+\begin{table}[htbp]\centering\small
+\caption{Proposed schedule following protocol approval.}\label{tab:timeline}
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}Y@{}}\toprule
+Week & Deliverable and safeguard\\\midrule
+1 & Register contrasts, margin, timeout, tie sensitivity and reference identity. Freeze each approved pipeline.\\
+2 & Custodian commits to fresh independent inputs and supplies observations only. Hash predictions before labels are released.\\
+3 & Score paired outputs with failures included. Analyze the separate article-scale panel only under its approved comparator label.\\
+4 & Report primary and secondary estimates, failure modes, code and deviations; consolidate paper and presentation, retaining negative findings.\\\bottomrule\end{tabularx}\end{table}
+
+Three objectives remain: test the fixed-budget gain on 144 fresh graphs, compare methods on 24 article-scale graphs and interpret structural, sample-size and scale limits within these designs.
+
+\textbf{Disclosure.} AI agents assisted with coding, independent scoring, verification and drafting. The author retains responsibility for scientific interpretation and compliance with university requirements.
+
+\input{references.tex}
+
+\clearpage\appendix
+\section{Mathematical and implementation details}
+\textbf{Rank transform and CTS.} The log-Pareto transform in the archived code is $L=\log[n/(n+1-r)]$, not $\log[r/(n+1-r)]$ (the logit). The latter would alter the screen. The supplied prior screening-only audit found development signed-partial recall 74.07\% under the printed logit versus 78.45\% under the actual transform; the new decoder replay confirms the latter F1 table, not a decoder result for the logit. For continuous untied columns at the same tail count $k$, let $G$ be the empirical causal tail coefficient in \cite{gnecco}, Eq.~(8), using ranks $r/n$. The CTS in Eq.~\eqref{eq:cts} is
+\begin{equation}
+ \mathrm{CTS}=\frac{knG/(n+1)+2}{k+4}.
+\end{equation}
+It is an increasing affine map with a common slope at matched $k$ and $n$. This does not turn CTS into EASE and a fixed .85 threshold does not satisfy $k/n\to0$ as $n\to\infty$.
+
+\textbf{Exact budget.} Hash each observed column's little-endian float64 bytes. Sort the two column digests of a pair and hash their concatenation with the ASCII prefix \texttt{EQUI73} and salt byte zero. At the $5d$-th score, keep pairs strictly above the tolerance band; fill remaining slots with the lowest hash priorities in the band. Identical columns or priority collision trigger an integrity check. Distinct unchanged columns preserve priorities under node relabeling; changing row order or measurement units can change priorities. The earlier inclusive cutoff has different behavior.
+
+\textbf{LR offset.} Graph-level standardized $\log n,\log d,\log k$ add a constant $b$ to every ordered-pair logit in a fixed linear scorer. Since the logistic sigmoid is increasing, $\max\{\sigma(u_{ij}+b),\sigma(u_{ji}+b)\}=\sigma(\max\{u_{ij},u_{ji}\}+b)$. The offset cannot change ranking in exact arithmetic, although absolute thresholds, saturation and finite tie tolerances can matter. Trees and neural models can interact with these variables. This is not a proof that count information is irrelevant to learning or final predictions.
+
+\section{Provenance and reproducibility}
+The archive retains the public replay, frozen models, 1,404 records, saved R fixtures, pilot inputs and processing logs. The closeout repeated the fixture comparisons and executed the eight-case pilot. Historical training and the 13-arm experiment were not repeated. The supplied editable proposal was revised in its existing style. Its earlier reconstruction from the V7.4 PDF does not imply identity with that original source.
+
+
+\begin{table}[htbp]\centering\small
+\caption{All retrospective cases, $n=2048$. $T$ counts true minimum edges and $A$ counts reconstructed edges. The final four columns give directed F1 (\%). Exact denotes HGB with common search. Direct and conditional are archived HGB outputs.}\label{tab:cases}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrrrrrr@{}}\toprule
+$d$ & Topology & Rep. & $T$ & $r$ & $\delta$ & $A$ & Eq.~(32) & Exact & Direct & Cond. \\\midrule
+24 & uniform & 0 & 47 & 92 & 0.0 & 131 & 44.94 & 90.91 & 85.15 & 88.89 \\
+24 & uniform & 1 & 48 & 96 & 0.0 & 150 & 39.39 & 96.00 & 95.83 & 96.91 \\
+24 & out-hub & 0 & 42 & 94 & 0.0 & 116 & 40.51 & 96.55 & 89.66 & 90.91 \\
+24 & out-hub & 1 & 45 & 76 & 0.0 & 121 & 44.58 & 92.78 & 93.48 & 93.48 \\
+48 & uniform & 0 & 94 & 94 & 0.1 & 177 & 24.35 & 97.38 & 96.22 & 97.27 \\
+48 & uniform & 1 & 95 & 84 & 0.05 & 232 & 29.97 & 93.94 & 97.38 & 98.41 \\
+48 & out-hub & 0 & 92 & 94 & 0.1 & 170 & 32.06 & 90.55 & 93.26 & 94.44 \\
+48 & out-hub & 1 & 90 & 94 & 0.0 & 313 & 25.31 & 94.68 & 96.17 & 97.80 \\
+\bottomrule\end{tabular}\end{table}
+
+Each row is one graph. Full precision, recall, edge counts, SHD and selection losses are archived by input identifier. With concurrent workers, the sum of per-case elapsed compute times was 152.85 s for the reconstruction and 3.22 s for the exact arm, excluding file I/O and model loading. These diagnostic totals are neither elapsed batch times nor controlled speed comparisons.
+\end{document}

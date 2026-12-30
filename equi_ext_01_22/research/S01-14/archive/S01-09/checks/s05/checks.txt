@@ -1,0 +1,16 @@
+worlds 4096 distinct base matrices 2264
+designs_per_base_summed 79240
+fractional_witnesses 13201
+positive_lower_endpoint_and_width 258
+positive_width_witnesses 15306
+world_design_checks 143360
+constructed example 0.05 M 0.49375 raw bracket 0.44676347515525505 0.5456781407998511 K 1 of 120
+constructed example 0.25 M 0.49375 raw bracket 0.29947451323311275 0.8140561274081883 K 16 of 120
+noiseless permutation orbits incl. ties 2048
+background 9.6 0.1 width m 0.30968 p+ 0.2 abstain
+background 9.6 0.1 targetB m 0.4 p+ 0.05 positive
+background 9.6 0.1 equal m 0.32 p+ 0.2 abstain
+background 0.1 7.0 width m 0.30968 p+ 0.05 positive
+background 0.1 7.0 targetB m 0.4 p+ 0.2 abstain
+background 0.1 7.0 equal m 0.32 p+ 0.05 positive
+PASS

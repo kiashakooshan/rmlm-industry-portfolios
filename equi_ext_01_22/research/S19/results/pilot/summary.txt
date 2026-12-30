@@ -1,0 +1,86 @@
+               f1    recall  precision  mask_recall  reserve_hits  reserve_kept  reserve_tp    overlap        fp       truth
+method                                                                                                                      
+control  0.784747  0.676192   0.973712     0.894427      8.500000      2.031250     1.65625  22.695312  2.265625  138.351562
+full     0.785042  0.676668   0.973590     0.901258      9.648438      2.242188     1.81250  21.734375  2.273438  138.351562
+hgb      0.782277  0.673212   0.973190     0.877190      5.562500      1.359375     1.03125  48.000000  2.265625  138.351562
+random   0.780582  0.670718   0.973200     0.868167      4.335938      0.898438     0.68750  15.882812  2.265625  138.351562
+pooled
+         reserve_hits  reserve_tp  reserve_kept  initial_hits  frontier_hits  truth  overlap  tie  tie4
+method                                                                                                 
+control          1088         212           260         14152           1652  17709     2905    0     0
+full             1235         232           287         14152           1652  17709     2782    0     0
+hgb               712         132           174         14152           1652  17709     6144    0     0
+random            555          88           115         14152           1652  17709     2033    0     0
+status x coverage
+true_frontier      False  True 
+kind                           
+complete            3754      0
+internal_or_mixed   1095    735
+outside              192    368
+             hgb  control    full
+d  n   m                         
+32 64  2  0.6886   0.7558  0.8231
+       4  0.9173   0.9253  0.9384
+   192 2  0.8327   0.9167  0.9205
+       4  0.8433   0.9096  0.9396
+64 64  2  0.7365   0.8884  0.8823
+       4  0.8858   0.9245  0.9423
+   192 2  0.7997   0.8652  0.8946
+       4  0.8600   0.9188  0.9423
+hgb        0.820489
+control    0.888035
+full       0.910365
+dtype: float64
+      metric       a       b  cells  graphs  estimate       lo       hi  greater  same  less
+          f1    full control      8     128   0.02955 -0.01693  0.07590       16   103     9
+          f1    full     hgb      8     128   0.27659  0.17458  0.38176       40    77    11
+          f1    full  random      8     128   0.44604  0.32992  0.56318       49    70     9
+          f1 control     hgb      8     128   0.24704  0.15020  0.34298       39    79    10
+      recall    full control      8     128   0.04759  0.00361  0.09280       15   108     5
+      recall    full     hgb      8     128   0.34563  0.24511  0.45077       39    84     5
+      recall    full  random      8     128   0.59506  0.46960  0.72478       49    75     4
+      recall control     hgb      8     128   0.29804  0.19926  0.39706       36    88     4
+   precision    full control      8     128  -0.01224 -0.07994  0.05782       14   104    10
+   precision    full     hgb      8     128   0.04006 -0.07687  0.15951       32    82    14
+   precision    full  random      8     128   0.03898 -0.09266  0.17185       35    75    18
+   precision control     hgb      8     128   0.05230 -0.05295  0.15793       31    83    14
+ mask_recall    full control      8     128   0.68316  0.51834  0.84549       68    50    10
+ mask_recall    full     hgb      8     128   2.40688  2.16836  2.64799      101    24     3
+ mask_recall    full  random      8     128   3.30912  3.02976  3.58619      106    21     1
+ mask_recall control     hgb      8     128   1.72372  1.50652  1.95157       96    26     6
+reserve_hits    full control      8     128   1.14844  0.89062  1.39844       68    50    10
+reserve_hits    full     hgb      8     128   4.08594  3.71094  4.46094      101    24     3
+reserve_hits    full  random      8     128   5.31250  4.90625  5.72656      106    21     1
+reserve_hits control     hgb      8     128   2.93750  2.59375  3.28906       96    26     6
+reserve_kept    full control      8     128   0.21094  0.11719  0.30469       20   105     3
+reserve_kept    full     hgb      8     128   0.88281  0.70312  1.07812       45    79     4
+reserve_kept    full  random      8     128   1.34375  1.11719  1.57812       57    69     2
+reserve_kept control     hgb      8     128   0.67188  0.50781  0.85938       40    84     4
+  reserve_tp    full control      8     128   0.15625  0.07812  0.24219       16   109     3
+  reserve_tp    full     hgb      8     128   0.78125  0.62500  0.94531       42    85     1
+  reserve_tp    full  random      8     128   1.12500  0.93750  1.32031       47    80     1
+  reserve_tp control     hgb      8     128   0.62500  0.46875  0.78906       39    88     1
+    node_auc    full control      8     109   2.23309  0.91545  3.57222       63    22    24
+    node_auc    full     hgb      8     109   8.98768  6.56790 11.47426       85    10    14
+    node_auc control     hgb      8     109   6.75458  4.54855  8.89924       85     8    16
+parent count parent_flag     0    1
+missing               
+False        3752    2
+True         1700  690
+graphs with any false flag 2
+mask count mask_flag     0    1
+outside             
+False      4573    1
+True       1401  169
+graphs with any false flag 1
+cell differences F1
+method    control   full  hgb  random
+d  n   m                             
+32 64  2    0.000  0.000  0.0   0.000
+       4    0.330  0.259  0.0   0.006
+   192 2    0.100  0.100  0.0   0.096
+       4    0.356  0.429  0.0  -0.916
+64 64  2    0.012 -0.047  0.0  -0.036
+       4    0.450  0.475  0.0  -0.277
+   192 2    0.000  0.024  0.0   0.048
+       4    0.729  0.972  0.0  -0.276

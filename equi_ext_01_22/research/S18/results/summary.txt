@@ -1,0 +1,133 @@
+                     f1   recall  precision         tp       fp   second     hits
+method                                                                           
+base            0.77647  0.66534    0.97129   86.96094  2.47656  0.00000  0.00000
+eq_adaptive     0.83905  0.76613    0.94405  100.96875  6.11719  5.00781  3.39844
+eq_constant     0.83874  0.76585    0.94370  100.94531  6.14062  5.00781  3.37500
+eq_half         0.83874  0.76585    0.94370  100.94531  6.14062  5.00781  3.37500
+eq_hard         0.83879  0.76588    0.94380  100.94531  6.14062  5.00781  3.37500
+eq_mean         0.83890  0.76598    0.94393  100.95312  6.13281  5.00781  3.38281
+eq_shuffle      0.83892  0.76601    0.94391  100.95312  6.13281  5.00781  3.38281
+eq_static       0.83783  0.76504    0.94265  100.84375  6.24219  5.00781  3.27344
+fixed_adaptive  0.84371  0.76708    0.94990  101.46875  5.71094  5.10156  3.89844
+fixed_constant  0.84288  0.76642    0.94876  101.42188  5.82031  5.16406  3.85156
+fixed_half      0.84288  0.76642    0.94876  101.42188  5.82031  5.16406  3.85156
+fixed_hard      0.84386  0.76720    0.95012  101.46875  5.68750  5.07812  3.89844
+fixed_mean      0.84365  0.76714    0.94965  101.47656  5.73438  5.13281  3.90625
+fixed_shuffle   0.84378  0.76720    0.94987  101.47656  5.71875  5.11719  3.90625
+fixed_static    0.84269  0.76724    0.94674  101.53906  6.09375  5.55469  3.96875
+one             0.82761  0.74062    0.95669   97.57031  4.50781  0.00000  0.00000
+op_adaptive     0.84616  0.77416    0.94356  102.40625  6.60938  6.93750  4.83594
+op_constant     0.84583  0.77431    0.94240  102.44531  6.72656  7.09375  4.87500
+op_half         0.84583  0.77431    0.94240  102.44531  6.72656  7.09375  4.87500
+op_hard         0.84598  0.77337    0.94452  102.28906  6.49219  6.70312  4.71875
+op_mean         0.84568  0.77292    0.94441  102.24219  6.49219  6.65625  4.67188
+op_shuffle      0.84578  0.77315    0.94435  102.26562  6.50000  6.68750  4.69531
+op_static       0.84504  0.77341    0.94172  102.32812  6.80469  7.05469  4.75781
+pen             0.82691  0.76830    0.91203  100.96875  9.95312  0.00000  0.00000
+ties 0 0 budget 641 first 1618
+children 1388 mixed 695 graphs 108 wrong first 224 wrong first among mixed 98
+options 4857 after nonpositive gain 677 above 1 50 median p 0.8665695397187416 mean p 0.8308589502951246 accuracy 0.8386167146974063
+metric           a           b  cells  graphs  estimate       lo      hi  greater  same  less
+    f1 eq_adaptive   eq_static      8     128   0.12193  0.02072 0.22155       23    96     9
+    f1 eq_adaptive     eq_hard      8     128   0.02521 -0.00858 0.06926        3   124     1
+    f1 eq_adaptive     eq_half      8     128   0.03106 -0.03014 0.09158       10   111     7
+    f1 eq_adaptive eq_constant      8     128   0.03106 -0.03014 0.09158       10   111     7
+    f1 eq_adaptive     eq_mean      8     128   0.01431 -0.01557 0.04520        4   122     2
+    f1 eq_adaptive  eq_shuffle      8     128   0.01302  0.00000 0.03255        2   126     0
+    f1     eq_hard   eq_static      8     128   0.09671 -0.00872 0.20051       24    93    11
+    f1 eq_constant   eq_static      8     128   0.09086  0.02055 0.16296       19   102     7
+    f1 eq_constant     eq_hard      8     128  -0.00585 -0.07413 0.06556        9   109    10
+    f1 eq_adaptive         one      8     128   1.14402  0.98826 1.31083       99     3    26
+    f1 eq_constant         one      8     128   1.11296  0.95028 1.28522       98     3    27
+    f1     eq_hard         one      8     128   1.11880  0.96018 1.28541       98     3    27
+    f1 eq_adaptive         pen      8     128   1.21326  0.89068 1.53390       93     1    34
+    f1 eq_constant         pen      8     128   1.18219  0.85621 1.51329       92     2    34
+    f1     eq_hard         pen      8     128   1.18804  0.85830 1.51126       92     2    34
+    f1 op_adaptive   op_static      8     128   0.11242  0.00680 0.22146       38    68    22
+    f1 op_adaptive     op_hard      8     128   0.01849 -0.02364 0.06431       14   100    14
+    f1 op_adaptive     op_half      8     128   0.03293 -0.03704 0.10299       19    94    15
+    f1 op_adaptive op_constant      8     128   0.03293 -0.03704 0.10299       19    94    15
+    f1 op_adaptive     op_mean      8     128   0.04802 -0.00468 0.10128       20    93    15
+    f1 op_adaptive  op_shuffle      8     128   0.03793 -0.00923 0.08680       19    96    13
+    f1 op_constant   op_static      8     128   0.07949 -0.00673 0.16516       32    77    19
+    f1 op_constant     op_hard      8     128  -0.01444 -0.09448 0.06658       21    82    25
+    f1 op_adaptive         one      8     128   1.85582  1.65080 2.07202      100    21     7
+    f1 op_constant         one      8     128   1.82289  1.61259 2.05014      100    21     7
+    f1   op_static         one      8     128   1.74340  1.51940 1.97841       99    22     7
+    f1 op_adaptive         pen      8     128   1.92506  1.60947 2.22859      106     3    19
+    f1 op_constant         pen      8     128   1.89213  1.57978 2.20034      107     3    18
+    f1   op_static         pen      8     128   1.81264  1.49687 2.12248      105     3    20
+hit_static             0.814711
+hit_hard               0.803995
+hit_adapt              0.835558
+hit_half               0.831250
+lr_static              0.841974
+lr_hard                0.844982
+lr_adapt               0.860430
+lr_multi               0.860438
+lr_half                0.852344
+lr_flip                0.068866
+lr_stable              0.870768
+lr_stable_correct      0.763633
+gain_static            0.755169
+gain_hard              0.769950
+gain_adapt             0.769082
+gain_multi             0.770138
+gain_half              0.772192
+gain_flip              0.126845
+gain_stable            0.766651
+gain_stable_correct    0.638449
+alternative            0.779416
+dtype: float64
+         a           b  cells  graphs  estimate      lo     hi  greater  same  less
+  lr_multi     lr_hard      8     108    1.5456 -0.0049 4.1169       19    76    13
+  lr_adapt     lr_hard      8     108    1.5448  0.0022 4.1345       17    79    12
+  lr_adapt   lr_static      8     108    1.8455  0.4200 3.5907       43    45    20
+   lr_hard   lr_static      8     108    0.3007 -2.6103 2.8478       44    40    24
+  lr_multi    lr_adapt      8     108    0.0008 -0.0817 0.0930        4   101     3
+  lr_multi   lr_static      8     108    1.8463  0.4109 3.6123       43    45    20
+  lr_multi     lr_half      8     108    0.8094 -0.4675 2.5478       32    58    18
+gain_multi   gain_hard      8     108    0.0188 -0.6881 0.5885       23    70    15
+gain_adapt   gain_hard      8     108   -0.0869 -0.7960 0.4526       21    71    16
+gain_adapt gain_static      8     108    1.3912 -2.4576 5.2511       55    29    24
+ gain_hard gain_static      8     108    1.4781 -2.4512 5.4078       56    27    25
+gain_multi  gain_adapt      8     108    0.1057 -0.1807 0.3884       14    89     5
+gain_multi gain_static      8     108    1.4969 -2.3374 5.3503       59    28    21
+gain_multi   gain_half      8     108   -0.2054 -3.8216 3.3606       41    42    25
+ hit_adapt    hit_hard      8     108    3.1563  0.0998 8.3098        7   100     1
+ hit_adapt  hit_static      8     108    2.0847  0.5999 3.6171       22    77     9
+  hit_hard  hit_static      8     108   -1.0716 -6.3682 2.6587       21    74    13
+                 hit_static         hit_hard         hit_adapt         lr_static         lr_hard         lr_adapt         lr_multi        
+                       size    mean     size    mean      size    mean      size    mean    size    mean     size    mean     size    mean
+mixed first_true                                                                                                                          
+0     0                 126  0.0952      126  0.0952       126  0.0952       126     NaN     126     NaN      126     NaN      126     NaN
+      1                 567  0.2310      567  0.2310       567  0.2310       567     NaN     567     NaN      567     NaN      567     NaN
+1     0                  98  0.7449       98  0.6633        98  0.7041        98  0.8188      98  0.7464       98  0.7790       98  0.7773
+      1                 597  0.8007      597  0.8241       597  0.8291       597  0.8315     597  0.8515      597  0.8532      597  0.8533
+total hit counts
+                second  hits
+method                      
+base                 0     0
+eq_adaptive        641   435
+eq_constant        641   432
+eq_half            641   432
+eq_hard            641   432
+eq_mean            641   433
+eq_shuffle         641   433
+eq_static          641   419
+fixed_adaptive     653   499
+fixed_constant     661   493
+fixed_half         661   493
+fixed_hard         650   499
+fixed_mean         657   500
+fixed_shuffle      655   500
+fixed_static       711   508
+one                  0     0
+op_adaptive        888   619
+op_constant        908   624
+op_half            908   624
+op_hard            858   604
+op_mean            852   598
+op_shuffle         856   601
+op_static          903   609
+pen                  0     0

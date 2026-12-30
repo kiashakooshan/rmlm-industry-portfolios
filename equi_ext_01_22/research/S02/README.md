@@ -1,0 +1,34 @@
+# EQUI-EXT | Session 02 · Independent synthetic teaching experiment
+
+Start with EQUI_EXT_Research_02_FA.html (Persian). This archive contains an original toy experiment, not a replication of ABL, A3BL, BEARS or the EQUI-EXT protocol. No external data, fitting to existing evaluations, saved models or project code. No interventions or financial data. Four distinct structures repeated with fresh innovations. Results describe this setting only.
+
+## Reproduce
+
+Python 3.12.16 and NumPy 2.3.5 were used. Install the pinned dependency if necessary. On the original CSVs run `python verify.py`. It reruns all three stages in a temporary directory, checks consistency and compares bytes with the archive. Small numerical changes on other platforms or package versions can prevent byte identity. To regenerate the tables here, run in order
+
+    python study.py
+    python followup.py
+    python sensitivity.py
+    python confusion.py
+
+Use the included verification.txt to see the original check. No internet needed once NumPy is installed. The SHA-256 values refer to the 8 original result tables. No individual predictions were retained. Model definitions and seeds let you reconstruct them.
+
+## Fixed toy world
+
+Each graph has 40 i.i.d. rows. Independent unit-scale Pareto(1) innovations. A=Z_A, B=max(.8A,Z_B), C=max(Z_C,D*d*A,M*m*B). D identifies A→C, M identifies B→C. Since A→B is always present, M also indicates a two-hop path. Main weights (d,m)=(.75,.80). Weaker test=(.60,.65). In both, d>.8*m so a present direct edge is essential even if the two-hop path exists. Nothing is inferred about unknown order. All four states 00,01,10,11 have equal support in each split, with independent observations. Y=D OR M is a deliberately supplied weak label for reachability derived from simulator truth, not an empirical estimator. All three columns are available to the model. It never sees Y, D or M as inputs at inference. Eight-label arms acquire BOTH bits for eight training panels among those with Y=1. Targets are diagram labels, not interventional estimates.
+
+24 paired runs within each stage; one independent training set of 256 three-variable datasets and independent test sets of 512 each per run. Seeds constructed via NumPy SeedSequence([namespace,rep]), rep 0..23; namespaces 2468/3579/4680. Changing both training samples and initialization across runs measures total variability, not isolated model-seed effects. Each test condition includes 12,288 datasets from only four topologies. No hyperparameter search or selection by outcome. Follow-up and sensitivity were added after seeing earlier results. No prospective confirmatory claims.
+
+## Model and signals
+
+Features are log min(C/A), log min(C/B), and correlations of log A, log B, log C for AC, BC, AB. All are standardized using training features only. One tanh layer (12), two Bernoulli sigmoid heads. Full-batch Adam, 240 updates with learning rate .025. Methods share data and initialization. Candidate likelihood = product of Bernoulli masses, restricted to states matching Y. hard takes the MAP candidate per training case, with ties in W order. soft takes the two conditional marginals q. Each step holds the target fixed for that gradient. The per-logit gradient p-q for soft equals the gradient of the negative log probability of Y. followup.py checks this by finite differences. Iterative soft feedback here is a weak-label likelihood optimizer, not evidence of an additional independent teacher.
+
+random8, uncertain8 and disagree8 start with 60 soft steps, then add supervised mean loss on the eight queried graphs with unit weight. Remaining weak-label loss is summed over unqueried samples and divided by 256. Query is a single batch. uncertain8 maximizes sum of conditional bit variances. disagree8 maximizes |q_D - q_M| (disagreement with the head-swapped prediction, not an ensemble). anchors_only trains on the eight random positive graphs for 240 steps with no weak training, so there are no 00 training labels. full uses all D,M training labels. soft_swap interchanges a trained model's outputs without retraining. bounds uses the known minimum training coefficients .75 and .8 to rule out bits where observed minima violate them, then propagates OR. If neither is ruled out it uses soft. fixed_rule assumes both thresholds in testing too. Comparisons involving privileged model information must be qualified. Floating tolerance of 1e-12 was added before the first successful run to avoid spurious violations from evaluating x/y after multiplication. The first sanity assertion caught this issue.
+
+## Follow-up and sensitivity
+
+Independent second stream. one_pass8 uses the same warm-up and same eight random labels as random8, but freezes remaining posteriors at step 61. negative8 keeps the same warm-up, uses only known Y=0 (so D=M=0) and eight supervised positives thereafter; no further ambiguous targets. It is not a from-scratch no-feedback control. diverse8 samples among Y=1 in training-standardized feature space, starting from the first random point then applying farthest-first selection. atom_rule is an illustrative three-variable adaptation of repeated-minimum estimation (Gissibl et al., Algorithm 5.1). Require two hits at relative tolerance 1e-10, else set the estimate to zero. Require AC > AB*BC + 1e-10 for direct. This equality-based estimator is deliberately fragile to continuous noise. Test jitter uses a factor exp(.01*N(0,1)) independently by cell on the paired clean data.
+
+Third stream, exploratory sensitivity benchmark for simple statistical rules. For ratios u=min(C/A), v=min(C/B), let h=.8 (known_AB) or h=min(B/A) (observed_AB). Predict M if v>=tau. Predict D if u>=tau and either M was rejected or u>exp(margin)*h*v. Report every combination of tau in {.30,.40,.50} and margin in {.025,.05,.10}. Ranges are min and max of the nine configuration means, not confidence intervals. Grid informed by known simulator scales, not tuned on held-out rows. Strong prior includes the three-node order and a separated coefficient range. In observed_AB the rule sees min(B/A), not included in the MLP inputs. In known_AB it knows the coefficient. Neither is an input-matched competition. A fairer future comparison should give both all statistics and same model knowledge. No claim of new statistical estimator.
+
+Metrics: reach_acc is accuracy of OR of thresholded outputs (each >=.5); exact_both is P(both bits right), not F1. exact_single_route restricts to D+M=1, false_explanation is P(reach right AND bits wrong) across ALL test inputs. mean_bit_brier is mean squared error over the two bits. SD is sample SD over runs. training.csv contains training metrics after the indicated update. queries and followup_queries describe the training labels revealed. Analysis should pair methods by rep within each scope, never count observations as independent graph replications.

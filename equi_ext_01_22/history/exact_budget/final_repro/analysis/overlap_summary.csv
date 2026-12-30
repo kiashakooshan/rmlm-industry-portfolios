@@ -1,0 +1,3 @@
+split,graphs,total_budget,intersection,union,macro_intersection_fraction,pooled_intersection_fraction,macro_jaccard,pooled_jaccard,HGB_exclusive,LR_exclusive,HGB_exclusive_used,LR_exclusive_used,identical_dag
+development,54,15300,11618,18982,0.7795185185185185,0.7593464052287582,0.6436912452488072,0.6120535243915288,3682,3682,115,62,33
+validation,54,15300,11530,19070,0.7775185185185186,0.75359477124183,0.6418036086225393,0.6046145778710016,3770,3770,135,82,35

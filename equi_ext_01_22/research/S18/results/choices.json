@@ -1,0 +1,20 @@
+{
+  "weight": 0.5,
+  "mean": 0.8308712561564713,
+  "cuts": {
+    "static64": 0.28,
+    "hard64": 0.26,
+    "half64": 0.24,
+    "adaptive64": 0.24,
+    "constant64": 0.24,
+    "mean64": 0.28,
+    "shuffle64": 0.28,
+    "static192": 0.48,
+    "hard192": 0.4,
+    "half192": 0.4,
+    "adaptive192": 0.4,
+    "constant192": 0.4,
+    "mean192": 0.4,
+    "shuffle192": 0.4
+  }
+}

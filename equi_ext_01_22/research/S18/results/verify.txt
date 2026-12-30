@@ -1,0 +1,2 @@
+PASS | 224 inputs and minimum-DAG target digests, all 3072 graph metric rows and every second decision. Test edges 17754
+PASS | independent breakpoint check of both optimistic score-mixture certificates on 1388 destinations

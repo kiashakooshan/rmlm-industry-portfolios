@@ -1,0 +1,23 @@
+reason          below_half_only  blocked  dominated  gain_filter  no_missing  outside_mask  within_half
+method                                                                                                 
+eq_adaptive                   5        1         42           24          82            46            6
+eq_constant                   4        2         44           23          82            48            6
+eq_half                       4        2         44           23          82            48            6
+eq_hard                       5        1         42           24          84            46            7
+eq_mean                       4        1         42           24          83            47            7
+eq_shuffle                    5        1         42           24          84            46            6
+eq_static                     0        2         43           24          82            50           21
+fixed_adaptive                8        1         64           12          29            37            3
+fixed_constant                8        1         66           14          30            38           11
+fixed_half                    8        1         66           14          30            38           11
+fixed_hard                    8        0         64           11          29            36            3
+fixed_mean                    8        1         64           13          29            37            5
+fixed_shuffle                 8        0         64           13          29            36            5
+fixed_static                  0        2         70           15          33            53           30
+op_adaptive                  14        1         81           20          65            80            8
+op_constant                  14        2         84           21          67            83           13
+op_half                      14        2         84           21          67            83           13
+op_hard                      14        1         79           17          61            74            8
+op_mean                      14        1         79           17          58            74           11
+op_shuffle                   13        1         78           18          61            76            8
+op_static                     0        2         83           19          70            88           32

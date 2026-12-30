@@ -1,0 +1,15 @@
+             size    median      mean
+status                               
+available     838  0.659930  0.618741
+blocked         2  0.323944  0.323944
+complete      279  0.101366  0.185123
+gain_filter    72  0.162189  0.238591
+outside       197  0.224175  0.282080
+available ['complete', 'outside', 'blocked', 'gain_filter'] 106 static      0.878848
+hard        0.884067
+adaptive    0.884750
+dtype: float64
+outside ['complete'] 62 static      0.574646
+hard        0.517094
+adaptive    0.539618
+dtype: float64

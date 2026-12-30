@@ -1,0 +1,4 @@
+PASS | 192 input and target digests, no duplicated old test or training inputs among new test graphs
+PASS | 9504 metric rows including repeated endpoints, counts of additions and removals, matched budgets
+Minimum DAG directed edges across 96 test graphs 13324
+PASS | all six F1 attributions validated by 720 permutations

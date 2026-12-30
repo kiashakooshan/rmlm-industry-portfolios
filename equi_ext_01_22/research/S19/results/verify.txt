@@ -1,0 +1,2 @@
+PASS 96 graphs 3840 nodes 23040 directed reserve rows, target reconstruction, counts, metrics, budget, top scores and raw null bound
+PASS 128 graphs 6144 nodes 36864 directed reserve rows, target reconstruction, counts, metrics, budget, top scores and raw null bound

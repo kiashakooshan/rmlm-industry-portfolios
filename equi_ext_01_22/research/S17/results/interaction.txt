@@ -1,0 +1,61 @@
+ordered pairs checked 34786 max identity error 4.440892098500626e-16
+true
+remaining        9834
+true             3376
+no_gain_true       83
+no_gain_false    1056
+dtype: int64
+mixed first choices, destinations, graphs 1476 541 82
+            before     after
+d  n   m                    
+32 64  2  0.785441  0.839925
+       4  0.791414  0.808769
+   192 2  0.811111  0.905556
+       4  0.742708  0.814120
+64 64  2  0.811722  0.835724
+       4  0.740781  0.777296
+   192 2  0.797840  0.719136
+       4  0.721825  0.739286
+mean over available graphs before    0.771914
+after     0.798680
+dtype: float64
+false
+remaining        24952
+true              6458
+no_gain_true       203
+no_gain_false     2301
+dtype: int64
+mixed first choices, destinations, graphs 2778 761 91
+            before     after
+d  n   m                    
+32 64  2  0.830748  0.823002
+       4  0.790065  0.766351
+   192 2  0.693519  0.620370
+       4  0.787239  0.711540
+64 64  2  0.850110  0.821758
+       4  0.775380  0.767360
+   192 2  0.721065  0.733796
+       4  0.716360  0.667569
+mean over available graphs before    0.773513
+after     0.743964
+dtype: float64
+largest fit reduction
+remaining        6220
+true             1282
+no_gain_true       77
+no_gain_false    1100
+dtype: int64
+mixed first choices, destinations, graphs 640 640 90
+            before     after
+d  n   m                    
+32 64  2  0.713475  0.800557
+       4  0.746421  0.739014
+   192 2  0.600000  0.500000
+       4  0.809838  0.856366
+64 64  2  0.744460  0.767233
+       4  0.701441  0.743706
+   192 2  0.766414  0.788510
+       4  0.744048  0.721396
+mean over available graphs before    0.734964
+after     0.752365
+dtype: float64

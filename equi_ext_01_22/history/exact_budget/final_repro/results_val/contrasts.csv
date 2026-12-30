@@ -1,0 +1,7 @@
+split,a,b,n,delta,wins,ties,losses
+validation,HGB,log_pareto_partial_signed,54,0.0350297711608987,37,13,4
+validation,LR,log_pareto_partial_signed,54,0.033390623492942036,38,13,3
+validation,HGB,LR,54,0.0016391476679566595,11,35,8
+validation,HGB,CTS,54,0.07340601549030733,35,18,1
+validation,HGB,all_pairs,54,-0.00458045781111182,1,41,12
+validation,LR,all_pairs,54,-0.006219605479068479,5,34,15

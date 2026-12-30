@@ -1,0 +1,79 @@
+all destinations
+selected         641
+first           1164
+any_true         838
+hard_hit         700
+reachable        732
+upper_half       718
+flip             184
+a_flip            33
+adaptive_hit     707
+dtype: int64
+selected by hard
+selected        641
+first           576
+any_true        486
+hard_hit        432
+reachable       444
+upper_half      439
+flip             71
+a_flip            6
+adaptive_hit    433
+dtype: int64
+wrong hard by first correctness
+       selected  any_true  reachable  upper_half
+first                                           
+0            36         7          3           2
+1           173        47          9           5
+fixed destinations
+any_true 486 mean F1 upper improvement in pp 0.3422814506597236
+reachable 444 mean F1 upper improvement in pp 0.07411439271750594
+upper_half 439 mean F1 upper improvement in pp 0.04391766653948523
+hard_hit 432 mean F1 upper improvement in pp 0.0
+free destinations
+any_true 523 mean F1 upper improvement in pp 0.5989836176760897
+reachable 495 mean F1 upper improvement in pp 0.4026970060959964
+upper_half 494 mean F1 upper improvement in pp 0.39581374618410214
+hard_hit 490 mean F1 upper improvement in pp 0.36669696703941734
+eq_adaptive eq_hard identical pairs 630 identical graphs 118
+            size  sum
+_merge               
+left_only      5  4.0
+right_only     5 -2.0
+both           6  1.0
+eq_adaptive eq_static identical pairs 526 identical graphs 63
+            size   sum
+_merge                
+left_only     53  34.0
+right_only    53 -24.0
+both          62   6.0
+eq_constant eq_hard identical pairs 588 identical graphs 86
+            size   sum
+_merge                
+left_only     23  12.0
+right_only    23 -14.0
+both          30   2.0
+op_adaptive op_hard identical pairs 852 identical graphs 98
+            size   sum
+_merge                
+left_only     31  15.0
+right_only     1   0.0
+both           5   0.0
+observed static-hard and adaptive-hard top changes by first and mixed
+                  hs  ah  credit
+first_true mixed                
+0          0       9   6       0
+           1      24   6       4
+1          0      55  14       0
+           1      96   7       3
+eligible graph counts for mixed local diagnostics
+d   n    m
+32  64   2    16
+         4    16
+    192  2     5
+         4    16
+64  64   2    16
+         4    16
+    192  2     8
+         4    15
+Name: id, dtype: int64

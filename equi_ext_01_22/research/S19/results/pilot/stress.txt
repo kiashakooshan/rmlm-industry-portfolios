@@ -1,0 +1,29 @@
+                       f1    recall  precision  mask_recall  tie          tp        pred
+arm                                                                                     
+regular_control  0.784747  0.676192   0.973712     0.894427  0.0   88.234375   90.500000
+regular_full     0.785042  0.676668   0.973590     0.901258  0.0   88.351562   90.625000
+regular_hgb      0.782277  0.673212   0.973190     0.877190  0.0   87.648438   89.914062
+regular_random   0.780582  0.670718   0.973200     0.868167  0.0   87.242188   89.507812
+stress_control   0.834258  0.779613   0.912166     0.894427  0.0  102.710938  112.773438
+stress_full      0.834498  0.781429   0.910089     0.901258  0.0  103.085938  113.453125
+stress_hgb       0.829969  0.772336   0.912656     0.877190  0.0  101.382812  111.234375
+stress_wide7     0.784818  0.676695   0.972845     0.921244  0.0   88.359375   90.703125
+   metric              a              b  cells  graphs  estimate         lo        hi  greater  same  less
+       f1    stress_full stress_control      8     128  0.023989  -0.051575  0.100039       38    57    33
+       f1    stress_full     stress_hgb      8     128  0.452884   0.306904  0.597668       64    31    33
+       f1 stress_control     stress_hgb      8     128  0.428895   0.293230  0.559768       67    33    28
+       f1   regular_full   stress_wide7      8     128  0.022398  -0.030354  0.077054        9   113     6
+       f1    regular_hgb   stress_wide7      8     128 -0.254188  -0.348056 -0.165195       12    78    38
+       f1   regular_full     stress_hgb      8     128 -4.492643  -4.845637 -4.126462       26     1   101
+   recall    stress_full stress_control      8     128  0.181597   0.105427  0.258195       33    89     6
+   recall    stress_full     stress_hgb      8     128  0.909273   0.759544  1.062063       62    63     3
+   recall stress_control     stress_hgb      8     128  0.727676   0.588655  0.868733       60    64     4
+   recall   regular_full   stress_wide7      8     128 -0.002677  -0.051623  0.046624        4   118     6
+   recall    regular_hgb   stress_wide7      8     128 -0.348307  -0.444179 -0.256653        4    85    39
+   recall   regular_full     stress_hgb      8     128 -9.566788 -10.002229 -9.110587        1     6   121
+precision    stress_full stress_control      8     128 -0.207662  -0.315658 -0.097248       30    59    39
+precision    stress_full     stress_hgb      8     128 -0.256716  -0.450027 -0.072913       49    33    46
+precision stress_control     stress_hgb      8     128 -0.049054  -0.237491  0.128840       53    35    40
+precision   regular_full   stress_wide7      8     128  0.074510   0.026953  0.133065        9   113     6
+precision    regular_hgb   stress_wide7      8     128  0.034446  -0.079840  0.141587       15    83    30
+precision   regular_full     stress_hgb      8     128  6.093394   5.641024  6.563485      117     4     7

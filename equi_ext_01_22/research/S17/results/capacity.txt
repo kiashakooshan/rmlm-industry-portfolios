@@ -1,0 +1,26 @@
+lower_1       0.851360
+upper_1       0.851360
+hits_1       14.635417
+cap_1        14.635417
+lower_2       0.883392
+upper_2       0.883392
+hits_2       21.156250
+cap_2        21.156250
+lower_10      0.904236
+upper_10      0.904236
+hits_10      25.614583
+cap_10       25.614583
+n           128.000000
+m             3.000000
+ub_one        0.851360
+allpen        0.866528
+dtype: float64
+        lower_1   lower_2  lower_10  upper_10    allpen
+n   m                                                  
+64  2  0.872228  0.917521  0.947886  0.947886  0.864838
+    4  0.692536  0.755013  0.799873  0.799873  0.767069
+192 2  0.977082  0.982263  0.984153  0.984153  0.964425
+    4  0.863592  0.878771  0.885034  0.885034  0.869781
+1 exact bounds 96 exceeded by allpen 54
+2 exact bounds 96 exceeded by allpen 27
+10 exact bounds 96 exceeded by allpen 9
